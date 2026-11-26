@@ -116,6 +116,9 @@ Assumptions: full-overlay fronts; 3 mm gaps between fronts, 4 mm below the workt
 - Runner fixing screws ≈ 38 above each runner bottom edge (≈ 57, 219, 400, 581 from the bottom of the side); confirm against the runner itself.
 - Rule for other layouts: H ≤ (next runner − 7) − (runner + 15.5).
 
+## Fusion 360 model
+`fusion/BaseCabinet/BaseCabinet.py` builds this cabinet (asks for the width). Its constants mirror this file; update both together.
+
 ## Open items
 - [ ] Confirm the worktop overhang (30 mm, which puts the cabinet backs 71 mm from the wall)
 - [ ] Cabinet list: widths and number of drawers in each (with front heights), and which one is the sink unit

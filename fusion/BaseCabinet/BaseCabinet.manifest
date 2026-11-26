@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Four-drawer kitchen base cabinet (Blum MOVENTO 760H5500S). Asks for the width and builds the model in a new document."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
