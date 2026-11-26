@@ -75,7 +75,12 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 | Internal cabinet width (LW) | W − 36 | |
 | **Internal drawer width (SKW)** | LW − 42 (tolerance +0 / −1.5) | **W − 78** |
 | **Drawer box length (SKL)** | NL − 10 | **540** |
-| Drawer side thickness | 12–15 mm; 16 max (reduces side adjustment) | **12 mm ply** |
+| Drawer side thickness | max 16 (16 reduces side adjustment) | **12 mm ply** |
+| Drawer bottom recess (side bottom edge → underside of bottom) | 12–15 | **13** |
+| Runner bottom edge → underside of drawer bottom | min 28.5 | so side bottom edge = runner + 15.5 |
+| Runner bottom edge → runner fixing screw | ≈ 38 | |
+| Clearance above drawer box | min 7 (to next runner or cabinet top) | |
+| Lowest runner | may sit on the base panel (+1 mm if runners fitted before carcass assembly) | |
 | Outside drawer width | SKW + 2 × 12 | **W − 54** |
 | Locking device position | 75 mm from the front of the box (125 with TIP-ON BLUMOTION) | |
 | Rear hole for the runner hook | Ø6, 10 deep, in the back of each side (positions per the catalogue drawing) | |
@@ -89,12 +94,30 @@ Front and back fit between the sides. The bottom sits in a 6 mm deep groove in a
 | Box front / back | 2 | (W − 78) × H | 12 ply |
 | Box bottom | 1 | (W − 68) × 526 | 9 ply |
 
-Bottom size assumes a 6 mm groove with 1 mm clearance at each edge: (W − 78) + 2 × 5 by (540 − 2 × 12) + 2 × 5. Set the groove height from the bottom edge to suit the Movento locking devices (check the catalogue drawing / "More technical details", p. 724).
+Bottom size assumes a 6 mm groove with 1 mm clearance at each edge: (W − 78) + 2 × 5 by (540 − 2 × 12) + 2 × 5.
+**Groove:** 9 mm wide × 6 mm deep, from 13 to 22 mm up from the bottom edge, in all four box parts.
 
-Vertical clearances, from the "Space requirement in cabinet" drawing: min 7 mm above the drawer box, min 38 mm (+1 if runners pre-fitted) below. Check these against the drawing when setting drawer heights.
+## Standard base cabinet: 4 drawers
+Four equal drawers: identical fronts and identical boxes.
+Assumptions: full-overlay fronts; 3 mm gaps between fronts, 4 mm below the worktop; bottom front flush with the underside of the carcass. Heights are measured from the **bottom edge of the cabinet side** (carcass 725, base top at 18, top panel underside at 707). Same for every cabinet width.
+
+| Drawer | Front (bottom → top) | Runner bottom edge | Box side bottom edge | Box top | Clearance above |
+|---|---|---|---|---|---|
+| 4 (top) | 543 → 721 | 543 | 558.5 | 693.5 | 13.5 to top panel |
+| 3 | 362 → 540 | 362 | 377.5 | 512.5 | 30.5 to runner 4 |
+| 2 | 181 → 359 | 181 | 196.5 | 331.5 | 30.5 to runner 3 |
+| 1 (bottom) | 0 → 178 | 19 (on base + 1) | 34.5 | 169.5 | 11.5 to runner 2 |
+
+- **Fronts:** 4 × 178 high, (W − 3) wide (1.5 mm gap each side; adjust to suit adjacent cabinets).
+- **Boxes:** all H = 135. Usable inside depth 135 − 13 − 9 = 113.
+- The bottom drawer sets the box height: its runner sits on the base panel, 19 above its front's bottom edge, leaving max H = 139.5. 135 keeps 11.5 clearance.
+- Runners 2–4: bottom edge level with the bottom edge of their front, so each runner is hidden behind its own front.
+- Fitting: runner spacer heights above the base panel = **1, 163, 344, 525**. Rest each runner on a spacer cut to that height.
+- Runner fixing screws ≈ 38 above each runner bottom edge (≈ 57, 219, 400, 581 from the bottom of the side); confirm against the runner itself.
+- Rule for other layouts: H ≤ (next runner − 7) − (runner + 15.5).
 
 ## Open items
 - [ ] Confirm the worktop overhang (30 mm, which puts the cabinet backs 71 mm from the wall)
 - [ ] Cabinet list: widths and number of drawers in each (with front heights), and which one is the sink unit
-- [ ] Confirm drawer bottom groove height for the locking devices
+- [ ] Drawer front width/gap at the sides and between adjacent cabinets
 - [ ] Drawer fronts: full overlay? Gap between fronts? Cut from the same plywood, or bought in?
