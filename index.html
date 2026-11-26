@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut List Optimizer</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --card: #ffffff;
+    --ink: #1f2328;
+    --muted: #6a6f76;
+    --line: #dedbd4;
+    --accent: #9a5b1e;
+    --accent-ink: #ffffff;
+    --wood: #efe2c8;
+    --wood-line: #b89a68;
+    --warn-bg: #fff4e0;
+    --warn-line: #e8b45a;
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  header {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 14px 24px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
+  header .spacer { flex: 1; }
+  main {
+    display: grid;
+    grid-template-columns: minmax(380px, 520px) 1fr;
+    gap: 20px;
+    padding: 20px 24px 40px;
+    align-items: start;
+  }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px 16px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .6px;
+    color: var(--muted); margin: 0 0 10px; font-weight: 600;
+  }
+  .hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+
+  .settings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+
+  input[type=text], select {
+    width: 100%;
+    font: inherit; color: var(--ink);
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+  }
+  input[type=text]:focus, select:focus { outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent); }
+  input.bad { border-color: #d33; background: #fff5f5; }
+
+  table.grid { width: 100%; border-collapse: collapse; }
+  table.grid th {
+    text-align: left; font-size: 12px; font-weight: 600; color: var(--muted);
+    padding: 0 4px 6px;
+  }
+  table.grid td { padding: 3px 4px; }
+  table.grid td.c, table.grid th.c { text-align: center; }
+  table.grid .num { width: 84px; }
+  table.grid .qty { width: 60px; }
+  table.grid input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); }
+
+  button {
+    font: inherit; cursor: pointer;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    padding: 6px 12px; border-radius: 6px;
+  }
+  button:hover { border-color: #bdb8ad; }
+  button.primary {
+    background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+    font-weight: 600; padding: 10px 18px; font-size: 15px; width: 100%;
+  }
+  button.primary:hover { filter: brightness(1.08); }
+  button.del { border: none; background: none; color: var(--muted); font-size: 18px; padding: 0 6px; line-height: 1; }
+  button.del:hover { color: #c22; }
+  button.add { margin-top: 8px; font-size: 13px; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Results */
+  .empty { color: var(--muted); text-align: center; padding: 60px 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: #fff; }
+  .stat .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .warn {
+    background: var(--warn-bg); border: 1px solid var(--warn-line);
+    border-radius: var(--radius); padding: 10px 14px; margin: 12px 0 0;
+  }
+  .warn ul { margin: 4px 0 0; padding-left: 18px; }
+
+  .sheet { break-inside: avoid; }
+  .sheet-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .sheet-head h3 { margin: 0; font-size: 15px; }
+  .sheet-head .meta { color: var(--muted); font-size: 13px; }
+  .badge {
+    background: var(--accent); color: #fff; border-radius: 10px;
+    padding: 1px 8px; font-size: 12px; font-weight: 600;
+  }
+  .svgwrap { width: 100%; }
+  .svgwrap svg { width: 100%; height: auto; display: block; }
+  .sheet table.list { border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  .sheet table.list td, .sheet table.list th { padding: 3px 12px 3px 0; text-align: left; }
+  .sheet table.list th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid rgba(0,0,0,.25); }
+
+  @media print {
+    header, .inputs { display: none !important; }
+    main { display: block; padding: 0; }
+    body { background: #fff; }
+    .card { border: none; padding: 0; margin-bottom: 18px; }
+    .sheet { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🪚 Cut List Optimizer</h1>
+  <div class="spacer"></div>
+  <div class="toolbar">
+    <button id="btn-save" title="Download this project as a file">Save project</button>
+    <button id="btn-load" title="Open a saved project file">Open project</button>
+    <button id="btn-print" title="Print the cutting diagrams">Print</button>
+    <button id="btn-reset" title="Clear everything and start again">New</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<main>
+  <section class="inputs">
+    <div class="card">
+      <h2>Settings</h2>
+      <div class="settings">
+        <label class="field">Units
+          <select id="units">
+            <option value="mm">mm</option>
+            <option value="cm">cm</option>
+            <option value="in">inches</option>
+          </select>
+        </label>
+        <label class="field">Blade kerf
+          <input type="text" id="kerf" inputmode="decimal">
+        </label>
+        <label class="field">Edge trim (each side)
+          <input type="text" id="trim" inputmode="decimal">
+        </label>
+      </div>
+      <p class="hint">Kerf is the width of material the saw blade removes. Edge trim removes damaged factory edges before cutting.</p>
+    </div>
+
+    <div class="card">
+      <h2>Sheet stock</h2>
+      <table class="grid">
+        <thead><tr>
+          <th>Name</th><th class="num">Length</th><th class="num">Width</th><th class="qty">Qty</th><th></th>
+        </tr></thead>
+        <tbody id="stock-body"></tbody>
+      </table>
+      <button class="add" data-add="stock">+ Add sheet size</button>
+      <p class="hint">Leave Qty blank for unlimited. Length is the grain direction. When several sizes are listed, they're used in the order shown.</p>
+    </div>
+
+    <div class="card">
+      <h2>Panels to cut</h2>
+      <table class="grid">
+        <thead><tr>
+          <th>Name</th><th class="num">Length</th><th class="num">Width</th><th class="qty">Qty</th><th class="c" title="Allow rotating 90°">Rotate</th><th></th>
+        </tr></thead>
+        <tbody id="parts-body"></tbody>
+      </table>
+      <button class="add" data-add="parts">+ Add panel</button>
+      <p class="hint">Untick <b>Rotate</b> to keep a panel's length along the sheet's grain. Fractions such as <code>23 1/2</code> work. Press Enter on the last row to add a new one.</p>
+    </div>
+
+    <button class="primary" id="btn-run">Optimize cuts</button>
+    <p class="hint" style="text-align:center">Shortcut: Ctrl + Enter</p>
+  </section>
+
+  <section class="results" id="results">
+    <div class="card empty">Enter your sheet sizes and panels, then press <b>Optimize cuts</b>.</div>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6d6b6"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cdb68b" stroke-width="3"/>
+    </pattern>
+  </defs>
+</svg>
+
+<script>
+"use strict";
+const STORE_KEY = "cut-list-opti-v1";
+const EPS = 1e-9;
+
+const DEFAULTS = {
+  units: "mm", kerf: "3", trim: "0",
+  stock: [{ label: "Plywood 18mm", l: "2440", w: "1220", qty: "" }],
+  parts: [
+    { label: "Side",  l: "720", w: "560", qty: "2", rot: true },
+    { label: "Top",   l: "800", w: "580", qty: "1", rot: true },
+    { label: "Shelf", l: "764", w: "540", qty: "3", rot: true },
+    { label: "Back",  l: "764", w: "720", qty: "1", rot: true },
+  ],
+};
+const DEFAULT_SHEET = { label: "", l: "2440", w: "1220", qty: "" };
+const BLANK = {
+  units: "mm", kerf: "3", trim: "0",
+  stock: [{ ...DEFAULT_SHEET }],
+  parts: [{ label: "", l: "", w: "", qty: "1", rot: true }],
+};
+const COLS = {
+  stock: ["label", "l", "w", "qty"],
+  parts: ["label", "l", "w", "qty", "rot"],
+};
+
+let state = loadState();
+
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/** Parse "12", "12.5", "12,5", "3/4", "23 1/2", "23-1/2". Returns NaN when invalid. */
+function num(v) {
+  let s = String(v ?? "").trim().replace(",", ".");
+  if (s === "") return NaN;
+  let m = s.match(/^(\d+(?:\.\d+)?)?\s*[- ]?\s*(?:(\d+)\s*\/\s*(\d+))?$/);
+  if (!m || (m[1] === undefined && m[2] === undefined)) return NaN;
+  let n = m[1] !== undefined ? parseFloat(m[1]) : 0;
+  if (m[2] !== undefined) {
+    const d = parseInt(m[3], 10);
+    if (!d) return NaN;
+    n += parseInt(m[2], 10) / d;
+  }
+  return n;
+}
+function fmt(n) {
+  return String(Math.round(n * 100) / 100);
+}
+function areaText(a) {
+  const u = state.units;
+  if (u === "mm") return (a / 1e6).toFixed(2) + " m²";
+  if (u === "cm") return (a / 1e4).toFixed(2) + " m²";
+  return (a / 144).toFixed(2) + " ft²";
+}
+function colorFor(i) {
+  const h = (i * 137.508 + 20) % 360;
+  return { fill: `hsl(${h} 60% 82%)`, stroke: `hsl(${h} 45% 38%)` };
+}
+
+/* ---------- state ---------- */
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s && Array.isArray(s.stock) && Array.isArray(s.parts)) return s;
+  } catch (_) {}
+  return clone(DEFAULTS);
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+}
+
+/* ---------- input UI ---------- */
+function renderInputs() {
+  $("#units").value = state.units;
+  $("#kerf").value = state.kerf;
+  $("#trim").value = state.trim;
+  for (const kind of ["stock", "parts"]) {
+    const tb = document.getElementById(kind + "-body");
+    tb.innerHTML = state[kind].map((row, i) => {
+      const cells = COLS[kind].map((c) => {
+        const attrs = `data-k="${kind}" data-i="${i}" data-f="${c}"`;
+        if (c === "rot")
+          return `<td class="c"><input type="checkbox" ${attrs} ${row.rot ? "checked" : ""} title="Allow rotating this panel 90°"></td>`;
+        const cls = c === "label" ? "" : (c === "qty" ? "qty" : "num");
+        const ph = c === "label" ? (kind === "stock" ? "e.g. MDF 18mm" : "e.g. Shelf")
+                 : c === "qty" ? (kind === "stock" ? "∞" : "1") : "";
+        const mode = c === "label" ? "" : 'inputmode="decimal"';
+        return `<td class="${cls}"><input type="text" ${attrs} ${mode} placeholder="${ph}" value="${esc(row[c])}"></td>`;
+      }).join("");
+      return `<tr>${cells}<td><button class="del" data-del="${kind}" data-i="${i}" title="Remove row">×</button></td></tr>`;
+    }).join("");
+  }
+  validateInputs();
+}
+
+function validateInputs() {
+  document.querySelectorAll("input[data-f]").forEach((el) => {
+    const f = el.dataset.f;
+    if (f === "label" || f === "rot") return;
+    const v = el.value.trim();
+    let bad = false;
+    if (v !== "") {
+      const n = num(v);
+      bad = !(n > 0) || (f === "qty" && !Number.isInteger(n));
+    }
+    el.classList.toggle("bad", bad);
+  });
+  for (const id of ["kerf", "trim"]) {
+    const v = $("#" + id).value.trim();
+    $("#" + id).classList.toggle("bad", v !== "" && !(num(v) >= 0));
+  }
+}
+
+function addRow(kind, focus = true) {
+  state[kind].push(kind === "stock" ? { ...DEFAULT_SHEET } :{ label: "", l: "", w: "", qty: "1", rot: true });
+  saveState();
+  renderInputs();
+  if (focus) {
+    const rows = document.querySelectorAll(`#${kind}-body tr`);
+    rows[rows.length - 1].querySelector("input").focus();
+  }
+}
+
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  if (el.dataset.k) {
+    const row = state[el.dataset.k][+el.dataset.i];
+    row[el.dataset.f] = el.type === "checkbox" ? el.checked : el.value;
+  } else if (["units", "kerf", "trim"].includes(el.id)) {
+    state[el.id] = el.value;
+  } else return;
+  saveState();
+  validateInputs();
+});
+document.addEventListener("change", (e) => {
+  if (e.target.type === "checkbox" && e.target.dataset.k) {
+    state[e.target.dataset.k][+e.target.dataset.i].rot = e.target.checked;
+    saveState();
+  }
+});
+document.addEventListener("click", (e) => {
+  const t = e.target;
+  if (t.dataset.add) addRow(t.dataset.add);
+  if (t.dataset.del) {
+    const kind = t.dataset.del;
+    state[kind].splice(+t.dataset.i, 1);
+    if (!state[kind].length) addRow(kind, false);
+    saveState();
+    renderInputs();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); return; }
+  const el = e.target;
+  if (e.key === "Enter" && el.dataset && el.dataset.k) {
+    e.preventDefault();
+    const kind = el.dataset.k, i = +el.dataset.i;
+    if (i === state[kind].length - 1) addRow(kind);
+    else document.querySelector(`input[data-k="${kind}"][data-i="${i + 1}"][data-f="${el.dataset.f}"]`)?.focus();
+  }
+});
+
+$("#btn-run").addEventListener("click", () => run());
+$("#btn-print").addEventListener("click", () => window.print());
+$("#btn-reset").addEventListener("click", () => {
+  if (!confirm("Clear all sheets and panels?")) return;
+  state = clone(BLANK); saveState(); renderInputs();
+  $("#results").innerHTML = `<div class="card empty">Enter your sheet sizes and panels, then press <b>Optimize cuts</b>.</div>`;
+});
+$("#btn-save").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "cut-list.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$("#btn-load").addEventListener("click", () => $("#file").click());
+$("#file").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const s = JSON.parse(await f.text());
+    if (!Array.isArray(s.stock) || !Array.isArray(s.parts)) throw new Error("not a cut list file");
+    state = Object.assign(clone(BLANK), s);
+    saveState(); renderInputs(); run();
+  } catch (err) {
+    alert("Could not open that file: " + err.message);
+  }
+  e.target.value = "";
+});
+
+/* ---------- optimizer (guillotine bin packing) ---------- */
+/*
+ * Every placement splits the free rectangle with straight through-cuts, so every
+ * layout can be cut on a table saw or panel saw. Kerf is removed between a
+ * panel and the offcuts next to it.
+ */
+function orientations(p) {
+  const o = [[p.l, p.w, false]];
+  if (p.rot && Math.abs(p.l - p.w) > EPS) o.push([p.w, p.l, true]);
+  return o;
+}
+function fitsStock(p, s) {
+  return orientations(p).some(([w, h]) => w <= s.uL + EPS && h <= s.uW + EPS);
+}
+// Free-rectangle choice heuristics; lower score is better.
+function score(choice, f, w, h) {
+  const dw = f.w - w, dh = f.h - h;
+  const ss = Math.min(dw, dh), ls = Math.max(dw, dh);
+  switch (choice) {
+    case 0: return [f.w * f.h - w * h, ss]; // best area fit
+    case 1: return [ss, ls];                 // best short side fit
+    case 2: return [ls, ss];                 // best long side fit
+    default: return [f.y + h, f.x];          // bottom-left
+  }
+}
+const CHOICES = 4, SPLITS = 6;
+
+function findSpot(sheets, p, choice) {
+  let best = null;
+  for (const sh of sheets) {
+    for (let i = 0; i < sh.free.length; i++) {
+      const f = sh.free[i];
+      for (const [w, h, r] of orientations(p)) {
+        if (w > f.w + EPS || h > f.h + EPS) continue;
+        const s = score(choice, f, w, h);
+        if (!best || s[0] < best.s[0] - EPS || (Math.abs(s[0] - best.s[0]) <= EPS && s[1] < best.s[1] - EPS))
+          best = { sh, i, w, h, r, s };
+      }
+    }
+  }
+  return best;
+}
+
+function placeAt(b, p, split, kerf) {
+  const { sh, i, w, h } = b;
+  const f = sh.free[i];
+  sh.placed.push({ x: f.x, y: f.y, w, h, r: b.r, p });
+  sh.free.splice(i, 1);
+  const dw = f.w - w, dh = f.h - h;
+  let fullWidthBelow; // true: first cut runs the full width of the free rect, below the panel
+  switch (split) {
+    case 0: fullWidthBelow = dw <= dh; break;           // shorter leftover axis
+    case 1: fullWidthBelow = dw > dh; break;            // longer leftover axis
+    case 2: fullWidthBelow = w * dh > dw * h; break;    // minimise area
+    case 3: fullWidthBelow = w * dh <= dw * h; break;   // maximise area
+    case 4: fullWidthBelow = f.w <= f.h; break;         // shorter axis
+    default: fullWidthBelow = f.w > f.h;                // longer axis
+  }
+  const right = fullWidthBelow
+    ? { x: f.x + w + kerf, y: f.y, w: dw - kerf, h: h }
+    : { x: f.x + w + kerf, y: f.y, w: dw - kerf, h: f.h };
+  const below = fullWidthBelow
+    ? { x: f.x, y: f.y + h + kerf, w: f.w, h: dh - kerf }
+    : { x: f.x, y: f.y + h + kerf, w: w, h: dh - kerf };
+  for (const r of [right, below]) if (r.w > EPS && r.h > EPS) sh.free.push(r);
+}
+
+function pack(order, choice, split, stock, kerf) {
+  const sheets = [], unplaced = [];
+  const left = stock.map((s) => s.qty);
+  for (const p of order) {
+    let best = findSpot(sheets, p, choice);
+    if (!best) {
+      for (let si = 0; si < stock.length; si++) {
+        if (left[si] > 0 && fitsStock(p, stock[si])) {
+          left[si]--;
+          const sh = { si, free: [{ x: 0, y: 0, w: stock[si].uL, h: stock[si].uW }], placed: [] };
+          sheets.push(sh);
+          best = findSpot([sh], p, choice);
+          break;
+        }
+      }
+    }
+    if (!best) { unplaced.push(p); continue; }
+    placeAt(best, p, split, kerf);
+  }
+  return { sheets, unplaced, choice, split, order };
+}
+
+function evaluate(res, stock) {
+  let area = 0, off = 0;
+  for (const sh of res.sheets) {
+    area += stock[sh.si].L * stock[sh.si].W;
+    for (const f of sh.free) off += (f.w * f.h) ** 2; // rewards fewer, larger offcuts
+  }
+  return { un: res.unplaced.length, area, n: res.sheets.length, off };
+}
+function isBetter(a, b) {
+  if (!b) return true;
+  if (a.un !== b.un) return a.un < b.un;
+  if (Math.abs(a.area - b.area) > EPS) return a.area < b.area;
+  if (a.n !== b.n) return a.n < b.n;
+  return a.off > b.off * (1 + 1e-9);
+}
+
+const SORTS = [
+  (a, b) => b.l * b.w - a.l * a.w,
+  (a, b) => Math.max(b.l, b.w) - Math.max(a.l, a.w),
+  (a, b) => (b.l + b.w) - (a.l + a.w),
+  (a, b) => b.l - a.l || b.w - a.w,
+  (a, b) => b.w - a.w || b.l - a.l,
+  (a, b) => Math.min(b.l, b.w) - Math.min(a.l, a.w),
+];
+
+function optimize(items, stock, kerf, budgetMs = 900) {
+  const t0 = performance.now();
+  let best = null, bestScore = null;
+  const consider = (res) => {
+    const sc = evaluate(res, stock);
+    if (isBetter(sc, bestScore)) { best = res; bestScore = sc; return true; }
+    return false;
+  };
+  // 1) Systematic: every sort order x choice rule x split rule.
+  for (const sort of SORTS) {
+    const order = items.slice().sort((a, b) => sort(a, b) || a.t - b.t);
+    for (let c = 0; c < CHOICES; c++)
+      for (let s = 0; s < SPLITS; s++) consider(pack(order, c, s, stock, kerf));
+  }
+  // 2) Local search: perturb the best order and keep improvements.
+  if (items.length > 1) {
+    while (performance.now() - t0 < budgetMs) {
+      const order = best.order.slice();
+      const swaps = 1 + Math.floor(Math.random() * 3);
+      for (let k = 0; k < swaps; k++) {
+        const i = Math.floor(Math.random() * order.length);
+        const j = Math.floor(Math.random() * order.length);
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      const c = Math.random() < 0.7 ? best.choice : Math.floor(Math.random() * CHOICES);
+      const s = Math.random() < 0.7 ? best.split : Math.floor(Math.random() * SPLITS);
+      consider(pack(order, c, s, stock, kerf));
+    }
+  }
+  return best;
+}
+
+/* ---------- run ---------- */
+function collect() {
+  const errors = [];
+  const kerf = state.kerf.trim() === "" ? 0 : num(state.kerf);
+  const trim = state.trim.trim() === "" ? 0 : num(state.trim);
+  if (!(kerf >= 0)) errors.push("Blade kerf must be a number (0 or more).");
+  if (!(trim >= 0)) errors.push("Edge trim must be a number (0 or more).");
+
+  const stock = [];
+  state.stock.forEach((s, i) => {
+    if (!s.label.trim() && !s.l.trim() && !s.w.trim() && !s.qty.trim()) return;
+    const L = num(s.l), W = num(s.w);
+    const qty = s.qty.trim() === "" ? Infinity : num(s.qty);
+    const name = s.label.trim() || `Sheet ${i + 1}`;
+    if (!(L > 0) || !(W > 0)) return errors.push(`Sheet “${name}” needs a length and width.`);
+    if (!(qty > 0) || (qty !== Infinity && !Number.isInteger(qty))) return errors.push(`Sheet “${name}” has an invalid quantity.`);
+    const uL = L - 2 * (trim || 0), uW = W - 2 * (trim || 0);
+    if (uL <= 0 || uW <= 0) return errors.push(`Edge trim is too large for sheet “${name}”.`);
+    stock.push({ label: name, L, W, qty, uL, uW });
+  });
+  if (!stock.length) errors.push("Add at least one sheet size.");
+
+  const types = [];
+  state.parts.forEach((p, i) => {
+    if (!p.label.trim() && !p.l.trim() && !p.w.trim()) return;
+    const l = num(p.l), w = num(p.w);
+    const qty = p.qty.trim() === "" ? 1 : num(p.qty);
+    const name = p.label.trim() || `Panel ${i + 1}`;
+    if (!(l > 0) || !(w > 0)) return errors.push(`Panel “${name}” needs a length and width.`);
+    if (!(qty > 0) || !Number.isInteger(qty)) return errors.push(`Panel “${name}” has an invalid quantity.`);
+    types.push({ t: types.length, label: name, l, w, qty, rot: !!p.rot, color: colorFor(types.length) });
+  });
+  if (!types.length) errors.push("Add at least one panel.");
+  return { errors, kerf: kerf || 0, trim: trim || 0, stock, types };
+}
+
+function run() {
+  const data = collect();
+  const out = $("#results");
+  if (data.errors.length) {
+    out.innerHTML = `<div class="card"><div class="warn" style="margin:0"><b>Please fix:</b><ul>${data.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div></div>`;
+    return;
+  }
+  const btn = $("#btn-run");
+  btn.disabled = true; btn.textContent = "Optimizing…";
+  setTimeout(() => {
+    try {
+      const items = [];
+      const tooBig = [];
+      for (const ty of data.types) {
+        const fits = data.stock.some((s) => fitsStock(ty, s));
+        for (let k = 0; k < ty.qty; k++) (fits ? items : tooBig).push(ty);
+      }
+      const total = items.length + tooBig.length;
+      const budget = total > 400 ? 1500 : 900;
+      const res = items.length ? optimize(items, data.stock, data.kerf, budget) : { sheets: [], unplaced: [] };
+      renderResults(res, data, tooBig);
+    } finally {
+      btn.disabled = false; btn.textContent = "Optimize cuts";
+    }
+  }, 20);
+}
+
+/* ---------- results UI ---------- */
+function renderResults(res, data, tooBig) {
+  const { stock, types, trim, kerf } = data;
+  const u = state.units;
+  let sheetArea = 0, partArea = 0, placedCount = 0;
+  const perStock = stock.map(() => 0);
+  for (const sh of res.sheets) {
+    const st = stock[sh.si];
+    sheetArea += st.L * st.W;
+    perStock[sh.si]++;
+    for (const pl of sh.placed) { partArea += pl.p.l * pl.p.w; placedCount++; }
+  }
+  const totalParts = types.reduce((a, t) => a + t.qty, 0);
+  const util = sheetArea ? (partArea / sheetArea) * 100 : 0;
+
+  // Group identical layouts.
+  const groups = [];
+  const bySig = new Map();
+  for (const sh of res.sheets) {
+    const sig = sh.si + "|" + sh.placed.map((p) => `${p.x},${p.y},${p.w},${p.h},${p.p.t}`).sort().join(";");
+    if (bySig.has(sig)) bySig.get(sig).count++;
+    else { const g = { sh, count: 1 }; bySig.set(sig, g); groups.push(g); }
+  }
+
+  const usedText = stock.map((s, i) => perStock[i] ? `${perStock[i]} × ${esc(s.label)}` : "").filter(Boolean).join(", ") || "—";
+
+  let html = `<div class="card">
+    <h2>Summary</h2>
+    <div class="stats">
+      <div class="stat"><div class="v">${res.sheets.length}</div><div class="k">Sheets needed</div></div>
+      <div class="stat"><div class="v">${util.toFixed(1)}%</div><div class="k">Material used</div></div>
+      <div class="stat"><div class="v">${areaText(sheetArea - partArea)}</div><div class="k">Waste &amp; offcuts</div></div>
+      <div class="stat"><div class="v">${placedCount} / ${totalParts}</div><div class="k">Panels placed</div></div>
+    </div>
+    <p class="hint">Uses ${usedText}. Kerf ${fmt(kerf)} ${u}${trim ? `, edge trim ${fmt(trim)} ${u}` : ""}.</p>`;
+
+  const problems = [];
+  const tally = (arr) => {
+    const m = new Map();
+    for (const p of arr) m.set(p, (m.get(p) || 0) + 1);
+    return [...m].map(([p, n]) => `${n} × ${esc(p.label)} (${fmt(p.l)} × ${fmt(p.w)})`);
+  };
+  if (tooBig.length) problems.push(`<b>Too big for every sheet</b>${tooBig.some((p) => !p.rot) ? " (check the Rotate setting)" : ""}:<ul>${tally(tooBig).map((t) => `<li>${t}</li>`).join("")}</ul>`);
+  if (res.unplaced.length) problems.push(`<b>Not enough sheets.</b> These panels didn't fit in the quantity of stock you listed:<ul>${tally(res.unplaced).map((t) => `<li>${t}</li>`).join("")}</ul>`);
+  if (problems.length) html += `<div class="warn">${problems.join("")}</div>`;
+  html += `</div>`;
+
+  let n = 0;
+  for (const g of groups) {
+    const sh = g.sh, st = stock[sh.si];
+    let a = 0;
+    for (const pl of sh.placed) a += pl.p.l * pl.p.w;
+    const from = n + 1, to = n + g.count;
+    n = to;
+    const title = g.count > 1 ? `Sheets ${from}–${to}` : `Sheet ${from}`;
+    // Parts on this sheet.
+    const m = new Map();
+    for (const pl of sh.placed) {
+      const e = m.get(pl.p) || { n: 0, rot: 0 };
+      e.n++; if (pl.r) e.rot++;
+      m.set(pl.p, e);
+    }
+    const rows = [...m].sort((x, y) => x[0].t - y[0].t).map(([p, e]) =>
+      `<tr><td><span class="swatch" style="background:${p.color.fill};border-color:${p.color.stroke}"></span>${esc(p.label)}</td>
+       <td>${fmt(p.l)} × ${fmt(p.w)}</td><td>${e.n}${g.count > 1 ? ` per sheet` : ""}</td><td>${e.rot ? `${e.rot} rotated` : ""}</td></tr>`).join("");
+
+    html += `<div class="card sheet">
+      <div class="sheet-head">
+        <h3>${title}</h3>${g.count > 1 ? `<span class="badge">× ${g.count} identical</span>` : ""}
+        <span class="meta">${esc(st.label)} · ${fmt(st.L)} × ${fmt(st.W)} ${u} · ${((a / (st.L * st.W)) * 100).toFixed(1)}% used</span>
+      </div>
+      <div class="svgwrap">${sheetSVG(sh, st, trim)}</div>
+      <table class="list"><thead><tr><th>Panel</th><th>Size (L × W)</th><th>Qty</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+  }
+  $("#results").innerHTML = html;
+}
+
+function sheetSVG(sh, st, trim) {
+  const L = st.L, W = st.W;
+  const base = Math.min(L, W) / 16;
+  const margin = base * 1.6;
+  const vbW = L + margin, vbH = W + margin;
+  let s = `<svg viewBox="${-margin} ${-margin} ${vbW} ${vbH}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">`;
+  // Overall dimensions.
+  s += `<text x="${L / 2}" y="${-margin * 0.35}" font-size="${base * 0.8}" text-anchor="middle" fill="#6a6f76">${fmt(L)}</text>`;
+  s += `<text x="${-margin * 0.35}" y="${W / 2}" font-size="${base * 0.8}" text-anchor="middle" fill="#6a6f76" transform="rotate(-90 ${-margin * 0.35} ${W / 2})">${fmt(W)}</text>`;
+  // Sheet (anything not covered by a panel or labelled offcut is kerf or trim waste).
+  s += `<rect x="0" y="0" width="${L}" height="${W}" fill="url(#hatch)" stroke="#8a7350" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+  // Usable offcuts.
+  const minOff = Math.min(L, W) * 0.04;
+  for (const f of sh.free) {
+    const x = trim + f.x, y = trim + f.y;
+    s += `<rect x="${x}" y="${y}" width="${f.w}" height="${f.h}" fill="#f7f1e4" stroke="#c9b48a" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"><title>Offcut ${fmt(f.w)} × ${fmt(f.h)}</title></rect>`;
+    if (f.w >= minOff && f.h >= minOff) {
+      const txt = `${fmt(f.w)} × ${fmt(f.h)}`;
+      const fs = Math.min(base * 0.7, f.h / 2.2, f.w / (txt.length * 0.62));
+      if (fs > base * 0.2)
+        s += `<text x="${x + f.w / 2}" y="${y + f.h / 2}" font-size="${fs}" text-anchor="middle" dominant-baseline="central" fill="#a08a60">${txt}</text>`;
+    }
+  }
+  // Panels.
+  for (const pl of sh.placed) {
+    const x = trim + pl.x, y = trim + pl.y, p = pl.p;
+    const dims = `${fmt(p.l)} × ${fmt(p.w)}${pl.r ? " ↻" : ""}`;
+    s += `<g><title>${esc(p.label)}: ${fmt(p.l)} × ${fmt(p.w)}${pl.r ? " (rotated)" : ""}</title>`;
+    s += `<rect x="${x}" y="${y}" width="${pl.w}" height="${pl.h}" fill="${p.color.fill}" stroke="${p.color.stroke}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+    const chars = Math.max(p.label.length, dims.length);
+    const fs = Math.min(base, pl.h / 3, pl.w / (chars * 0.6));
+    if (fs > base * 0.18) {
+      s += `<text x="${x + pl.w / 2}" y="${y + pl.h / 2 - fs * 0.6}" font-size="${fs}" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="#1f2328">${esc(p.label)}</text>`;
+      s += `<text x="${x + pl.w / 2}" y="${y + pl.h / 2 + fs * 0.65}" font-size="${fs * 0.85}" text-anchor="middle" dominant-baseline="central" fill="#3b3f45">${dims}</text>`;
+    }
+    s += `</g>`;
+  }
+  s += `</svg>`;
+  return s;
+}
+
+renderInputs();
+run();
+</script>
+</body>
+</html>
