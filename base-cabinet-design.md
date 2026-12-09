@@ -3,10 +3,10 @@
 ## Materials
 | Item | Spec |
 |---|---|
-| Carcass | 18 mm plywood |
+| Carcass | "18 mm" plywood, **actually 17 mm** (carcasses built at 17). Formulas below still use 18; to be reworked. |
 | Back | 9 mm board |
-| Drawer boxes | 12 mm plywood |
-| Drawer bottoms | 9 mm plywood |
+| Drawer boxes | 12 mm plywood (nominal; actual thickness to be measured) |
+| Drawer bottoms | 9 mm plywood (nominal; actual thickness to be measured) |
 | Sheet size | 2440 × 1220 mm |
 | Saw kerf | 3 mm |
 
@@ -97,30 +97,75 @@ Front and back fit between the sides. The bottom sits in a 6 mm deep groove in a
 Bottom size assumes a 6 mm groove with 1 mm clearance at each edge: (W − 78) + 2 × 5 by (540 − 2 × 12) + 2 × 5.
 **Groove:** 9 mm wide × 6 mm deep, from 13 to 22 mm up from the bottom edge, in all four box parts.
 
-## Standard base cabinet: 4 drawers
-Four equal drawers: identical fronts and identical boxes.
-Assumptions: full-overlay fronts; 3 mm gaps between fronts, 4 mm below the worktop; bottom front flush with the underside of the carcass. Heights are measured from the **bottom edge of the cabinet side** (carcass 725, base top at 18, top panel underside at 707). Same for every cabinet width.
+## Standard base cabinet: 3 drawers
+Defined by **clear height**: from the top face of a drawer's bottom panel to the lowest point above it (the next runner's bottom edge, or the underside of the carcass top). That is the tallest item that can stand in the drawer. Exact values, no allowance for runner sag or adjustment.
 
-| Drawer | Front (bottom → top) | Runner bottom edge | Box side bottom edge | Box top | Clearance above |
-|---|---|---|---|---|---|
-| 4 (top) | 543 → 721 | 543 | 558.5 | 693.5 | 13.5 to top panel |
-| 3 | 362 → 540 | 362 | 377.5 | 512.5 | 30.5 to runner 4 |
-| 2 | 181 → 359 | 181 | 196.5 | 331.5 | 30.5 to runner 3 |
-| 1 (bottom) | 0 → 178 | 19 (on base + 1) | 34.5 | 169.5 | 11.5 to runner 2 |
+Heights are measured from the **bottom edge of the cabinet side**: carcass 725, 17 mm ply, base top at 17, top panel underside at 708, clear inside height 691. Same for every cabinet width.
 
-- **Fronts:** 4 × 178 high, (W − 3) wide (1.5 mm gap each side; adjust to suit adjacent cabinets).
-- **Boxes:** all H = 135. Usable inside depth 135 − 13 − 9 = 113.
-- The bottom drawer sets the box height: its runner sits on the base panel, 19 above its front's bottom edge, leaving max H = 139.5. 135 keeps 11.5 clearance.
-- Runners 2–4: bottom edge level with the bottom edge of their front, so each runner is hidden behind its own front.
-- Fitting: runner spacer heights above the base panel = **1, 163, 344, 525**. Rest each runner on a spacer cut to that height.
-- Runner fixing screws ≈ 38 above each runner bottom edge (≈ 57, 219, 400, 581 from the bottom of the side); confirm against the runner itself.
-- Rule for other layouts: H ≤ (next runner − 7) − (runner + 15.5).
+Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the box bottom, then 9 bottom, so the top face of the bottom = runner + 37.5. Box side bottom edge = runner + 15.5.
+
+| Drawer | Runner bottom edge | Box side bottom edge | Top face of bottom panel | Clear height | Limited by | Max box height H (7 mm clearance) |
+|---|---|---|---|---|---|---|
+| 3 (top) | 546.25 | 561.75 | 583.75 | **124.25** | carcass top at 708 | 139.25 |
+| 2 | 384.5 | 400 | 422 | **124.25** | runner 3 at 546.25 | 139.25 |
+| 1 (bottom) | 17 (on base) | 32.5 | 54.5 | **330** | runner 2 at 384.5 | 345 |
+
+- Bottom drawer: pans, bottles, tall items. Upper drawers: a 400 g tin (~110 mm) stands upright.
+- Runners fitted into assembled carcasses, so no +1 mm on the bottom runner.
+- Fitting: runner spacer heights above the base panel = **0 (on base), 367.5, 529.25**.
+- Runner fixing screws ≈ 38 above each runner bottom edge; confirm against the runner itself.
+- Rule: clear height = next runner (or 708) − (runner + 37.5). Box H ≤ (next runner or 708) − 7 − (runner + 15.5).
+- To decide: box heights and drawer fronts (heights, gaps, alignment with runners).
+
+## Sink cabinet
+### Sink: Butler & Rose fluted fireclay Belfast, 595 × 450 (BR-FLUBUT01)
+Source: tapwarehouse.com product page and technical drawing.
+
+| Item | mm |
+|---|---|
+| Overall width × depth × height | 595 × 450 × 220 |
+| Bowl (inside) | 551 × 406 × 198 deep |
+| Front wall (bowl to outer front face) | 22 |
+| Waste | centred in width, centre 115 from the back edge |
+| Overflow | Ø35 in the back wall, centre 47 below the rim (integral overflow) |
+| Fluted front apron | flutes 22 wide × 3.5 deep, starting 45 below the rim |
+| Ceramic tolerance | ±3% (up to ≈ ±18 on width): measure the actual sink before cutting anything |
+
+Sit-on mounting; no tap holes (tap mounted in the worktop behind the sink); waste and pipework sold separately. Capacity 28.1 L.
+
+### Sink position (decided)
+- Rim immediately below the worktop: rim at 875 from the floor (= 725, carcass top level); sink base at **655 from the floor = 505 above the bottom of the carcass**.
+- Fluted front overhangs the cabinet and is flush with the worktop front edge: 50 ahead of the carcass front, ≈ 33 proud of the drawer/door fronts. Sink back edge 400 behind the carcass front.
+- Worktop cut right through at the front: it wraps the sides and back of the sink; the fluted rim is exposed at the front.
+
+### Sink cabinet construction (option A: sides cut down)
+- Width 600 (final value after measuring the actual sink).
+- Both sides notched at the top front: cut down to **505** from the front edge back to just behind the sink (≈ 405); full height (725) behind that to the back.
+- Sink sits on the side top edges at 505, plus a **front rail** and a **back rail** fixed between the sides with their tops at 505. The rails matter: a narrower-than-nominal sink bears on less of the side edges.
+- No carcass top panel. Base panel, back and legs as standard.
+- Doors below the sink: **pair of doors**; front plane as the drawer fronts; height ≈ 505 minus a gap under the sink. Hinges to be designed.
 
 ## Fusion 360 model
-`fusion/BaseCabinet/BaseCabinet.py` builds this cabinet (asks for the width). Its constants mirror this file; update both together.
+`fusion/BaseCabinet/BaseCabinet.py` builds the cabinet (asks for the width). **Out of date:** it still builds the earlier 4-drawer, 18 mm design; update it once the 3-drawer boxes and fronts are settled.
+
+## Fronts and doors (working assumptions)
+- Full overlay, 3 mm gap between neighbouring fronts/doors → overlay 17 − 1.5 = **15.5** per side; front width = cabinet width − 3.
+- Sink cabinet (600): pair of doors, (600 − 3 − 3) / 2 = **297** wide each, ≈ 502 high (3 mm gap under the sink).
+- No shared partitions: every cabinet has its own sides, so no hinges on both faces of one panel.
+- Hinge side: Blum specifies a minimum gap (door thickness / overlay / cup boring distance) to avoid binding; check 3 mm against the catalogue table.
+- Toe-kick (proposed, not confirmed): plinth face 100 behind the worktop edge (50 behind the carcass front); front legs move back to ≈ 70.
+
+## Where we left off (2026-12-09)
+Next topic: **Blum door hinges for the sink cabinet.** Waiting for catalogue pages in `blum/`: CLIP top BLUMOTION 110° (full overlay), mounting plates, overlay table and minimum-gap table. Then: cup boring distance, plate type/height, hinge positions on a 297 × 502 door.
+
+Also raised and still open: keeping cabinet widths uniform across the run. Approach discussed: standard 600 cabinets; sink cabinet sized to the **measured** sink (+3–4 mm) and built last; any leftover length goes into one filler or one odd cabinet at a run end/corner. Needs: wall lengths, corners, appliances and widths, sink position.
 
 ## Open items
 - [ ] Confirm the worktop overhang (30 mm, which puts the cabinet backs 71 mm from the wall)
-- [ ] Cabinet list: widths and number of drawers in each (with front heights), and which one is the sink unit
-- [ ] Drawer front width/gap at the sides and between adjacent cabinets
-- [ ] Drawer fronts: full overlay? Gap between fronts? Cut from the same plywood, or bought in?
+- [ ] Confirm toe-kick/plinth position and plinth thickness
+- [ ] Run layout: wall lengths, corners, appliances, sink position
+- [ ] Measure the actual sink, then fix the sink cabinet width
+- [ ] Hinge choice and positions (needs Blum pages)
+- [ ] Drawer box heights and drawer front heights for the 3-drawer cabinet
+- [ ] Fronts: cut from the same plywood, or bought in?
+- [ ] Update the Fusion script (3 drawers, 17 mm carcass, sink cabinet)
