@@ -152,11 +152,20 @@ Sit-on mounting; no tap holes (tap mounted in the worktop behind the sink); wast
 - Full overlay, 3 mm gap between neighbouring fronts/doors → overlay 17 − 1.5 = **15.5** per side; front width = cabinet width − 3.
 - Sink cabinet (600): pair of doors, (600 − 3 − 3) / 2 = **297** wide each, ≈ 502 high (3 mm gap under the sink).
 - No shared partitions: every cabinet has its own sides, so no hinges on both faces of one panel.
-- Hinge side: Blum specifies a minimum gap (door thickness / overlay / cup boring distance) to avoid binding; check 3 mm against the catalogue table.
+- Hinge side: Blum specifies a minimum gap (door thickness / overlay / cup boring distance) to avoid binding; see the hinge section below.
+
+### Hinge: Blum CLIP top BLUMOTION 110°, overlay, screw-on boss: **71B3550**
+Source: Blum catalogue 2027/2028, pp. 70–71 (`blum/page0074.pdf`, `page0075.pdf`).
+- Mounting plates sold separately (catalogue p. 144, not yet in `blum/`).
+- Overlay FA vs cup drilling distance TB (edge of door to edge of the Ø35 cup hole), mounting plate spacing MD = 0: **FA = 11 + TB**, TB 3–7 → FA 14–18. (MD 3 gives FA 11–15.)
+- For FA 15.5 on MD 0: **TB = 4.5**.
+- Minimum gap F, 16 / 18 mm front, any TB: 0.5 / 0.8 mm (+0.2 / +0.4 if using +2 mm side adjustment). The planned 3 mm gap is ample for 17 mm doors.
+- Cup: Ø35, screw-on; "min 13" in the screw-on drawing (cup depth/front thickness); 17 mm doors are fine.
+- Adjustment: depth (spiral screw), side ±2 mm, height per the mounting plate.
 - Toe-kick (proposed, not confirmed): plinth face 100 behind the worktop edge (50 behind the carcass front); front legs move back to ≈ 70.
 
 ## Where we left off (2026-12-09)
-Next topic: **Blum door hinges for the sink cabinet.** Waiting for catalogue pages in `blum/`: CLIP top BLUMOTION 110° (full overlay), mounting plates, overlay table and minimum-gap table. Then: cup boring distance, plate type/height, hinge positions on a 297 × 502 door.
+Next topic: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, TB 4.5 on a 0 mm plate for 15.5 overlay). Still to do: choose the mounting plate (needs catalogue p. 144), hinge positions on the 297 × 502 doors.
 
 Also raised and still open: keeping cabinet widths uniform across the run. Approach discussed: standard 600 cabinets; sink cabinet sized to the **measured** sink (+3–4 mm) and built last; any leftover length goes into one filler or one odd cabinet at a run end/corner. Needs: wall lengths, corners, appliances and widths, sink position.
 
