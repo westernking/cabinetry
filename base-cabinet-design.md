@@ -148,6 +148,16 @@ Sit-on mounting; no tap holes (tap mounted in the worktop behind the sink); wast
 ## Fusion 360 model
 `fusion/BaseCabinet/BaseCabinet.py` builds the cabinet (asks for the width). **Out of date:** it still builds the earlier 4-drawer, 18 mm design; update it once the 3-drawer boxes and fronts are settled.
 
+## Run layout decisions
+- All carcasses 600 wide.
+- Built-in dishwasher next to the sink cabinet, needs a 600 cavity. **No dishwasher carcass:** the cavity is the 600 gap between the sink cabinet side and the next cabinet's side (or an end panel). Dishwasher front = 597, same as every other front.
+- Dishwasher is to the **right of the sink cabinet**. Its left wall is the sink cabinet side, which is cut down for the sink (front ≈ 405, from 655 to 875 above the floor), so there the wall is the sink itself. Consequences:
+  - Fix the dishwasher with **top brackets to the worktop underside** (plus side brackets into the right-hand cabinet); left side brackets only low down or behind the notch.
+  - The sink must not overhang into the cavity: any extra sink width must not go on the dishwasher side. Measure the sink first.
+  - Seal the cut edges of the side notch against steam; fit the dishwasher's moisture strip under the worktop.
+  - The fluted apron stands 33 proud of the dishwasher door; no clash as long as the sink stays out of the cavity width.
+- Dishwasher model: not yet known (needed for fixing method, cavity height range, door panel limits).
+
 ## Fronts and doors (working assumptions)
 - Full overlay, 3 mm gap between neighbouring fronts/doors → overlay 17 − 1.5 = **15.5** per side; front width = cabinet width − 3.
 - Sink cabinet (600): pair of doors, (600 − 3 − 3) / 2 = **297** wide each, ≈ 502 high (3 mm gap under the sink).
