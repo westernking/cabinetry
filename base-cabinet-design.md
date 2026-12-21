@@ -3,7 +3,7 @@
 ## Materials
 | Item | Spec |
 |---|---|
-| Carcass | "18 mm" plywood, **actually 17 mm** (carcasses built at 17). The drawer formulas use 17; the carcass panel table still uses 18, to be reworked. |
+| Carcass | "18 mm" plywood, **actually 17 mm** (carcasses built at 17). All formulas use 17. |
 | Back | 9 mm board |
 | Drawer boxes | 12 mm plywood (nominal; actual thickness to be measured) |
 | Drawer bottoms | 12 mm plywood (nominal; actual thickness to be measured) |
@@ -21,9 +21,9 @@
 ## Depths
 | Item | mm |
 |---|---|
-| Carcass (sides) | 600 |
+| Carcass inside depth (sides, base, top) | **580** (fixed, 2026-12-21) |
 | Back panel (fixed on behind the sides) | 9 |
-| **Carcass overall** | **609** |
+| **Carcass overall** | **589** |
 | Worktop depth | 720 |
 | Gap between worktop and wall | 10 |
 | **Wall to front of worktop** | **730** |
@@ -33,11 +33,11 @@
 |---|---|
 | Worktop overhang past doors | 30 |
 | Door + hinge gap | 20 |
-| Carcass + back | 609 |
-| Gap from back panel to wall (services; worktop supported on a wall batten at 875 mm) | 71 |
+| Carcass + back | 589 |
+| Gap from back panel to wall (services; worktop supported on a wall batten at 875 mm) | 91 |
 | **Wall to front of worktop** | **730** |
 
-Carcass depth is kept at 600 so two sides fit across a 1220 sheet (600 + 600 + 3 kerf = 1203).
+Two sides fit across a 1220 sheet (580 + 580 + 3 kerf = 1163).
 
 ## Carcass construction
 - Sides are full height; the top and base fit between them.
@@ -47,12 +47,12 @@ Carcass depth is kept at 600 so two sides fit across a 1220 sheet (600 + 600 + 3
 ## Panel formulas (cabinet width W)
 | Panel | Qty | Size (mm) | Material |
 |---|---|---|---|
-| Side | 2 | 725 × 600 | 18 ply |
-| Base | 1 | (W − 36) × 600 | 18 ply |
-| Top | 1 | (W − 36) × 600 | 18 ply |
+| Side | 2 | 725 × 580 | 17 ply |
+| Base | 1 | (W − 34) × 580 | 17 ply |
+| Top | 1 | (W − 34) × 580 | 17 ply |
 | Back | 1 | W × 725 | 9 mm |
 
-Clear inside width = W − 36. Clear inside height = 725 − 36 = 689. Clear inside depth = 600.
+Clear inside width = W − 34. Clear inside height = 725 − 34 = 691. Clear inside depth = 580.
 
 ## Drawers
 - All base cabinets are drawer units only (no doors, no shelves).
@@ -64,7 +64,7 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 | Nominal length (NL) | 550 mm |
 | Dynamic load | 40 kg |
 | Type | Concealed full extension, BLUMOTION S soft-close (TIP-ON BLUMOTION / SERVO-DRIVE compatible) |
-| Min. clear cabinet depth | NL + 3 = 553 (+1 if runners fitted before carcass assembly; +12 with side stabilisation). 600 available ✔ |
+| Min. clear cabinet depth | NL + 3 = 553 (+1 if runners fitted before carcass assembly; +12 with side stabilisation). 580 available ✔ |
 | Locking devices | **T51.7601**, ordered separately (left and right) |
 | Side stabilisation set (optional, wide drawers) | ZS7M600MU, for cabinet widths up to 1400 |
 | Drilling template | T65.1000.02 |
@@ -84,21 +84,22 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 | Lowest runner | may sit on the base panel (+1 mm if runners fitted before carcass assembly) | |
 | Outside drawer width | SKW + 2 × 12 | **W − 52** |
 | Space for the locking device, under the box behind its front | 75 in from the inside of each side | |
-| Clearance in the skirt of the box back for the runner | 75 in from the inside of each side (125 with TIP-ON BLUMOTION) | **notch 75 wide × 14 high** at both bottom corners of the back |
-| Rear hole for the runner hook | Ø6, 10 deep, drilled into the rear face of the box back | centre 7 in from the inside of the side, 11 above the underside of the bottom (= **25** above the bottom edge of the box) |
+| Clearance for the runner at the back of the box | 75 in from the inside of each side (125 with TIP-ON BLUMOTION) | **no skirt on the back**, so nothing to notch |
+| Rear holes for the runner hooks | Ø6, 10 deep, drilled into the rear face of the box | centre 7 in from the inside of the side, 11 above the underside of the bottom (= **25** above the bottom edge of the sides). The hole straddles the joint: about two thirds in the bottom, the rest in the back. Drill after the bottom is glued and screwed to the back; keep screws clear of it |
 
 ### Drawer box parts (cabinet width W, box height H to be set per drawer)
-Front and back fit between the sides. The bottom sits in a 6 mm deep groove in all four parts, raised off the bottom edge of the sides to clear the runners and locking devices.
+Front and back fit between the sides. The bottom sits in a 6 mm deep groove in the front and sides, 14 up from their bottom edge. **At the rear the bottom runs out flush with the back of the box, and the back stands on top of it** (decided 2026-12-21): no groove, skirt or notches in the back.
 
 | Part | Qty | Size (mm) | Material |
 |---|---|---|---|
 | Box side | 2 | 540 × H | 12 ply |
-| Box front / back | 2 | (W − 76) × H | 12 ply |
-| Box bottom | 1 | (W − 66) × 526 | 12 ply |
+| Box front | 1 | (W − 76) × H | 12 ply |
+| Box back | 1 | (W − 76) × (H − 26) | 12 ply |
+| Box bottom | 1 | (W − 66) × 533 | 12 ply |
 
-Bottom size assumes a 6 mm groove with 1 mm clearance at each edge: (W − 76) + 2 × 5 by (540 − 2 × 12) + 2 × 5.
-Widths based on 17 mm carcass sides. For W = 600: box front/back **524**, outside box width **548**, bottom **534 × 526**.
-**Groove:** 12 mm wide × 6 mm deep, from 14 to 26 mm up from the bottom edge, in all four box parts. Cut the width to the measured ply thickness.
+Bottom size assumes a 6 mm groove with 1 mm clearance at the front and side edges: (W − 76) + 2 × 5 by (540 − 12) + 5.
+Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × (H − 26)** (124 single, 296 double), outside box width **548**, bottom **534 × 533**.
+**Groove:** 12 mm wide × 6 mm deep, from 14 to 26 mm up from the bottom edge, in the front and both sides (full length). Cut the width to the measured ply thickness.
 
 ## Standard base cabinet: 4 equal drawer spaces (decided 2026-12-21)
 Replaces the earlier 3-drawer layout built around a 330 clear bottom drawer. The clear inside height (691) is divided into **4 equal spaces of 172.75**. Every cabinet side is marked out the same way, and can be fitted as:
@@ -123,7 +124,7 @@ Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the b
 
 - 3-drawer version with the double at the bottom: runners at positions 1, 3 and 4.
 - Runners fitted into assembled carcasses, so no +1 mm on the bottom runner.
-- Box heights (recommended): **150** single, **322** double; front, back and sides all the same height. The drawers get fronts with pulls, so no finger gap is needed.
+- Box heights (recommended): **150** single, **322** double; front and sides the same height, back 26 less with its top edge level. The drawers get fronts with pulls, so no finger gap is needed.
 - To decide: drawer face heights and gaps.
 
 ## Sink cabinet
@@ -158,9 +159,11 @@ Replaces option A (notched sides). Reason: the dishwasher fixes with screws driv
 - Doors below the sink: **pair of doors**; front plane as the drawer fronts; height ≈ 505 minus a gap under the sink. Hinges to be designed.
 
 ## Fusion 360 model
-`fusion/BaseCabinet/BaseCabinet.py` builds the cabinet (asks for the width). **Out of date:** it still builds the earlier 4-drawer, 18 mm design; update it once the drawer boxes and fronts are settled.
+`fusion/BaseCabinet` builds the complete cabinet: carcass with pilot holes for the runner screws, drawer boxes, runners, legs and worktop. Asks for the width and 4 or 3 drawers. Drawer faces are not included until their sizes are decided; the sink cabinet is not modelled.
 
 `fusion/MoventoRunnerLeft` and `fusion/MoventoRunnerRight` each build a space model of one runner with all 18 mounting holes, to insert once per drawer at the heights above. Origin: inside face of the cabinet side, its front edge, runner bottom edge. The six main screw positions are catalogue values; the spare holes and the profile shape are scaled off Blum's drawings (about ±1 mm).
+
+`fusion/DrawerBoxSingle` builds the single drawer box, one coloured component per part, on the same origin as the left runner.
 
 ## Run layout decisions
 - All carcasses 600 wide, **except the sink cabinet** (≈ 634: measured sink + ≈ 4 + 34; see above).
@@ -194,11 +197,11 @@ Then: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, 
 Also raised and still open: keeping cabinet widths uniform across the run. Approach discussed: standard 600 cabinets; sink cabinet sized to the **measured** sink (+3–4 mm) and built last; any leftover length goes into one filler or one odd cabinet at a run end/corner. Needs: wall lengths, corners, appliances and widths, sink position.
 
 ## Open items
-- [ ] Confirm the worktop overhang (30 mm, which puts the cabinet backs 71 mm from the wall)
+- [ ] Confirm the worktop overhang (30 mm, which puts the cabinet backs 91 mm from the wall)
 - [ ] Confirm toe-kick/plinth position and plinth thickness
 - [ ] Run layout: wall lengths, corners, appliances, sink position
 - [ ] Measure the actual sink, then fix the sink cabinet width
 - [ ] Hinge choice and positions (needs Blum pages)
 - [ ] Drawer face heights, gaps and pull positions
 - [ ] Fronts: cut from the same plywood, or bought in?
-- [ ] Update the Fusion script (4-space drawer layout, 17 mm carcass, sink cabinet)
+- [ ] Fusion: add drawer faces to the base cabinet script; model the sink cabinet

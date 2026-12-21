@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Single drawer box for Blum MOVENTO 760H5500S runners, with one brightly coloured component per part. Asks for the cabinet width and builds the box in a new document."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}

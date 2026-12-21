@@ -1,10 +1,20 @@
-"""Fusion 360 script: four-drawer kitchen base cabinet (Blum MOVENTO 760H5500S).
+"""Fusion 360 script: complete base cabinet with drawer boxes and runners.
 
-Builds a new design document with one component per part:
-carcass, four identical drawer boxes (grooved, with bottoms), four fronts,
-runner zones, legs and a reference worktop.
+Asks for the cabinet width and for 4 drawers (all single) or 3 (a double at the
+bottom, two singles above), then builds everything in a new document:
+    carcass          sides (with pilot holes for the runner screws), base, top, back
+    drawer boxes     one coloured component per part, repeated for each drawer
+    runners          Blum MOVENTO 760H5500S, left and right, for each drawer
+    legs, worktop    placeholders, for reference
 
-All dimensions follow base-cabinet-design.md in this repository.
+Drawer faces are not included yet: their sizes are still to be decided.
+
+Origin: outside bottom front corner of the left cabinet side. Left and right
+are as you face the front of the cabinet.
+
+All dimensions follow base-cabinet-design.md in this repository. The drawer box
+and runner shapes match DrawerBoxSingle, MoventoRunnerLeft and MoventoRunnerRight,
+so make any change in both places.
 Run from Utilities > Add-ins > Scripts and Add-ins.
 """
 
@@ -15,190 +25,390 @@ import adsk.fusion
 
 MM = 0.1  # the Fusion API works in centimetres
 
-# ---------------------------------------------------------------------------
-# Design values (mm). Keep in step with base-cabinet-design.md.
-# ---------------------------------------------------------------------------
+# --- Carcass (mm) -----------------------------------------------------------
 CARCASS_H = 725
-CARCASS_D = 600
-T_CARCASS = 18          # carcass plywood
-T_BACK = 9              # back board, fixed on behind the sides
-T_BOX = 12              # drawer box sides, front and back
-T_BOX_BOTTOM = 9        # drawer box bottom
-T_FRONT = 18            # drawer fronts (material to be confirmed)
+CARCASS_D = 580         # inside depth; the back is fixed on behind
+T_CARCASS = 17
+T_BACK = 9              # fixed on behind the sides
 
-LEG_H = 150
-LEG_SIZE = 40           # placeholder legs
-LEG_INSET = 50
+LEG_H = 150             # legs are placeholders
+LEG_SIZE = 40
+LEG_INSET_SIDE = 50
+LEG_INSET_FRONT = 70
+LEG_INSET_BACK = 50
 
 WORKTOP_T = 25
 WORKTOP_D = 720
-WORKTOP_FRONT = 50      # worktop front edge ahead of the carcass: 30 overhang + 20 front/gap
+WORKTOP_FRONT = 50      # worktop front edge ahead of the carcass
 
-# MOVENTO 760H5500S
-RUNNER_NL = 550
-RUNNER_SIDE_SPACE = 21  # cabinet side to inner face of drawer side
-RUNNER_TO_BOX = 15.5    # runner bottom edge to drawer side bottom edge (28.5 - 13 recess)
-BOX_L = RUNNER_NL - 10  # 540
+# --- Drawer layout (mm) -----------------------------------------------------
+SPACES = 4
+PITCH = (CARCASS_H - 2 * T_CARCASS) / SPACES    # 172.75
+SINGLE_H, DOUBLE_H = 150, 322
+LAYOUTS = {             # (space the runner sits in, counted from 0; box name; box height)
+    4: [(0, "Single", SINGLE_H), (1, "Single", SINGLE_H),
+        (2, "Single", SINGLE_H), (3, "Single", SINGLE_H)],
+    3: [(0, "Double", DOUBLE_H), (2, "Single", SINGLE_H), (3, "Single", SINGLE_H)],
+}
 
-# Drawer box
-BOX_H = 135
-GROOVE_FROM_BOTTOM = 13  # bottom recess: side bottom edge to underside of the bottom
+# --- Drawer box (mm) --------------------------------------------------------
+BOX_L = 540             # runner length 550 - 10
+T_BOX = 12              # sides, front and back
+T_BASE = 12             # base panel
+SKIRT = 14              # bottom edge of the box to underside of the base
 GROOVE_DEPTH = 6
-BOTTOM_CLEARANCE = 1     # play per edge inside the groove
+BASE_PLAY = 1           # gap between the base edge and the bottom of the groove
 
-# Fronts (full overlay)
-FRONT_H = 178
-FRONT_SIDE_GAP = 1.5
-FRONT_BOTTOMS = [0, 181, 362, 543]   # bottom edge of each front, bottom drawer first
-RUNNER_BOTTOMS = [19, 181, 362, 543]  # bottom edge of each runner
+# --- Runner: dimensions printed by Blum (mm) --------------------------------
+NL = 550                                    # nominal length
+SCREW_DEPTHS = [19, 37, 69, 243, 261, 293]  # holes Blum says to use, from the front edge
+SCREW_HEIGHT = 38                           # above the runner bottom edge
+SIDE_SPACE = 21                             # cabinet side to inside of drawer side
+BASE_HEIGHT = 28.5                          # runner bottom to underside of drawer base
+HOOK_IN, HOOK_UP = 7, 11                    # hook: from inside of drawer side; above underside of base
+HOOK_DIA, HOOK_DEPTH = 6, 10
+PILOT_DIA, PILOT_DEPTH = 2.7, 8             # for 3.5 x 15 mm chipboard screws
+
+# --- Scaled off Blum's drawings: good to about 1 mm (mm) --------------------
+# Holes from data sheet TD-132/1, p. 13. The spare top holes follow the 9 mm
+# hole spacing; the lower row and the rear hole are measured off the drawing.
+SPARE_DEPTHS = [10, 28, 51, 60, 252, 275, 284]   # top row, at SCREW_HEIGHT
+LOWER_HEIGHT = 26
+LOWER_DEPTHS = [10, 19, 28, 37]
+REAR_HOLE_DEPTH = 329                       # optional extra screw, at LOWER_HEIGHT
+CABINET_PROFILE = (2, 367)                  # start and end of the fixed part
+FLANGE_T, FLANGE_H = 2, 49
+FOOT_H = 3.5
+RAIL_IN, RAIL_OUT, RAIL_H = 22, 54, 14.5
+DRAWER_IN, DRAWER_OUT = 22.5, 51
+HOUSING_OUT, HOUSING_LOW, HOUSING_HIGH = 65.5, 4, 27.5
+DRAWER_PROFILE_START = 16                   # behind the box front
+HOOK_PLATE_T, HOOK_PLATE_UP = 8, 15
+MOUNT_HOLE_DIA = 6
+
+HOLE_GROUPS = [
+    ("Mounting holes: use these", [(d, SCREW_HEIGHT) for d in SCREW_DEPTHS]),
+    ("Mounting hole: optional rear", [(REAR_HOLE_DEPTH, LOWER_HEIGHT)]),
+    ("Mounting holes: spare", [(d, SCREW_HEIGHT) for d in SPARE_DEPTHS]
+     + [(d, LOWER_HEIGHT) for d in LOWER_DEPTHS]),
+]
+
+
+COLOURS = {
+    "Cabinet Left Side": (255, 140, 0),         # orange
+    "Cabinet Right Side": (0, 220, 230),        # cyan
+    "Cabinet Base": (140, 60, 255),             # purple
+    "Cabinet Top": (170, 255, 0),               # lime
+    "Cabinet Back": (255, 150, 190),            # pink
+    "Drawer Box Left Side": (255, 30, 30),      # red
+    "Drawer Box Right Side": (0, 110, 255),     # blue
+    "Drawer Box Front": (255, 225, 0),          # yellow
+    "Drawer Box Back": (0, 200, 60),            # green
+    "Drawer Box Base": (255, 0, 200),           # magenta
+    "Left Runner": (235, 235, 235),             # white
+    "Right Runner": (80, 80, 80),               # dark grey
+    "Leg": (20, 20, 20),                        # black
+    "Worktop": (150, 90, 40),                   # brown
+}
 
 
 class Space:
-    """Maps cabinet coordinates (x across, d front-to-back, h up; mm) to model cm.
+    """Maps cabinet coordinates (x across, d depth, h up; mm) to model cm.
 
-    Works with either the Z-up or the Y-up modelling preference, so the
-    cabinet always stands upright with its front facing the Front view.
+    ox and oh move the origin, so a part can be drawn from its own reference point.
     """
 
-    def __init__(self, z_up):
-        self.z_up = z_up
+    def __init__(self, z_up, ox=0, oh=0):
+        self.z_up, self.ox, self.oh = z_up, ox, oh
 
-    def xyz(self, x, d, h):
+    def shifted(self, ox, oh):
+        return Space(self.z_up, self.ox + ox, self.oh + oh)
+
+    def _cm(self, x, d, h):
         if self.z_up:
             return x * MM, d * MM, h * MM
         return x * MM, h * MM, -d * MM
 
-    def vector(self, x, d, h):
-        return adsk.core.Vector3D.create(*self.xyz(x, d, h))
+    def point(self, x, d, h):
+        return adsk.core.Point3D.create(*self._cm(x + self.ox, d, h + self.oh))
 
-    def matrix(self, x=0, d=0, h=0):
-        m = adsk.core.Matrix3D.create()
-        m.translation = self.vector(x, d, h)
-        return m
+    def move(self, x=0, d=0, h=0):
+        matrix = adsk.core.Matrix3D.create()
+        matrix.translation = adsk.core.Vector3D.create(*self._cm(x, d, h))
+        return matrix
 
-
-def add_component(space, parent, name, x=0, d=0, h=0):
-    occ = parent.occurrences.addNewComponent(space.matrix(x, d, h))
-    occ.component.name = name
-    return occ
+    def upright_plane(self, comp):
+        """The plane facing the front of the cabinet."""
+        return comp.xZConstructionPlane if self.z_up else comp.xYConstructionPlane
 
 
-def add_copy(space, parent, comp, x=0, d=0, h=0):
-    return parent.occurrences.addExistingComponent(comp, space.matrix(x, d, h))
+def make_appearance(app, design, name, rgb):
+    """A plain coloured appearance in this design."""
+    colour = adsk.core.Color.create(*rgb, 255)
+    try:
+        appearance = design.appearances.add(name)
+        appearance.color = colour
+        return appearance
+    except Exception:
+        pass  # older Fusion: recolour a copy of a library plastic instead
+    library = app.materialLibraries.itemById("BA5EE55E-9982-449B-9D66-9F036540E140")
+    plastic = library.appearances.itemById("Prism-113")
+    appearance = design.appearances.addByCopy(plastic, name + " (copy)")
+    prop = appearance.appearanceProperties.itemById("opaque_albedo")
+    adsk.core.ColorProperty.cast(prop).value = colour
+    return appearance
 
 
-def block(space, comp, x0, x1, d0, d1, h0, h1, cut_from=None):
-    """Extrude an axis-aligned block in component space; cut it from a body if given."""
-    a = space.xyz(x0, d0, h0)
-    b = space.xyz(x1, d1, h1)
-    lo = [min(a[i], b[i]) for i in range(3)]
-    hi = [max(a[i], b[i]) for i in range(3)]
+def paint_parts(app, design, parts):
+    """Colour (part name, body) pairs. Returns "" or a description of the problem."""
+    try:
+        made = {}
+        for name, body in parts:
+            if name not in made:
+                made[name] = make_appearance(app, design, name + " colour", COLOURS[name])
+            body.appearance = made[name]
+            if body.appearance.name != made[name].name:
+                return f"{name} did not keep its colour (it shows {body.appearance.name})."
+        return ""
+    except Exception:
+        return traceback.format_exc()
 
-    sketch = comp.sketches.add(comp.xYConstructionPlane)
-    sketch.sketchCurves.sketchLines.addTwoPointRectangle(
-        adsk.core.Point3D.create(lo[0], lo[1], 0),
-        adsk.core.Point3D.create(hi[0], hi[1], 0),
-    )
-    profile = sketch.profiles.item(0)
 
-    op = (adsk.fusion.FeatureOperations.CutFeatureOperation if cut_from
-          else adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+def dot(p, v):
+    return p.x * v.x + p.y * v.y + p.z * v.z
+
+
+def extrude(comp, sketch, name, start_pt, end_pt, cut_from=None):
+    """Extrude everything in a sketch between the levels of two model points."""
+    normal = sketch.xDirection.crossProduct(sketch.yDirection)
+    lo, hi = sorted((dot(start_pt, normal), dot(end_pt, normal)))
+    profiles = adsk.core.ObjectCollection.create()
+    for i in range(sketch.profiles.count):
+        profiles.add(sketch.profiles.item(i))
+    ops = adsk.fusion.FeatureOperations
     extrudes = comp.features.extrudeFeatures
-    ext_input = extrudes.createInput(profile, op)
-    ext_input.setDistanceExtent(False, adsk.core.ValueInput.createByReal(hi[2] - lo[2]))
-    ext_input.startExtent = adsk.fusion.OffsetStartDefinition.create(
-        adsk.core.ValueInput.createByReal(lo[2]))
+    inp = extrudes.createInput(
+        profiles, ops.CutFeatureOperation if cut_from else ops.NewBodyFeatureOperation)
+    inp.startExtent = adsk.fusion.OffsetStartDefinition.create(
+        adsk.core.ValueInput.createByReal(lo))
+    inp.setDistanceExtent(False, adsk.core.ValueInput.createByReal(hi - lo))
     if cut_from:
-        ext_input.participantBodies = [cut_from]
-    feature = extrudes.add(ext_input)
+        inp.participantBodies = [cut_from]
+    feature = extrudes.add(inp)
+    feature.name = name
+    sketch.name = name
     sketch.isVisible = False
-    return None if cut_from else feature.bodies.item(0)
-
-
-def part(space, parent, name, x0, x1, d0, d1, h0, h1):
-    """A new component holding one block. Returns (occurrence, body)."""
-    occ = add_component(space, parent, name)
-    body = block(space, occ.component, x0, x1, d0, d1, h0, h1)
+    if cut_from:
+        return None
+    body = feature.bodies.item(0)
     body.name = name
-    return occ, body
+    return body
 
 
-def build(design, space, W):
-    root = design.rootComponent
+def section(space, comp, name, outline, d0, d1, cut_from=None):
+    """Extrude an (x, h) outline from depth d0 to d1."""
+    sketch = comp.sketches.add(space.upright_plane(comp))
+    pts = [sketch.modelToSketchSpace(space.point(x, 0, h)) for x, h in outline]
+    lines = sketch.sketchCurves.sketchLines
+    first = lines.addByTwoPoints(pts[0], pts[1])
+    last = first
+    for p in pts[2:]:
+        last = lines.addByTwoPoints(last.endSketchPoint, p)
+    lines.addByTwoPoints(last.endSketchPoint, first.startSketchPoint)
+    return extrude(comp, sketch, name, space.point(0, d0, 0), space.point(0, d1, 0), cut_from)
 
-    # --- Carcass ----------------------------------------------------------
-    carcass = add_component(space, root, "Carcass").component
+
+def rect(x0, x1, h0, h1):
+    return [(x0, h0), (x1, h0), (x1, h1), (x0, h1)]
+
+
+def circles(sketch, points, dia):
+    for p in points:
+        sketch.sketchCurves.sketchCircles.addByCenterRadius(
+            sketch.modelToSketchSpace(p), dia / 2 * MM)
+
+
+def holes_from_rear(space, comp, name, centres, dia, d0, d1, cut_from=None):
+    """Round holes (or pins) at (x, h) centres, running front to back."""
+    sketch = comp.sketches.add(space.upright_plane(comp))
+    circles(sketch, [space.point(x, 0, h) for x, h in centres], dia)
+    return extrude(comp, sketch, name, space.point(0, d0, 0), space.point(0, d1, 0), cut_from)
+
+
+def holes_from_side(space, comp, name, centres, dia, x0, x1, cut_from):
+    """Round holes at (d, h) centres, running across the cabinet."""
+    sketch = comp.sketches.add(comp.yZConstructionPlane)
+    circles(sketch, [space.point(-space.ox, d, h) for d, h in centres], dia)
+    extrude(comp, sketch, name, space.point(x0, 0, 0), space.point(x1, 0, 0), cut_from)
+
+
+def new_component(parent, name):
+    comp = parent.occurrences.addNewComponent(adsk.core.Matrix3D.create()).component
+    comp.name = name
+    return comp
+
+
+def add_part(space, parent, parts, name, outline, d0, d1):
+    """A new component holding one panel. Returns (component, body)."""
+    comp = new_component(parent, name)
+    body = section(space, comp, name, outline, d0, d1)
+    parts.append((name, body))
+    return comp, body
+
+
+def build_carcass(space, root, parts, W):
+    carcass = new_component(root, "Cabinet Carcass")
     t = T_CARCASS
-    part(space, carcass, "Side L", 0, t, 0, CARCASS_D, 0, CARCASS_H)
-    part(space, carcass, "Side R", W - t, W, 0, CARCASS_D, 0, CARCASS_H)
-    part(space, carcass, "Base", t, W - t, 0, CARCASS_D, 0, t)
-    part(space, carcass, "Top", t, W - t, 0, CARCASS_D, CARCASS_H - t, CARCASS_H)
-    part(space, carcass, "Back", 0, W, CARCASS_D, CARCASS_D + T_BACK, 0, CARCASS_H)
 
-    # --- Drawer box (built once, placed four times) -------------------------
-    # Local origin: outer left face of the box, front face of the box front,
-    # bottom edge of the box sides.
-    box_w = W - 2 * T_CARCASS - 2 * RUNNER_SIDE_SPACE + 2 * T_BOX  # W - 54
-    b = T_BOX
-    g0, g1 = GROOVE_FROM_BOTTOM, GROOVE_FROM_BOTTOM + T_BOX_BOTTOM
-    gd = GROOVE_DEPTH
+    # Every side gets the screw holes for all four runner positions
+    pilots = [(d, t + i * PITCH + SCREW_HEIGHT) for i in range(SPACES) for d in SCREW_DEPTHS]
+    comp, body = add_part(space, carcass, parts, "Cabinet Left Side",
+                          rect(0, t, 0, CARCASS_H), 0, CARCASS_D)
+    holes_from_side(space, comp, "Pilot holes for runner screws", pilots, PILOT_DIA,
+                    t - PILOT_DEPTH, t, body)
+    comp, body = add_part(space, carcass, parts, "Cabinet Right Side",
+                          rect(W - t, W, 0, CARCASS_H), 0, CARCASS_D)
+    holes_from_side(space, comp, "Pilot holes for runner screws", pilots, PILOT_DIA,
+                    W - t, W - t + PILOT_DEPTH, body)
 
-    box_occ = add_component(space, root, "Drawer box",
-                            T_CARCASS + RUNNER_SIDE_SPACE - T_BOX, 0,
-                            RUNNER_BOTTOMS[0] + RUNNER_TO_BOX)
-    box = box_occ.component
+    add_part(space, carcass, parts, "Cabinet Base", rect(t, W - t, 0, t), 0, CARCASS_D)
+    add_part(space, carcass, parts, "Cabinet Top",
+             rect(t, W - t, CARCASS_H - t, CARCASS_H), 0, CARCASS_D)
+    add_part(space, carcass, parts, "Cabinet Back",
+             rect(0, W, 0, CARCASS_H), CARCASS_D, CARCASS_D + T_BACK)
 
-    occ, body = part(space, box, "Box side L", 0, b, 0, BOX_L, 0, BOX_H)
-    block(space, occ.component, b - gd, b, 0, BOX_L, g0, g1, cut_from=body)
 
-    occ, body = part(space, box, "Box side R", box_w - b, box_w, 0, BOX_L, 0, BOX_H)
-    block(space, occ.component, box_w - b, box_w - b + gd, 0, BOX_L, g0, g1, cut_from=body)
+def build_box(space, root, parts, name, inside, box_h):
+    """Build a drawer box, drawn from the runner origin of its left runner."""
+    box = new_component(root, name)
+    t = T_BOX
+    x1, x2 = SIDE_SPACE, inside - SIDE_SPACE    # inside faces of the drawer sides
+    x0, x3 = x1 - t, x2 + t                     # outside faces of the drawer sides
+    h1 = BASE_HEIGHT                            # underside of the base
+    h0 = h1 - SKIRT                             # bottom edge of the box
+    h2 = h1 + T_BASE                            # top face of the base
+    top = h0 + box_h
+    g = GROOVE_DEPTH
 
-    occ, body = part(space, box, "Box front", b, box_w - b, 0, b, 0, BOX_H)
-    block(space, occ.component, b, box_w - b, b - gd, b, g0, g1, cut_from=body)
+    comp, body = add_part(space, box, parts, "Drawer Box Left Side",
+                          rect(x0, x1, h0, top), 0, BOX_L)
+    section(space, comp, "Groove for base", rect(x1 - g, x1, h1, h2), 0, BOX_L, body)
 
-    occ, body = part(space, box, "Box back", b, box_w - b, BOX_L - b, BOX_L, 0, BOX_H)
-    block(space, occ.component, b, box_w - b, BOX_L - b, BOX_L - b + gd, g0, g1, cut_from=body)
+    comp, body = add_part(space, box, parts, "Drawer Box Right Side",
+                          rect(x2, x3, h0, top), 0, BOX_L)
+    section(space, comp, "Groove for base", rect(x2, x2 + g, h1, h2), 0, BOX_L, body)
 
-    inset = b - gd + BOTTOM_CLEARANCE  # 7
-    part(space, box, "Box bottom", inset, box_w - inset, inset, BOX_L - inset, g0, g1)
+    comp, body = add_part(space, box, parts, "Drawer Box Front",
+                          rect(x1, x2, h0, top), 0, t)
+    section(space, comp, "Groove for base", rect(x1, x2, h1, h2), t - g, t, body)
 
-    for r in RUNNER_BOTTOMS[1:]:
-        add_copy(space, root, box,
-                 T_CARCASS + RUNNER_SIDE_SPACE - T_BOX, 0, r + RUNNER_TO_BOX)
+    # Back: no skirt, stands on top of the base
+    hooks = [(x1 + HOOK_IN, h1 + HOOK_UP), (x2 - HOOK_IN, h1 + HOOK_UP)]
+    comp, body = add_part(space, box, parts, "Drawer Box Back",
+                          rect(x1, x2, h2, top), BOX_L - t, BOX_L)
+    holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
 
-    # --- Fronts ---------------------------------------------------------------
-    front_w = W - 2 * FRONT_SIDE_GAP
-    front_occ = add_component(space, root, "Drawer front", FRONT_SIDE_GAP, 0, FRONT_BOTTOMS[0])
-    front = front_occ.component
-    block(space, front, 0, front_w, -T_FRONT, 0, 0, FRONT_H).name = "Drawer front"
-    for fb in FRONT_BOTTOMS[1:]:
-        add_copy(space, root, front, FRONT_SIDE_GAP, 0, fb)
+    # Base: in the front and side grooves, running out flush with the rear face
+    e = g - BASE_PLAY
+    comp, body = add_part(space, box, parts, "Drawer Box Base",
+                          rect(x1 - e, x2 + e, h1, h2), t - e, BOX_L)
+    holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
+    return box
 
-    # --- Runner zones (indicative: the space under each drawer side) --------
-    runner_occ = add_component(space, root, "Runner zone (760H5500S)",
-                               T_CARCASS, 0, RUNNER_BOTTOMS[0])
-    runner = runner_occ.component
-    block(space, runner, 0, RUNNER_SIDE_SPACE, 0, RUNNER_NL, 0, RUNNER_TO_BOX).name = "Runner zone"
-    for i, r in enumerate(RUNNER_BOTTOMS):
-        if i:
-            add_copy(space, root, runner, T_CARCASS, 0, r)
-        add_copy(space, root, runner, W - T_CARCASS - RUNNER_SIDE_SPACE, 0, r)
 
-    # --- Legs (placeholders) --------------------------------------------------
-    leg_occ = add_component(space, root, "Leg (placeholder)", LEG_INSET, LEG_INSET, 0)
-    leg = leg_occ.component
-    block(space, leg, 0, LEG_SIZE, 0, LEG_SIZE, -LEG_H, 0).name = "Leg"
-    far_x = W - LEG_INSET - LEG_SIZE
-    far_d = CARCASS_D - LEG_INSET - LEG_SIZE
-    for x, d in ((far_x, LEG_INSET), (LEG_INSET, far_d), (far_x, far_d)):
-        add_copy(space, root, leg, x, d, 0)
+def build_runner(space, root, parts, side):
+    """Build a runner, drawn from the inside face of its own cabinet side."""
+    name = f"{side} Runner"
+    comp = new_component(root, name)
 
-    # --- Worktop (reference) --------------------------------------------------
-    part(space, root, "Worktop (reference)", 0, W,
-         -WORKTOP_FRONT, WORKTOP_D - WORKTOP_FRONT, CARCASS_H, CARCASS_H + WORKTOP_T)
+    def place(x):
+        """Distance in from the cabinet side to x."""
+        return x if side == "Left" else -x
 
-    return box_w, front_w
+    def outline(points):
+        return [(place(x), h) for x, h in points]
+
+    fixed = section(space, comp, "Cabinet profile", outline([
+        (0, 0), (RAIL_OUT, 0), (RAIL_OUT, RAIL_H), (RAIL_IN, RAIL_H),
+        (RAIL_IN, FOOT_H), (FLANGE_T, FOOT_H), (FLANGE_T, FLANGE_H), (0, FLANGE_H),
+    ]), *CABINET_PROFILE)
+
+    middle = section(space, comp, "Middle profile", outline([
+        (DRAWER_IN, HOUSING_LOW), (RAIL_OUT, HOUSING_LOW),
+        (RAIL_OUT, RAIL_H), (DRAWER_IN, RAIL_H),
+    ]), CABINET_PROFILE[1], NL)
+
+    drawer = section(space, comp, "Drawer profile", outline([
+        (DRAWER_IN, RAIL_H), (RAIL_OUT, RAIL_H), (RAIL_OUT, HOUSING_LOW),
+        (HOUSING_OUT, HOUSING_LOW), (HOUSING_OUT, HOUSING_HIGH),
+        (DRAWER_OUT, HOUSING_HIGH), (DRAWER_OUT, BASE_HEIGHT), (DRAWER_IN, BASE_HEIGHT),
+    ]), DRAWER_PROFILE_START, NL)
+
+    # Rear hook: plate behind the box, pin entering the back of the box
+    plate = section(space, comp, "Rear hook plate", outline([
+        (DRAWER_IN, BASE_HEIGHT), (DRAWER_OUT, BASE_HEIGHT),
+        (DRAWER_OUT, BASE_HEIGHT + HOOK_PLATE_UP), (DRAWER_IN, BASE_HEIGHT + HOOK_PLATE_UP),
+    ]), NL - HOOK_PLATE_T, NL)
+    pin = holes_from_rear(space, comp, "Rear hook pin",
+                          [(place(SIDE_SPACE + HOOK_IN), BASE_HEIGHT + HOOK_UP)], HOOK_DIA,
+                          BOX_L - HOOK_DEPTH, NL - HOOK_PLATE_T)
+
+    for group, centres in HOLE_GROUPS:
+        holes_from_side(space, comp, group, centres, MOUNT_HOLE_DIA,
+                        place(0), place(FLANGE_T), fixed)
+
+    for body in (fixed, middle, drawer, plate, pin):
+        parts.append((name, body))
+    return comp
+
+
+def build(space, root, parts, W, drawers):
+    inside = W - 2 * T_CARCASS
+    layout = LAYOUTS[drawers]
+    build_carcass(space, root, parts, W)
+
+    # Draw each different part once, in the lowest space that uses it, then
+    # place copies straight above it for the other drawers.
+    drawn = {}
+
+    def place_part(key, slot, draw):
+        if key in drawn:
+            comp, first = drawn[key]
+            root.occurrences.addExistingComponent(comp, space.move(h=(slot - first) * PITCH))
+        else:
+            drawn[key] = (draw(T_CARCASS + slot * PITCH), slot)
+
+    for slot, kind, box_h in layout:
+        place_part(kind, slot, lambda h: build_box(
+            space.shifted(T_CARCASS, h), root, parts, f"{kind} Drawer Box", inside, box_h))
+        place_part("Left", slot, lambda h: build_runner(
+            space.shifted(T_CARCASS, h), root, parts, "Left"))
+        place_part("Right", slot, lambda h: build_runner(
+            space.shifted(W - T_CARCASS, h), root, parts, "Right"))
+
+    left, front = LEG_INSET_SIDE, LEG_INSET_FRONT
+    leg, _ = add_part(space, root, parts, "Leg",
+                      rect(left, left + LEG_SIZE, -LEG_H, 0), front, front + LEG_SIZE)
+    across = W - 2 * LEG_INSET_SIDE - LEG_SIZE
+    back = CARCASS_D - LEG_INSET_BACK - LEG_SIZE - front
+    for x, d in ((across, 0), (0, back), (across, back)):
+        root.occurrences.addExistingComponent(leg, space.move(x, d))
+
+    add_part(space, root, parts, "Worktop",
+             rect(0, W, CARCASS_H, CARCASS_H + WORKTOP_T),
+             -WORKTOP_FRONT, WORKTOP_D - WORKTOP_FRONT)
+
+
+def ask_number(ui, prompt, default):
+    """Returns a number, or None if cancelled or not a number."""
+    value, cancelled = ui.inputBox(prompt, "Base cabinet", default)
+    if cancelled:
+        return None
+    try:
+        return float(value)
+    except ValueError:
+        ui.messageBox(f"'{value}' is not a number.")
+        return None
 
 
 def run(context):
@@ -207,16 +417,17 @@ def run(context):
         app = adsk.core.Application.get()
         ui = app.userInterface
 
-        value, cancelled = ui.inputBox("Cabinet width (mm)", "Base cabinet", "600")
-        if cancelled:
+        W = ask_number(ui, "Cabinet outside width (mm)", "600")
+        if W is None:
             return
-        try:
-            W = float(value)
-        except ValueError:
-            ui.messageBox(f"'{value}' is not a number.")
+        if W < 300:
+            ui.messageBox("That width is too narrow for these drawers.")
             return
-        if W < 2 * T_CARCASS + 2 * RUNNER_SIDE_SPACE + 100:
-            ui.messageBox("That width is too narrow for a MOVENTO drawer.")
+        drawers = ask_number(ui, "Number of drawers: 4 (all single) or 3 (double at the bottom)", "4")
+        if drawers is None:
+            return
+        if drawers not in LAYOUTS:
+            ui.messageBox("Please enter 4 or 3.")
             return
 
         z_up = True
@@ -229,17 +440,17 @@ def run(context):
         app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
         design = adsk.fusion.Design.cast(app.activeProduct)
         design.designType = adsk.fusion.DesignTypes.ParametricDesignType
-        design.userParameters.add("CabinetWidth", adsk.core.ValueInput.createByString(f"{W} mm"),
-                                  "mm", "Width used to generate this cabinet (re-run the script to change)")
 
-        box_w, front_w = build(design, Space(z_up), W)
+        parts = []      # (part name, body), for colouring at the end
+        build(Space(z_up), design.rootComponent, parts, W, drawers)
+        problem = paint_parts(app, design, parts)
 
         app.activeViewport.fit()
+        screw_lines = ", ".join(f"{i * PITCH + SCREW_HEIGHT:g}" for i in range(SPACES))
         ui.messageBox(
-            f"Base cabinet built: {W:g} mm wide.\n\n"
-            f"Drawer box: {box_w:g} wide x {BOX_L} long x {BOX_H} high (outside)\n"
-            f"Drawer front: {front_w:g} x {FRONT_H}\n"
-            f"Runner bottoms: {', '.join(f'{r:g}' for r in RUNNER_BOTTOMS)} mm from the bottom of the side",
+            f"Base cabinet built: {W:g} mm wide with {drawers:g} drawers.\n\n"
+            f"Runner screw lines above the cabinet base: {screw_lines} mm"
+            + (f"\n\nColouring failed:\n{problem}" if problem else ""),
             "Base cabinet")
     except Exception:
         if ui:
