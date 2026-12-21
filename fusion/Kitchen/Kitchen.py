@@ -38,6 +38,7 @@ RUN = [
     ("dishwasher", 600),
     ("spacer", 12),
     ("sink", 600),
+    ("cabinet", 4),
 ]
 
 # --- Room (mm) --------------------------------------------------------------
@@ -66,6 +67,7 @@ WASHER_DOOR_DIA, WASHER_DOOR_UP = 500, 465
 # maker: its depth is assumed and its height is scaled off a drawing.
 DISHWASHER_W, DISHWASHER_D, DISHWASHER_H = 598, 550, 818
 DISHWASHER_RECESS_D, DISHWASHER_RECESS_H = 70, 100
+DISHWASHER_FRONT_OVERLAP = 8    # past the cavity each side: leaves 4 of the 12 mm spacers showing
 
 # --- Toe kick (mm) ----------------------------------------------------------
 TOE_KICK_T = 17
@@ -82,7 +84,7 @@ WASTE_DIA = 90          # assumed: usual size for a Belfast sink
 # --- Sink cabinet (mm); the rail size is a proposal --------------------------
 NOTCH_BEHIND = 5        # sides are cut down to this far behind the sink
 RAIL_FACE = 80          # height of the front and back rails under the sink
-SINK_DOOR_GAP = 3       # doors to the underside of the sink
+SINK_DOOR_GAP = 4       # doors to the underside of the sink
 
 # --- Carcass (mm) -----------------------------------------------------------
 CARCASS_H = 725
@@ -108,8 +110,9 @@ LAYOUTS = {     # (runner used, counted from 0; faces' worth of height; box name
 }
 
 # --- Drawer faces (mm): full overlay, all alike -----------------------------
-FACE_H = 178            # a double face is two of these plus the gap between
-FACE_GAP = 3            # between faces, and between neighbouring cabinets
+FACE_REVEAL = 4         # cabinet edge left showing all round the faces
+FACE_GAP = 4            # between faces on the same cabinet
+FACE_H = (CARCASS_H - 2 * FACE_REVEAL - 3 * FACE_GAP) / 4   # 176.25; a double is two plus the gap
 T_FACE = 17             # assumed: same plywood as the carcass
 
 # --- Drawer box (mm) --------------------------------------------------------
@@ -544,18 +547,18 @@ def build_cabinet(space, root, parts, W, drawers):
         place_part("Right", slot, lambda h: build_runner(
             space.shifted(W - T_CARCASS, h), root, parts, "Right"))
 
-    # Faces: the first starts level with the underside of the cabinet
+    # Faces: the first starts just above the underside of the cabinet
     faces = new_component(root, "Drawer Faces")
     drawn_faces = {}
     for slot, count, kind, _ in layout:
-        bottom = slot * (FACE_H + FACE_GAP)
+        bottom = FACE_REVEAL + slot * (FACE_H + FACE_GAP)
         if kind in drawn_faces:
             comp, first = drawn_faces[kind]
             faces.occurrences.addExistingComponent(comp, space.move(h=bottom - first))
         else:
             height = count * FACE_H + (count - 1) * FACE_GAP
             comp, _ = add_part(space, faces, parts, f"{kind} Drawer Face",
-                               rect(FACE_GAP / 2, W - FACE_GAP / 2, bottom, bottom + height),
+                               rect(FACE_REVEAL, W - FACE_REVEAL, bottom, bottom + height),
                                -T_FACE, 0)
             drawn_faces[kind] = (comp, bottom)
 
@@ -599,7 +602,8 @@ def build_dishwasher(space, comp, parts, cavity):
             rect(x0, x1, bottom, bottom + DISHWASHER_RECESS_H), 0, DISHWASHER_RECESS_D, body)
     front_h = 4 * FACE_H + 3 * FACE_GAP
     add_part(space, comp, parts, "Dishwasher Front",
-             rect(FACE_GAP / 2, cavity - FACE_GAP / 2, LEG_H, LEG_H + front_h), -T_FACE, 0)
+             rect(-DISHWASHER_FRONT_OVERLAP, cavity + DISHWASHER_FRONT_OVERLAP, LEG_H + FACE_REVEAL,
+                   LEG_H + FACE_REVEAL + front_h), -T_FACE, 0)
 
 
 def build_sink_cabinet(space, comp, parts, W):
@@ -625,11 +629,11 @@ def build_sink_cabinet(space, comp, parts, W):
 
     doors = new_component(comp, "Sink Doors")
     door_h = top - SINK_DOOR_GAP
-    edge, middle = FACE_GAP / 2, W / 2
+    middle = W / 2
     add_part(space, doors, parts, "Sink Left Door",
-             rect(edge, middle - edge, 0, door_h), -T_FACE, 0)
+             rect(FACE_REVEAL, middle - FACE_GAP / 2, FACE_REVEAL, door_h), -T_FACE, 0)
     add_part(space, doors, parts, "Sink Right Door",
-             rect(middle + edge, W - edge, 0, door_h), -T_FACE, 0)
+             rect(middle + FACE_GAP / 2, W - FACE_REVEAL, FACE_REVEAL, door_h), -T_FACE, 0)
 
     x0 = (W - SINK_W) / 2
     sink, body = add_part(space, comp, parts, "Belfast Sink",

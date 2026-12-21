@@ -55,8 +55,9 @@ LAYOUTS = {     # (runner used, counted from 0; faces' worth of height; box name
 }
 
 # --- Drawer faces (mm): full overlay, all alike -----------------------------
-FACE_H = 178            # a double face is two of these plus the gap between
-FACE_GAP = 3            # between faces, and between neighbouring cabinets
+FACE_REVEAL = 4         # cabinet edge left showing all round the faces
+FACE_GAP = 4            # between faces on the same cabinet
+FACE_H = (CARCASS_H - 2 * FACE_REVEAL - 3 * FACE_GAP) / 4   # 176.25; a double is two plus the gap
 T_FACE = 17             # assumed: same plywood as the carcass
 
 # --- Drawer box (mm) --------------------------------------------------------
@@ -395,18 +396,18 @@ def build(space, root, parts, W, drawers):
         place_part("Right", slot, lambda h: build_runner(
             space.shifted(W - T_CARCASS, h), root, parts, "Right"))
 
-    # Faces: the first starts level with the underside of the cabinet
+    # Faces: the first starts just above the underside of the cabinet
     faces = new_component(root, "Drawer Faces")
     drawn_faces = {}
     for slot, count, kind, _ in layout:
-        bottom = slot * (FACE_H + FACE_GAP)
+        bottom = FACE_REVEAL + slot * (FACE_H + FACE_GAP)
         if kind in drawn_faces:
             comp, first = drawn_faces[kind]
             faces.occurrences.addExistingComponent(comp, space.move(h=bottom - first))
         else:
             height = count * FACE_H + (count - 1) * FACE_GAP
             comp, _ = add_part(space, faces, parts, f"{kind} Drawer Face",
-                               rect(FACE_GAP / 2, W - FACE_GAP / 2, bottom, bottom + height),
+                               rect(FACE_REVEAL, W - FACE_REVEAL, bottom, bottom + height),
                                -T_FACE, 0)
             drawn_faces[kind] = (comp, bottom)
 
@@ -444,8 +445,8 @@ def run(context):
         screw_lines = ", ".join(f"{runner + SCREW_HEIGHT:g}" for runner in RUNNERS)
         ui.messageBox(
             f"Base cabinet built: {CABINET_W:g} mm wide with {DRAWERS} drawers.\n\n"
-            f"Drawer faces: {CABINET_W - FACE_GAP:g} x {FACE_H}"
-            + (f" and {CABINET_W - FACE_GAP:g} x {2 * FACE_H + FACE_GAP}" if DRAWERS == 3 else "") + "\n"
+            f"Drawer faces: {CABINET_W - 2 * FACE_REVEAL:g} x {FACE_H:g}"
+            + (f" and {CABINET_W - 2 * FACE_REVEAL:g} x {2 * FACE_H + FACE_GAP:g}" if DRAWERS == 3 else "") + "\n"
             f"Runner screw lines above the cabinet base: {screw_lines} mm"
             + (f"\n\nColouring failed:\n{problem}" if problem else ""),
             "Base cabinet, 4 drawers")

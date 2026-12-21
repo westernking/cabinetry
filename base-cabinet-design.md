@@ -109,12 +109,12 @@ All single drawer faces are the same height, and the runners are evenly spaced, 
 - **3 drawers:** one double at the bottom plus two singles. Leave out runner 2.
 
 ### Drawer faces
-Full overlay, **597** wide on a 600 cabinet (W − 3). Bottom face level with the underside of the carcass, 3 between faces, 4 under the worktop: 4 × 178 + 3 × 3 + 4 = 725.
+**4 mm reveal everywhere** (decided 2026-12-21): 4 of the cabinet edge shows all round, with 4 between faces on the same cabinet. Faces are **592** wide on a 600 cabinet (W − 8), so neighbouring cabinets have 8 between their faces. Heights: 4 + 4 × 176.25 + 3 × 4 + 4 = 725.
 
 | Face | Height | Bottom edge, from the bottom of the side |
 |---|---|---|
-| Single | **178** | 0, 181, 362, 543 |
-| Double (bottom) | **359** | 0 |
+| Single | **176.25** | 4, 184.25, 364.5, 544.75 |
+| Double (bottom) | **356.5** | 4 |
 
 - Thickness 17 (assumed: same plywood as the carcass; to be confirmed).
 - Proposed: one pull per drawer, centred across the width, the same distance (50) down from the top edge on every face. Fix each face with four screws from inside the box front, through oversized holes for adjustment.
@@ -127,7 +127,7 @@ Full overlay, **597** wide on a 600 cabinet (W − 3). Bottom face level with th
 | 2 | 175 | 213 | 230 |
 | 1 (bottom) | 0 (on base) | 38 | 55 |
 
-Runner 4 must stay above the top edge of face 3 (540 from the bottom of the side), or it catches that face when opened; at 175 spacing its bottom edge is at 542. Runners are fitted into assembled carcasses, so no +1 mm on the bottom runner.
+Runner 4 must stay above the top edge of face 3 (540.75 from the bottom of the side), or it catches that face when opened; at 175 spacing its bottom edge is at 542. Runners are fitted into assembled carcasses, so no +1 mm on the bottom runner.
 
 ### Drawer boxes
 Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the box bottom, then 12 bottom, so the top face of the bottom = runner + 40.5. The 14 skirt hangs down beside the runner, so the box bottom edge = runner + 14.5.
@@ -192,8 +192,9 @@ Replaces the 634 wide version with full-height sides.
 | 4 | Dishwasher cavity | 600 | 1252–1852 |
 | 5 | Spacer | 12 | 1852–1864 |
 | 6 | Sink cabinet | 600 | 1864–2464 |
+| 7 | 4-drawer cabinet | 600 | 2464–3064 |
 
-`fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 597 × 721, level with the drawer faces top and bottom.
+`fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 616 × 717, level with the drawer faces top and bottom.
 
 ### Dishwasher: Lamona LAM8607 (Howdens), fully integrated
 Source: Howdens installation guide, pp. 6–14, and data sheet.
@@ -202,12 +203,12 @@ Source: Howdens installation guide, pp. 6–14, and data sheet.
 - **Timber worktop: fix through the top brackets up into the worktop** (4 screws, 3.5 × 14), **plus one 4 × 36 screw through each side** near the top front.
 - Sink side: the 4 × 36 screw goes into the 12 mm spacer with the sink directly behind. Measure how far it projects and **use a shorter screw so it cannot reach the sink**. Drawer side: 29 of ply, runners behind.
 - **Condensation protection strip under the timber worktop is required.**
-- Standard door height 716 with a 2 gap at the top; ours is 721 with a 4 gap, so its bottom edge is 7 lower than standard. Check that it clears the toe kick when opening.
+- Standard door height 716 with a 2 gap at the top; ours is 717 with a 4 gap. Check that it clears the toe kick when opening.
 
 ### Toe kick
 - 17 mm ply, front face **100 behind the worktop edge** (decided 2026-12-21): 50 behind the cabinet fronts, 67 behind the drawer faces. 147 high (3 gap under the cabinets).
 - The recess in the base of the dishwasher must be at least **67** deep from the front of the machine to clear it. The maker gives no figure: **measure it.**
-- Runs under everything except the washing machine: 1824 long so far.
+- Runs under everything except the washing machine: 2424 long so far.
 
 ### Washing machine: Samsung WW90T534DAN, graphite
 Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
@@ -222,14 +223,14 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
 - Built-in dishwasher next to the sink cabinet, in a clear 600 cavity between two **12 mm plywood spacers** (decided 2026-12-21), 725 × 580, one fixed to the 3-drawer cabinet and one to the sink cabinet. No dishwasher carcass.
 - Dishwasher is to the **right of the sink cabinet**, fixed to the worktop by its brackets and by one screw each side into the spacers. The sink-side screw position is where the sink cabinet side is cut away, so that spacer is needed.
   - Sink-side spacer: glue and screw it to the sink cabinet side below the cutout (503) and behind it (from 405 back), as the area beside the sink is unsupported.
-  - Spacers are **flush with the carcasses** (decided 2026-12-21). The dishwasher front stays 597, so the gaps either side of it are 15, with the spacer edge set back 17 behind the faces.
+  - Spacers are **flush with the carcasses** (decided 2026-12-21). The dishwasher front is **616 wide** (decided 2026-12-21): it covers 8 of each spacer and leaves the same 4 reveal as a cabinet edge, so the gap to the neighbouring faces is 8. It passes 6.5 from the side of the sink at its nominal 595 width: check against the measured sink before cutting the front.
   - The fluted apron stands 33 proud of the dishwasher door and is contained within the sink cabinet width, so no clash.
   - Fit the dishwasher's moisture strip under the worktop.
 - Dishwasher details: see the Lamona LAM8607 above.
 
 ## Fronts and doors (working assumptions)
-- Full overlay, 3 mm gap between neighbouring fronts/doors → overlay 17 − 1.5 = **15.5** per side; front width = cabinet width − 3.
-- Sink cabinet (600): pair of doors, (600 − 3 − 3) / 2 = **297** wide each, **500** high (3 mm gap under the sink).
+- 4 mm reveal at each side → overlay 17 − 4 = **13** per side; front width = cabinet width − 8.
+- Sink cabinet (600): pair of doors, (600 − 4 − 4 − 4) / 2 = **294** wide each, 503 − 4 − 4 = **495** high (4 gap under the sink).
 - No shared partitions: every cabinet has its own sides, so no hinges on both faces of one panel.
 - Hinge side: Blum specifies a minimum gap (door thickness / overlay / cup boring distance) to avoid binding; see the hinge section below.
 
@@ -237,8 +238,8 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
 Source: Blum catalogue 2027/2028, pp. 70–71 (`blum/page0074.pdf`, `page0075.pdf`).
 - Mounting plates sold separately (catalogue p. 144, not yet in `blum/`).
 - Overlay FA vs cup drilling distance TB (edge of door to edge of the Ø35 cup hole), mounting plate spacing MD = 0: **FA = 11 + TB**, TB 3–7 → FA 14–18. (MD 3 gives FA 11–15.)
-- For FA 15.5 on MD 0: **TB = 4.5**.
-- Minimum gap F, 16 / 18 mm front, any TB: 0.5 / 0.8 mm (+0.2 / +0.4 if using +2 mm side adjustment). The planned 3 mm gap is ample for 17 mm doors.
+- For the 13 overlay use a **3 mm mounting plate (MD 3)**: FA = 8 + TB, so **TB = 5**. A 0 mm plate cannot do it (minimum FA 14).
+- Minimum gap F, 16 / 18 mm front, any TB: 0.5 / 0.8 mm (+0.2 / +0.4 if using +2 mm side adjustment). The planned 4 mm gap is ample for 17 mm doors.
 - Cup: Ø35, screw-on; "min 13" in the screw-on drawing (cup depth/front thickness); 17 mm doors are fine.
 - Adjustment: depth (spiral screw), side ±2 mm, height per the mounting plate.
 - Front legs set back to 70, 3 behind the toe kick. Allow for the leg clips when buying legs.
@@ -246,7 +247,7 @@ Source: Blum catalogue 2027/2028, pp. 70–71 (`blum/page0074.pdf`, `page0075.pd
 ## Where we left off (2026-12-21)
 Next topic: **pulls**, and the material for the drawer faces.
 
-Then: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, TB 4.5 on a 0 mm plate for 15.5 overlay). Still to do: choose the mounting plate (needs catalogue p. 144), hinge positions on the 297 × 500 doors.
+Then: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, TB 5 on a 3 mm plate for 13 overlay). Still to do: choose the 3 mm mounting plate (needs catalogue p. 144), hinge positions on the 294 × 495 doors.
 
 Also raised and still open: keeping cabinet widths uniform across the run. Approach discussed: standard 600 cabinets; sink cabinet also 600; any leftover length goes into one filler or one odd cabinet at a run end/corner. Needs: wall lengths, corners, appliances and widths, sink position.
 
