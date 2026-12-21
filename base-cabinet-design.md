@@ -98,11 +98,11 @@ Front and back fit between the sides. The bottom sits in a 6 mm deep groove in t
 | Box bottom | 1 | (W − 66) × 533 | 12 ply |
 
 Bottom size assumes a 6 mm groove with 1 mm clearance at the front and side edges: (W − 76) + 2 × 5 by (540 − 12) + 5.
-Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × (H − 26)** (116 single, 296 double), outside box width **548**, bottom **534 × 533**.
+Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × (H − 26)** (116 single, 291 double), outside box width **548**, bottom **534 × 533**.
 **Groove:** 12 mm wide × 6 mm deep, from 14 to 26 mm up from the bottom edge, in the front and both sides (full length). Cut the width to the measured ply thickness.
 
 ## Standard base cabinet: 4 equal drawer faces (decided 2026-12-21)
-All single drawer faces are the same height, and the runners are placed to suit them. Every cabinet side is marked out the same way, and can be fitted as:
+All single drawer faces are the same height, and the runners are evenly spaced, **175** apart, so the boxes are evenly spaced too (33 between boxes). Every cabinet side is marked out the same way, and can be fitted as:
 - **4 drawers:** four singles, or
 - **3 drawers:** one double at the bottom plus two singles. Leave out runner 2.
 
@@ -120,12 +120,12 @@ Full overlay, **597** wide on a 600 cabinet (W − 3). Bottom face level with th
 ### Runners
 | Runner | Bottom edge above base (= spacer height) | Screw line above base | Screw line from bottom edge of side |
 |---|---|---|---|
-| 4 (top) | 526 | 564 | 581 |
-| 3 | 345 | 383 | 400 |
-| 2 | 164 | 202 | 219 |
+| 4 (top) | 525 | 563 | 580 |
+| 3 | 350 | 388 | 405 |
+| 2 | 175 | 213 | 230 |
 | 1 (bottom) | 0 (on base) | 38 | 55 |
 
-Equal faces need these positions: with equal 172.75 spaces, box 1 would catch face 2 and runner 4 would catch face 3 when opened. Runners are fitted into assembled carcasses, so no +1 mm on the bottom runner.
+Runner 4 must stay above the top edge of face 3 (540 from the bottom of the side), or it catches that face when opened; at 175 spacing its bottom edge is at 542. Runners are fitted into assembled carcasses, so no +1 mm on the bottom runner.
 
 ### Drawer boxes
 Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the box bottom, then 12 bottom, so the top face of the bottom = runner + 40.5. The 14 skirt hangs down beside the runner, so the box bottom edge = runner + 14.5.
@@ -134,13 +134,13 @@ Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the b
 
 | Drawer | Clear height | Max box height (7 clearance above) | Box height |
 |---|---|---|---|
-| 4 (top) | 124.5 | 143.5 | **142** |
-| 3 | 140.5 | 159.5 | **142** |
-| 2 | 140.5 | 159.5 | **142** |
-| 1 (bottom) | **123.5** | 142.5 | **142** |
-| Double (in place of 1 and 2) | **304.5** | 323.5 | **322** |
+| 4 (top) | **125.5** | 144.5 | **142** |
+| 3 | 134.5 | 153.5 | **142** |
+| 2 | 134.5 | 153.5 | **142** |
+| 1 (bottom) | 134.5 | 153.5 | **142** |
+| Double (in place of 1 and 2) | **309.5** | 328.5 | **317** (142 + 175, so its top edge lines up with single box 2) |
 
-Box front and sides are the same height; the back is 26 less with its top edge level (116 single, 296 double).
+Box front and sides are the same height; the back is 26 less with its top edge level (116 single, 291 double).
 
 ## Sink cabinet
 ### Sink: Butler & Rose fluted fireclay Belfast, 595 × 450 (BR-FLUBUT01)

@@ -46,8 +46,8 @@ LEG_INSET_FRONT = 70
 LEG_INSET_BACK = 50
 
 # --- Drawer layout (mm) -----------------------------------------------------
-RUNNERS = [0, 164, 345, 526]    # runner bottom edges above the cabinet base, lowest first
-SINGLE_H, DOUBLE_H = 142, 322
+RUNNERS = [0, 175, 350, 525]    # runner bottom edges above the cabinet base, lowest first
+SINGLE_H, DOUBLE_H = 142, 317     # double = single + one runner spacing
 LAYOUTS = {     # (runner used, counted from 0; faces' worth of height; box name; box height)
     4: [(0, 1, "Single", SINGLE_H), (1, 1, "Single", SINGLE_H),
         (2, 1, "Single", SINGLE_H), (3, 1, "Single", SINGLE_H)],
