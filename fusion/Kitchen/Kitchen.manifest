@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "The whole kitchen installation, built from a list of units starting at the right-hand wall. Builds it in a new document."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
