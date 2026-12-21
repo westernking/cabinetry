@@ -11,6 +11,7 @@
 | Saw kerf | 3 mm |
 | Finish: carcass and drawer faces | Farrow & Ball Wevet (No. 273) |
 | Finish: drawer boxes | clear varnish |
+| Floor (existing) | 600 × 600 black slate-effect tiles, medium grey grout |
 
 ## Heights
 | Item | mm |
@@ -196,6 +197,7 @@ Replaces the 634 wide version with full-height sides.
 | 5 | Spacer | 12 | 1852–1864 |
 | 6 | Sink cabinet | 600 | 1864–2464 |
 | 7 | 4-drawer cabinet | 600 | 2464–3064 |
+| 8 | Bin cupboard, on the chimney breast | 450 | 3064–3514 |
 
 `fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 608 × 717, level with the drawer faces top and bottom.
 
@@ -208,10 +210,17 @@ Source: Howdens installation guide, pp. 6–14, and data sheet.
 - **Condensation protection strip under the timber worktop is required.**
 - Standard door height 716 with a 2 gap at the top; ours is 717 with a 4 gap. Check that it clears the toe kick when opening.
 
+### Bin cupboard, on the chimney breast
+- **420 deep outside, including the 9 back** (411 inside); no service gap: fixed through its back straight to the chimney breast.
+- Front level with the other cabinets, so the chimney face is taken as 420 behind the cabinet fronts, i.e. 260 ahead of the back wall. **Check on site.**
+- Worktop here is 460 deep (50 overhang + 420 − 10 gap to the chimney). It steps back to 720 with a 10 gap to the side of the chimney.
+- **450 wide.** Assumed: solid top, one full-height front 434 × 717.
+- To decide: hinged door or pull-out bins. A 550 runner does not fit; the longest MOVENTO that does is 400 (needs 403).
+
 ### Toe kick
 - 17 mm ply, front face **100 behind the worktop edge** (decided 2026-12-21): 50 behind the cabinet fronts, 67 behind the drawer faces. 147 high (3 gap under the cabinets).
 - The recess in the base of the dishwasher must be at least **67** deep from the front of the machine to clear it. The maker gives no figure: **measure it.**
-- Runs under everything except the washing machine: 2424 long so far.
+- Runs under everything except the washing machine: 2874 long so far, so it needs a join (sheets are 2440).
 
 ### Washing machine: Samsung WW90T534DAN, graphite
 Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
@@ -222,7 +231,7 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
 - Rear: with the door level with the drawer faces there is 62 behind the machine.
 
 ## Run layout decisions
-- All carcasses 600 wide, including the sink cabinet.
+- All carcasses 600 wide, including the sink cabinet, except the 450 bin cupboard.
 - Built-in dishwasher next to the sink cabinet, in a clear 600 cavity between two **12 mm plywood spacers** (decided 2026-12-21), 725 × 580, one fixed to the 3-drawer cabinet and one to the sink cabinet. No dishwasher carcass.
 - Dishwasher is to the **right of the sink cabinet**, fixed to the worktop by its brackets and by one screw each side into the spacers. The sink-side screw position is where the sink cabinet side is cut away, so that spacer is needed.
   - Sink-side spacer: glue and screw it to the sink cabinet side below the cutout (503) and behind it (from 405 back), as the area beside the sink is unsupported.

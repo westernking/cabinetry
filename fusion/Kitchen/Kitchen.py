@@ -31,6 +31,7 @@ CABINET_W = 600         # outside width of a drawer cabinet (mm)
 #   ("dishwasher", width of the cavity)
 #   ("spacer", thickness): a full-height panel fixed to the cabinet next to it
 #   ("sink", outside width of the sink cabinet)
+#   ("bin", outside width): a shallow cupboard mounted straight on the chimney breast
 RUN = [
     ("washing machine", 640),
     ("cabinet", 3),
@@ -39,13 +40,26 @@ RUN = [
     ("spacer", 12),
     ("sink", 600),
     ("cabinet", 4),
+    ("bin", 450),
 ]
 
 # --- Room (mm) --------------------------------------------------------------
 BACK_WALL = 680         # front of the cabinet sides to the back wall
 WALL_H = 1200           # how much of the walls to show
 WALL_T = 50
-FLOOR_FRONT = 600       # how far the floor shows in front of the cabinets
+WALL_FRONT = 600        # how far the right-hand wall comes ahead of the cabinets
+FLOOR_FRONT = 1126      # how far the floor shows in front of the cabinets
+
+# --- Bin cupboard, in front of the chimney breast (mm) -----------------------
+BIN_D = 420             # outside depth including the back; the chimney starts here
+
+# --- Floor tiles (mm) -------------------------------------------------------
+TILE = 600
+GROUT_W = 3             # width of the joints (assumed)
+GROUT_DOWN = 2          # joints sit this far below the tiles
+# Width of the first tile at the right-hand wall and of the first row at the back
+# wall. Change these to match the real floor.
+TILE_FIRST_X, TILE_FIRST_D = 600, 600
 
 # --- Worktop: solid oak (mm) ------------------------------------------------
 WORKTOP_T = 25
@@ -181,10 +195,12 @@ STEEL = "Zinc-plated steel"
 BLACK = "Black plastic"
 GRAPHITE = "Graphite appliance"
 CERAMIC = "White fireclay"
-WALL = "Wall and floor"
+WALL = "Wall"
+SLATE = "Black slate-effect tile"
+GROUT = "Medium grey grout"
 
 # Screen colours. Wevet No. 273 is an unofficial match (#ECEBE9), as Farrow & Ball
-# does not publish one. The wood colours are only used if none of the library
+# does not publish one. The wood and slate colours are only used if none of the library
 # appearances below is found.
 FINISHES = {
     WEVET: (236, 235, 233),
@@ -195,9 +211,12 @@ FINISHES = {
     GRAPHITE: (75, 77, 80),
     CERAMIC: (246, 245, 240),
     WALL: (205, 200, 190),
+    SLATE: (45, 47, 50),
+    GROUT: (140, 140, 138),
 }
 LIBRARY_FINISHES = {    # the first one found is used
     PLYWOOD: ["Plywood - Maple veneer - Satin varnish"],
+    SLATE: ["Slate - Black", "Slate - Cut - Black", "Slate - Flooring - Dark Grey"],
     OAK: ["Oak - Semigloss", "Oak", "White Oak - Natural", "Wood - oak finished semigloss"],
 }
 
@@ -236,9 +255,17 @@ PART_FINISHES = {
     "Belfast Sink": CERAMIC,
     "Worktop": OAK,
     "Toe Kick": WEVET,
+    "Bin Cupboard Left Side": WEVET,
+    "Bin Cupboard Right Side": WEVET,
+    "Bin Cupboard Base": WEVET,
+    "Bin Cupboard Top": WEVET,
+    "Bin Cupboard Back": WEVET,
+    "Bin Cupboard Front": WEVET,
+    "Chimney Breast": WALL,
     "Right Wall": WALL,
     "Back Wall": WALL,
-    "Floor": WALL,
+    "Floor Tiles": SLATE,
+    "Floor Grout": GROUT,
 }
 
 
@@ -343,7 +370,7 @@ def paint_parts(app, design, parts):
                 grain_along_run(body)
         if missing:
             return (f"No library appearance was found for: {', '.join(missing)}. "
-                    "Those parts have a plain colour without wood grain.")
+                    "Those parts have a plain colour without any texture.")
         return ""
     except Exception:
         return traceback.format_exc()
@@ -383,16 +410,21 @@ def extrude(comp, sketch, name, start_pt, end_pt, cut_from=None):
     return body
 
 
-def section(space, comp, name, outline, d0, d1, cut_from=None):
-    """Extrude an (x, h) outline from depth d0 to d1."""
-    sketch = comp.sketches.add(space.upright_plane(comp))
-    pts = [sketch.modelToSketchSpace(space.point(x, 0, h)) for x, h in outline]
+def draw_outline(sketch, pts):
+    """Draw a closed outline through points in sketch space."""
     lines = sketch.sketchCurves.sketchLines
     first = lines.addByTwoPoints(pts[0], pts[1])
     last = first
     for p in pts[2:]:
         last = lines.addByTwoPoints(last.endSketchPoint, p)
     lines.addByTwoPoints(last.endSketchPoint, first.startSketchPoint)
+
+
+def section(space, comp, name, outline, d0, d1, cut_from=None):
+    """Extrude an (x, h) outline from depth d0 to d1."""
+    sketch = comp.sketches.add(space.upright_plane(comp))
+    pts = [sketch.modelToSketchSpace(space.point(x, 0, h)) for x, h in outline]
+    draw_outline(sketch, pts)
     return extrude(comp, sketch, name, space.point(0, d0, 0), space.point(0, d1, 0), cut_from)
 
 
@@ -622,12 +654,12 @@ def build_cabinet(space, root, parts, W, drawers):
     build_legs(space, root, parts, W)
 
 
-def build_legs(space, root, parts, W):
+def build_legs(space, root, parts, W, depth=CARCASS_D):
     left, front = LEG_INSET_SIDE, LEG_INSET_FRONT
     leg, _ = add_part(space, root, parts, "Leg",
                       rect(left, left + LEG_SIZE, -LEG_H, 0), front, front + LEG_SIZE)
     across = W - 2 * LEG_INSET_SIDE - LEG_SIZE
-    back = CARCASS_D - LEG_INSET_BACK - LEG_SIZE - front
+    back = depth - LEG_INSET_BACK - LEG_SIZE - front
     for x, d in ((across, 0), (0, back), (across, back)):
         root.occurrences.addExistingComponent(leg, space.move(x, d))
 
@@ -774,12 +806,41 @@ def build_sink_cabinet(space, comp, parts, W):
     build_legs(space, comp, parts, W)
 
 
-def build_worktop(space, root, parts, length, sinks):
+def build_bin_cupboard(space, comp, parts, W):
+    """A shallow carcass fixed through its back to the chimney breast."""
+    t, inside_d = T_CARCASS, BIN_D - T_BACK
+    carcass = new_component(comp, "Bin Cupboard Carcass")
+    for name, outline in (
+            ("Left Side", rect(0, t, 0, CARCASS_H)),
+            ("Right Side", rect(W - t, W, 0, CARCASS_H)),
+            ("Base", rect(t, W - t, 0, t)),
+            ("Top", rect(t, W - t, CARCASS_H - t, CARCASS_H))):
+        add_part(space, carcass, parts, f"Bin Cupboard {name}", outline, 0, inside_d)
+    add_part(space, carcass, parts, "Bin Cupboard Back", rect(0, W, 0, CARCASS_H), inside_d, BIN_D)
+    add_part(space, comp, parts, "Bin Cupboard Front",
+             rect(SIDE_REVEAL, W - SIDE_REVEAL, FACE_GAP, CARCASS_H - FACE_GAP), -T_FACE, 0)
+    build_legs(space, comp, parts, W, BIN_D)
+
+
+def chimney_stretches(placed):
+    """[left, right] of each stretch of the run that stands against the chimney."""
+    stretches = []
+    for name, left, right in placed:
+        if name == "Bin Cupboard":
+            if stretches and stretches[-1][0] == right:
+                stretches[-1][0] = left
+            else:
+                stretches.append([left, right])
+    return stretches
+
+
+def build_worktop(space, root, parts, length, sinks, chimneys):
     """One oak top over the whole run, cut through at the front for each sink.
 
     The cutout is flush with the inside of the bowl at the sides and back.
 
-    sinks holds the centre of each sink cabinet.
+    sinks holds the centre of each sink cabinet; chimneys the [left, right] of each
+    chimney breast, which the back of the worktop steps around.
     """
     bottom = LEG_H + CARCASS_H
     comp, body = add_part(space, root, parts, "Worktop",
@@ -793,6 +854,11 @@ def build_worktop(space, root, parts, length, sinks):
                 -WORKTOP_FRONT, bowl_back, body)
         round_edges(space, comp, body, "Cutout corners", BOWL_CORNER_R,
                     upright_at((centre - half, centre + half), (bowl_back,)))
+    gap = WORKTOP_WALL_GAP
+    for left, right in chimneys:
+        section(space, comp, "Step around chimney",
+                rect(max(left - gap, -length), min(right + gap, -gap), bottom, bottom + WORKTOP_T),
+                BIN_D - gap, WORKTOP_D - WORKTOP_FRONT, body)
 
 
 def build_toe_kick(space, root, parts, placed):
@@ -811,15 +877,45 @@ def build_toe_kick(space, root, parts, placed):
                  front, front + TOE_KICK_T)
 
 
-def build_room(space, root, parts, length):
+def tile_layout(length):
+    """The tiles as (x0, x1, d0, d1), cut to fit at the walls and edges."""
+    def cuts(first, total):
+        """Start and end of each tile along one direction, from the wall."""
+        start, end = 0, first
+        while start < total:
+            yield start, min(end, total)
+            start = end + GROUT_W
+            end = start + TILE
+
+    return [(-x1, -x0, BACK_WALL - d1, BACK_WALL - d0)
+            for d0, d1 in cuts(TILE_FIRST_D, BACK_WALL + FLOOR_FRONT)
+            for x0, x1 in cuts(TILE_FIRST_X, length)]
+
+
+def build_room(space, root, parts, length, chimneys):
     room = new_component(root, "Room")
     left = -length
     add_part(space, room, parts, "Right Wall",
-             rect(0, WALL_T, 0, WALL_H), -FLOOR_FRONT, BACK_WALL + WALL_T)
+             rect(0, WALL_T, 0, WALL_H), -WALL_FRONT, BACK_WALL + WALL_T)
     add_part(space, room, parts, "Back Wall",
              rect(left, 0, 0, WALL_H), BACK_WALL, BACK_WALL + WALL_T)
-    add_part(space, room, parts, "Floor",
-             rect(left, WALL_T, -WALL_T, 0), -FLOOR_FRONT, BACK_WALL + WALL_T)
+    for x0, x1 in chimneys:
+        add_part(space, room, parts, "Chimney Breast", rect(x0, x1, 0, WALL_H), BIN_D, BACK_WALL)
+    add_part(space, room, parts, "Floor Grout",
+             rect(left, 0, -WALL_T, -GROUT_DOWN), -FLOOR_FRONT, BACK_WALL)
+
+    # All the tiles come from one sketch, as separate bodies in one component
+    tiles = new_component(room, "Floor Tiles")
+    flat = tiles.xYConstructionPlane if space.z_up else tiles.xZConstructionPlane
+    sketch = tiles.sketches.add(flat)
+    for x0, x1, d0, d1 in tile_layout(length):
+        draw_outline(sketch, [sketch.modelToSketchSpace(space.point(x, d, -space.oh))
+                              for x, d in ((x0, d0), (x1, d0), (x1, d1), (x0, d1))])
+    extrude(tiles, sketch, "Floor Tiles", space.point(0, 0, -GROUT_DOWN), space.point(0, 0, 0))
+    for i in range(tiles.bRepBodies.count):
+        body = tiles.bRepBodies.item(i)
+        body.name = f"Tile {i + 1}"
+        parts.append(("Floor Tiles", body))
 
 
 def build_run(space, root, parts):
@@ -831,7 +927,8 @@ def build_run(space, root, parts):
         width = CABINET_W if kind == "cabinet" else value
         left = right - width
         name = {"cabinet": f"{value} Drawer Cabinet", "washing machine": "Washing Machine",
-                "dishwasher": "Dishwasher", "spacer": "Dishwasher Spacer", "sink": "Sink Cabinet"}[kind]
+                "dishwasher": "Dishwasher", "spacer": "Dishwasher Spacer", "sink": "Sink Cabinet",
+                "bin": "Bin Cupboard"}[kind]
         if (kind, value) in drawn:
             comp, first = drawn[(kind, value)]
             root.occurrences.addExistingComponent(comp, space.move(x=left - first))
@@ -842,6 +939,8 @@ def build_run(space, root, parts):
                 build_cabinet(space.shifted(left, LEG_H), comp, parts, width, value)
             elif kind == "sink":
                 build_sink_cabinet(space.shifted(left, LEG_H), comp, parts, width)
+            elif kind == "bin":
+                build_bin_cupboard(space.shifted(left, LEG_H), comp, parts, width)
             elif kind == "spacer":
                 add_part(space.shifted(left, LEG_H), comp, parts, "Dishwasher Spacer",
                          rect(0, width, 0, CARCASS_H), 0, CARCASS_D)
@@ -852,9 +951,10 @@ def build_run(space, root, parts):
         placed.append((name, left, right))
         right = left
     sinks = [(left + right) / 2 for (name, left, right) in placed if name == "Sink Cabinet"]
-    build_worktop(space, root, parts, -placed[-1][1], sinks)
+    chimneys = chimney_stretches(placed)
+    build_worktop(space, root, parts, -placed[-1][1], sinks, chimneys)
     build_toe_kick(space, root, parts, placed)
-    build_room(space, root, parts, -placed[-1][1])
+    build_room(space, root, parts, -placed[-1][1], chimneys)
     return placed
 
 
