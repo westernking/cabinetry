@@ -77,13 +77,15 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 | **Drawer box length (SKL)** | NL − 10 | **540** |
 | Drawer side thickness | max 16 (16 reduces side adjustment) | **12 mm ply** |
 | Drawer bottom recess (side bottom edge → underside of bottom) | 12–15 | **14** (the "skirt") |
-| Runner bottom edge → underside of drawer bottom | min 28.5 | **29.5** (side bottom edge = runner + 15.5, plus the 14 skirt) |
-| Runner bottom edge → runner fixing screw | ≈ 38 | |
+| Runner bottom edge → underside of drawer bottom | min 28.5 | **28.5**: the bottom rests on the runner and the skirt hangs beside it, so side bottom edge = runner + 14.5 |
+| Runner bottom edge → fixing screws | min 38 | **38** |
+| Fixing screws from the front edge of the cabinet side (NL 550) | **19, 37, 69, 243, 261, 293** | chipboard screws Ø3.5 × 15 (609.1500), pilot Ø2.7. One more optional hole further back, position not dimensioned. Source: Blum catalogue 2024/2025, p. 428 |
 | Clearance above drawer box | min 7 (to next runner or cabinet top) | |
 | Lowest runner | may sit on the base panel (+1 mm if runners fitted before carcass assembly) | |
 | Outside drawer width | SKW + 2 × 12 | **W − 52** |
-| Locking device position | 75 mm from the front of the box (125 with TIP-ON BLUMOTION) | |
-| Rear hole for the runner hook | Ø6, 10 deep, in the back of each side (positions per the catalogue drawing) | |
+| Space for the locking device, under the box behind its front | 75 in from the inside of each side | |
+| Clearance in the skirt of the box back for the runner | 75 in from the inside of each side (125 with TIP-ON BLUMOTION) | **notch 75 wide × 14 high** at both bottom corners of the back |
+| Rear hole for the runner hook | Ø6, 10 deep, drilled into the rear face of the box back | centre 7 in from the inside of the side, 11 above the underside of the bottom (= **25** above the bottom edge of the box) |
 
 ### Drawer box parts (cabinet width W, box height H to be set per drawer)
 Front and back fit between the sides. The bottom sits in a 6 mm deep groove in all four parts, raised off the bottom edge of the sides to clear the runners and locking devices.
@@ -105,7 +107,7 @@ Replaces the earlier 3-drawer layout built around a 330 clear bottom drawer. The
 
 **Clear height** = top face of a drawer's bottom panel to the lowest point above it (next runner's bottom edge, or the underside of the carcass top). Exact values, no allowance for sag or adjustment.
 
-Stack per drawer, from the runner bottom edge up: 15.5 to the box side bottom edge, 14 skirt, 12 bottom, so the top face of the bottom = runner + 41.5.
+Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the box bottom, then 12 bottom, so the top face of the bottom = runner + 40.5. The 14 skirt hangs down beside the runner, so the box bottom edge = runner + 14.5.
 
 | Position | Runner bottom edge above base (= spacer height) | Screw line above base | Screw line from bottom edge of side |
 |---|---|---|---|
@@ -116,13 +118,12 @@ Stack per drawer, from the runner bottom edge up: 15.5 to the box side bottom ed
 
 | Drawer | Clear height | Max box height H (7 mm clearance above) |
 |---|---|---|
-| Single | **131.25** | 150.25 |
-| Double | **304** | 323 |
+| Single | **132.25** | 151.25 |
+| Double | **305** | 324 |
 
 - 3-drawer version with the double at the bottom: runners at positions 1, 3 and 4.
-- Screw line ≈ 38 above the runner bottom edge is read from the catalogue drawing; confirm against the runner itself.
 - Runners fitted into assembled carcasses, so no +1 mm on the bottom runner.
-- To decide: box heights and finger gap. The drawers will be used without faces at first, so there must be finger room above each box front. Proposed: sides and back near max H, only the box front lowered or notched.
+- Box heights (recommended): **150** single, **322** double; front, back and sides all the same height. The drawers get fronts with pulls, so no finger gap is needed.
 - To decide: drawer face heights and gaps.
 
 ## Sink cabinet
@@ -159,6 +160,8 @@ Replaces option A (notched sides). Reason: the dishwasher fixes with screws driv
 ## Fusion 360 model
 `fusion/BaseCabinet/BaseCabinet.py` builds the cabinet (asks for the width). **Out of date:** it still builds the earlier 4-drawer, 18 mm design; update it once the drawer boxes and fronts are settled.
 
+`fusion/MoventoRunners/MoventoRunners.py` builds a space model of a runner pair with the screw positions, to insert once per drawer at the heights above. Screw positions are catalogue values; the profile shape is scaled off the catalogue drawing (about ±1 mm).
+
 ## Run layout decisions
 - All carcasses 600 wide, **except the sink cabinet** (≈ 634: measured sink + ≈ 4 + 34; see above).
 - Built-in dishwasher next to the sink cabinet, needs a 600 cavity. **No dishwasher carcass:** the cavity is the 600 gap between the sink cabinet side and the next cabinet's side (or an end panel). Dishwasher front = 597, same as every other front.
@@ -184,7 +187,7 @@ Source: Blum catalogue 2027/2028, pp. 70–71 (`blum/page0074.pdf`, `page0075.pd
 - Toe-kick (proposed, not confirmed): plinth face 100 behind the worktop edge (50 behind the carcass front); front legs move back to ≈ 70.
 
 ## Where we left off (2026-12-21)
-Next topic: **drawer box heights and finger gap** (suggested sides: 150 single, 322 double).
+Next topic: **drawers modelled in Fusion**, then drawer face heights, gaps and pulls.
 
 Then: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, TB 4.5 on a 0 mm plate for 15.5 overlay). Still to do: choose the mounting plate (needs catalogue p. 144), hinge positions on the 314 × 502 doors.
 
@@ -196,6 +199,6 @@ Also raised and still open: keeping cabinet widths uniform across the run. Appro
 - [ ] Run layout: wall lengths, corners, appliances, sink position
 - [ ] Measure the actual sink, then fix the sink cabinet width
 - [ ] Hinge choice and positions (needs Blum pages)
-- [ ] Drawer box heights (single and double), finger gap, and drawer face heights
+- [ ] Drawer face heights, gaps and pull positions
 - [ ] Fronts: cut from the same plywood, or bought in?
 - [ ] Update the Fusion script (4-space drawer layout, 17 mm carcass, sink cabinet)
