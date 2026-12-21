@@ -9,6 +9,8 @@
 | Drawer bottoms | 12 mm plywood (nominal; actual thickness to be measured) |
 | Sheet size | 2440 × 1220 mm |
 | Saw kerf | 3 mm |
+| Finish: carcass and drawer faces | Farrow & Ball Wevet (No. 273) |
+| Finish: drawer boxes | clear varnish |
 
 ## Heights
 | Item | mm |
@@ -174,7 +176,7 @@ Replaces option A (notched sides). Reason: the dishwasher fixes with screws driv
 - Doors below the sink: **pair of doors**; front plane as the drawer fronts; height ≈ 505 minus a gap under the sink. Hinges to be designed.
 
 ## Fusion 360 model
-`fusion/BaseCabinet4Drawer` and `fusion/BaseCabinet3Drawer` each build a complete cabinet: carcass with pilot holes for the runner screws, drawer boxes, faces, runners and legs. Always 600 wide; the two scripts differ only in `DRAWERS`, so change both together. The faces are grouped in one component so they can be hidden together. The sink cabinet is not modelled.
+`fusion/BaseCabinet4Drawer` and `fusion/BaseCabinet3Drawer` each build a complete cabinet: carcass with pilot holes for the runner screws, drawer boxes, faces, runners and legs. Always 600 wide; the two scripts differ only in `DRAWERS`, so change both together. `BaseCabinet4DrawerRealistic` and `BaseCabinet3DrawerRealistic` are the same cabinets in their real finishes; keep them in step too. The faces are grouped in one component so they can be hidden together. The sink cabinet is not modelled.
 
 `fusion/MoventoRunnerLeft` and `fusion/MoventoRunnerRight` each build a space model of one runner with all 18 mounting holes, to insert once per drawer at the heights above. Origin: inside face of the cabinet side, its front edge, runner bottom edge. The six main screw positions are catalogue values; the spare holes and the profile shape are scaled off Blum's drawings (about ±1 mm).
 

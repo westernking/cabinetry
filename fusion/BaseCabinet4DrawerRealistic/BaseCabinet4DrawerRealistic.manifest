@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Real finishes (Farrow & Ball Wevet and varnished plywood). Complete base cabinet with drawer boxes and Blum MOVENTO 760H5500S runners. Builds a 600 mm cabinet with four drawers in a new document."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
