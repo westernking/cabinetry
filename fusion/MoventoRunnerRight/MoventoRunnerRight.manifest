@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Space model of a right Blum MOVENTO 760H5500S runner with its mounting holes. Builds it in a new document."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}

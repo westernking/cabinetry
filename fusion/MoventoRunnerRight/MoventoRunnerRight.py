@@ -1,20 +1,21 @@
-"""Fusion 360 script: space model of a pair of Blum MOVENTO 760H5500S runners.
+"""Fusion 360 script: space model of a RIGHT Blum MOVENTO 760H5500S runner.
 
-Builds a left and a right runner in a new document, spaced for the cabinet
-width you enter. Save the document, then insert it into a cabinet design once
-per drawer.
+Builds one runner in a new document. Save the document, then insert it into a
+cabinet design once per drawer.
 
-Origin of the pair:
-    across  inside face of the LEFT cabinet side
+Origin of the runner:
+    across  inside face of the right cabinet side
     depth   front edge of the cabinet side
     height  bottom edge of the runner
 
-Each runner contains:
-    Cabinet profile   the fixed part, with the mounting holes cut through it
+MoventoRunnerLeft is the mirror image. The two files are the same apart from
+SIDE and this note, so make any change in both.
+
+The model contains:
+    Cabinet profile   the fixed part, with all 18 mounting holes cut through it
+    Middle profile    the part that shows behind the cabinet profile
     Drawer profile    the moving part (closed); the drawer base rests on top
     Rear hook         the plate and pin that enter the back of the drawer box
-    Drill <n>         pilot holes as solids reaching into the cabinet side, <n> mm
-                      from the front; use them as Combine > Cut tools
 
 Run from Utilities > Add-ins > Scripts and Add-ins.
 """
@@ -24,24 +25,29 @@ import traceback
 import adsk.core
 import adsk.fusion
 
+SIDE = "Right"
+
 MM = 0.1  # the Fusion API works in centimetres
 
 # --- Dimensions printed in the Blum catalogue (mm) --------------------------
 NL = 550                                    # nominal length
-SCREW_DEPTHS = [19, 37, 69, 243, 261, 293]  # from the front edge of the side
+SCREW_DEPTHS = [19, 37, 69, 243, 261, 293]  # holes Blum says to use, from the front edge
 SCREW_HEIGHT = 38                           # above the runner bottom edge
 SIDE_SPACE = 21                             # cabinet side to inside of drawer side
 BASE_HEIGHT = 28.5                          # runner bottom to underside of drawer base
 BOX_L = NL - 10                             # drawer box length
 HOOK_IN, HOOK_UP = 7, 11                    # pin: from inside of drawer side; above underside of base
 HOOK_DIA, HOOK_DEPTH = 6, 10
-PILOT_DIA, PILOT_DEPTH = 2.7, 8             # Blum centre bit for 3.5 mm chipboard screws
 
-# --- Cabinet ----------------------------------------------------------------
-T_CARCASS = 17
-
-# --- Scaled off the catalogue cross-section: good to about 1 mm (mm) --------
-FLANGE_T, FLANGE_H = 2, 48
+# --- Scaled off Blum's drawings: good to about 1 mm (mm) --------------------
+# Holes from data sheet TD-132/1, p. 13. The spare top holes follow the 9 mm
+# hole spacing; the lower row and the rear hole are measured off the drawing.
+SPARE_DEPTHS = [10, 28, 51, 60, 252, 275, 284]   # top row, at SCREW_HEIGHT
+LOWER_HEIGHT = 26
+LOWER_DEPTHS = [10, 19, 28, 37]
+REAR_HOLE_DEPTH = 329                       # optional extra screw, at LOWER_HEIGHT
+CABINET_PROFILE = (2, 367)                  # start and end of the fixed part
+FLANGE_T, FLANGE_H = 2, 49
 FOOT_H = 3.5
 RAIL_IN, RAIL_OUT, RAIL_H = 22, 54, 14.5
 DRAWER_IN, DRAWER_OUT = 22.5, 51
@@ -49,6 +55,13 @@ HOUSING_OUT, HOUSING_LOW, HOUSING_HIGH = 65.5, 4, 27.5
 DRAWER_PROFILE_START = 16                   # behind the box front
 HOOK_PLATE_T, HOOK_PLATE_UP = 8, 15
 MOUNT_HOLE_DIA = 6
+
+HOLE_GROUPS = [
+    ("Mounting holes: use these", [(d, SCREW_HEIGHT) for d in SCREW_DEPTHS]),
+    ("Mounting hole: optional rear", [(REAR_HOLE_DEPTH, LOWER_HEIGHT)]),
+    ("Mounting holes: spare", [(d, SCREW_HEIGHT) for d in SPARE_DEPTHS]
+     + [(d, LOWER_HEIGHT) for d in LOWER_DEPTHS]),
+]
 
 
 class Space:
@@ -81,7 +94,7 @@ def extrude(comp, sketch, profile, start_pt, end_pt, cut_from=None):
     if cut_from:
         inp.participantBodies = [cut_from]
     feature = extrudes.add(inp)
-    return None if cut_from else feature.bodies.item(0)
+    return feature if cut_from else feature.bodies.item(0)
 
 
 def section(space, comp, name, outline, d0, d1):
@@ -103,19 +116,24 @@ def section(space, comp, name, outline, d0, d1):
     return body
 
 
-def circle_sketch(space, comp, plane, name, x, d, h, dia):
+def circle_sketch(space, comp, plane, name, centres, dia):
+    """A sketch of equal circles at (x, d, h) centres, with all their profiles."""
     sketch = comp.sketches.add(plane)
     sketch.name = name
-    sketch.sketchCurves.sketchCircles.addByCenterRadius(
-        sketch.modelToSketchSpace(space.point(x, d, h)), dia / 2 * MM)
-    return sketch
+    for x, d, h in centres:
+        sketch.sketchCurves.sketchCircles.addByCenterRadius(
+            sketch.modelToSketchSpace(space.point(x, d, h)), dia / 2 * MM)
+    profiles = adsk.core.ObjectCollection.create()
+    for i in range(sketch.profiles.count):
+        profiles.add(sketch.profiles.item(i))
+    sketch.isVisible = False
+    return sketch, profiles
 
 
-def build_runner(space, root, name, place):
-    """Build one runner. place(x) maps distance from its cabinet side to model x."""
-    occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
-    comp = occ.component
-    comp.name = name
+def build_runner(space, comp):
+    def place(x):
+        """Distance in from the cabinet side to model x."""
+        return x if SIDE == "Left" else -x
 
     def outline(points):
         return [(place(x), h) for x, h in points]
@@ -123,7 +141,12 @@ def build_runner(space, root, name, place):
     fixed = section(space, comp, "Cabinet profile", outline([
         (0, 0), (RAIL_OUT, 0), (RAIL_OUT, RAIL_H), (RAIL_IN, RAIL_H),
         (RAIL_IN, FOOT_H), (FLANGE_T, FOOT_H), (FLANGE_T, FLANGE_H), (0, FLANGE_H),
-    ]), 0, NL)
+    ]), *CABINET_PROFILE)
+
+    section(space, comp, "Middle profile", outline([
+        (DRAWER_IN, HOUSING_LOW), (RAIL_OUT, HOUSING_LOW),
+        (RAIL_OUT, RAIL_H), (DRAWER_IN, RAIL_H),
+    ]), CABINET_PROFILE[1], NL)
 
     section(space, comp, "Drawer profile", outline([
         (DRAWER_IN, RAIL_H), (RAIL_OUT, RAIL_H), (RAIL_OUT, HOUSING_LOW),
@@ -137,27 +160,19 @@ def build_runner(space, root, name, place):
         (DRAWER_OUT, BASE_HEIGHT + HOOK_PLATE_UP), (DRAWER_IN, BASE_HEIGHT + HOOK_PLATE_UP),
     ]), NL - HOOK_PLATE_T, NL)
     depth_plane = comp.xZConstructionPlane if space.z_up else comp.xYConstructionPlane
-    sketch = circle_sketch(space, comp, depth_plane, "Rear hook pin",
-                           place(SIDE_SPACE + HOOK_IN), 0, BASE_HEIGHT + HOOK_UP, HOOK_DIA)
-    pin = extrude(comp, sketch, sketch.profiles.item(0),
+    sketch, profiles = circle_sketch(
+        space, comp, depth_plane, "Rear hook pin",
+        [(place(SIDE_SPACE + HOOK_IN), 0, BASE_HEIGHT + HOOK_UP)], HOOK_DIA)
+    pin = extrude(comp, sketch, profiles,
                   space.point(0, BOX_L - HOOK_DEPTH, 0), space.point(0, NL - HOOK_PLATE_T, 0))
     pin.name = "Rear hook pin"
-    sketch.isVisible = False
 
-    # Mounting holes, and pilot holes as solids in the cabinet side
-    for depth in SCREW_DEPTHS:
-        sketch = circle_sketch(space, comp, comp.yZConstructionPlane, f"Screw centre {depth}",
-                               0, depth, SCREW_HEIGHT, MOUNT_HOLE_DIA)
-        extrude(comp, sketch, sketch.profiles.item(0),
-                space.point(place(0), 0, 0), space.point(place(FLANGE_T), 0, 0), cut_from=fixed)
-        sketch.isVisible = False
-
-        sketch = circle_sketch(space, comp, comp.yZConstructionPlane, f"Pilot {depth}",
-                               0, depth, SCREW_HEIGHT, PILOT_DIA)
-        drill = extrude(comp, sketch, sketch.profiles.item(0),
-                        space.point(place(-PILOT_DEPTH), 0, 0), space.point(place(0), 0, 0))
-        drill.name = f"Drill {depth}"
-        sketch.isVisible = False
+    for group, holes in HOLE_GROUPS:
+        sketch, profiles = circle_sketch(space, comp, comp.yZConstructionPlane, group,
+                                         [(0, d, h) for d, h in holes], MOUNT_HOLE_DIA)
+        cut = extrude(comp, sketch, profiles, space.point(place(0), 0, 0),
+                      space.point(place(FLANGE_T), 0, 0), cut_from=fixed)
+        cut.name = group
 
 
 def run(context):
@@ -165,20 +180,6 @@ def run(context):
     try:
         app = adsk.core.Application.get()
         ui = app.userInterface
-
-        value, cancelled = ui.inputBox(
-            f"Cabinet outside width (mm), with {T_CARCASS} mm sides", "MOVENTO runners", "600")
-        if cancelled:
-            return
-        try:
-            width = float(value)
-        except ValueError:
-            ui.messageBox(f"'{value}' is not a number.")
-            return
-        inside = width - 2 * T_CARCASS
-        if inside < 2 * HOUSING_OUT + 50:
-            ui.messageBox("That width is too narrow for a pair of runners.")
-            return
 
         z_up = True
         try:
@@ -192,15 +193,14 @@ def run(context):
         design.designType = adsk.fusion.DesignTypes.ParametricDesignType
         space = Space(z_up)
 
-        build_runner(space, design.rootComponent, "Runner L (760H5500S)", lambda x: x)
-        build_runner(space, design.rootComponent, "Runner R (760H5500S)", lambda x: inside - x)
+        build_runner(space, design.rootComponent)
 
         app.activeViewport.fit()
         ui.messageBox(
-            f"Runner pair built for a {width:g} mm cabinet ({inside:g} mm inside).\n\n"
-            f"Screw centres: {SCREW_HEIGHT} mm above the runner bottom, at\n"
+            f"{SIDE} runner built, with {sum(len(h) for _, h in HOLE_GROUPS)} mounting holes.\n\n"
+            f"Screw through these: {SCREW_HEIGHT} mm above the runner bottom, at\n"
             f"{', '.join(str(d) for d in SCREW_DEPTHS)} mm from the front edge.",
-            "MOVENTO runners")
+            f"MOVENTO runner, {SIDE.lower()}")
     except Exception:
         if ui:
             ui.messageBox("Failed:\n{}".format(traceback.format_exc()))

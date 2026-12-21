@@ -79,7 +79,7 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 | Drawer bottom recess (side bottom edge → underside of bottom) | 12–15 | **14** (the "skirt") |
 | Runner bottom edge → underside of drawer bottom | min 28.5 | **28.5**: the bottom rests on the runner and the skirt hangs beside it, so side bottom edge = runner + 14.5 |
 | Runner bottom edge → fixing screws | min 38 | **38** |
-| Fixing screws from the front edge of the cabinet side (NL 550) | **19, 37, 69, 243, 261, 293** | chipboard screws Ø3.5 × 15 (609.1500), pilot Ø2.7. One more optional hole further back, position not dimensioned. Source: Blum catalogue 2024/2025, p. 428 |
+| Fixing screws from the front edge of the cabinet side (NL 550) | **19, 37, 69, 243, 261, 293** | chipboard screws Ø3.5 × 15 (609.1500), pilot Ø2.7. Optional extra at about 329, 26 above the runner bottom, for best stability (scaled off the drawing: mark from the runner). The runner has 18 holes in all; the rest are spares. Sources: Blum catalogue 2024/2025, p. 428; data sheet TD-132/1, p. 13 |
 | Clearance above drawer box | min 7 (to next runner or cabinet top) | |
 | Lowest runner | may sit on the base panel (+1 mm if runners fitted before carcass assembly) | |
 | Outside drawer width | SKW + 2 × 12 | **W − 52** |
@@ -160,7 +160,7 @@ Replaces option A (notched sides). Reason: the dishwasher fixes with screws driv
 ## Fusion 360 model
 `fusion/BaseCabinet/BaseCabinet.py` builds the cabinet (asks for the width). **Out of date:** it still builds the earlier 4-drawer, 18 mm design; update it once the drawer boxes and fronts are settled.
 
-`fusion/MoventoRunners/MoventoRunners.py` builds a space model of a runner pair with the screw positions, to insert once per drawer at the heights above. Screw positions are catalogue values; the profile shape is scaled off the catalogue drawing (about ±1 mm).
+`fusion/MoventoRunnerLeft` and `fusion/MoventoRunnerRight` each build a space model of one runner with all 18 mounting holes, to insert once per drawer at the heights above. Origin: inside face of the cabinet side, its front edge, runner bottom edge. The six main screw positions are catalogue values; the spare holes and the profile shape are scaled off Blum's drawings (about ±1 mm).
 
 ## Run layout decisions
 - All carcasses 600 wide, **except the sink cabinet** (≈ 634: measured sink + ≈ 4 + 34; see above).
