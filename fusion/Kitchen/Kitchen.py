@@ -34,7 +34,7 @@ CABINET_W = 600         # outside width of a drawer cabinet (mm)
 RUN = [
     ("washing machine", 640),
     ("cabinet", 3),
-    ("spacer", 12),     # 12 mm plywood either side, for the dishwasher screws
+    ("spacer", 12),     # plywood either side, for the dishwasher screws (see SPACER_T)
     ("dishwasher", 600),
     ("spacer", 12),
     ("sink", 600),
@@ -52,7 +52,6 @@ WORKTOP_T = 25
 WORKTOP_D = 720
 WORKTOP_WALL_GAP = 10   # expansion gap to the back wall and to the right-hand wall
 WORKTOP_FRONT = WORKTOP_D + WORKTOP_WALL_GAP - BACK_WALL    # ahead of the cabinet sides: 50
-SINK_LIP = 5            # worktop overhang past the inside edge of the bowl (proposed)
 
 # --- Washing machine: Samsung WW90T534DAN, graphite (mm) --------------------
 # From the user manual: 600 x 850 x 550, or 635 deep overall with the door.
@@ -67,7 +66,7 @@ WASHER_DOOR_DIA, WASHER_DOOR_UP = 500, 465
 # maker: its depth is assumed and its height is scaled off a drawing.
 DISHWASHER_W, DISHWASHER_D, DISHWASHER_H = 598, 550, 818
 DISHWASHER_RECESS_D, DISHWASHER_RECESS_H = 70, 100
-DISHWASHER_FRONT_OVERLAP = 8    # past the cavity each side: leaves 4 of the 12 mm spacers showing
+SPACER_T = 12           # panels either side; the front covers all but the reveal
 
 # --- Toe kick (mm) ----------------------------------------------------------
 TOE_KICK_T = 17
@@ -79,12 +78,28 @@ SINK_W, SINK_D, SINK_H = 595, 450, 220
 BOWL_W, BOWL_D, BOWL_H = 551, 406, 198
 SINK_FRONT = 50         # ahead of the cabinet sides, flush with the worktop edge
 WASTE_FROM_BACK = 115   # centre of the waste to the back edge of the sink
-WASTE_DIA = 90          # assumed: usual size for a Belfast sink
+WASTE_DIA = 90
+OVERFLOW_DIA, OVERFLOW_DOWN = 35, 47    # centre below the rim, in the back wall
+
+# Flutes on the front: a shallow hollow with a round top, running out at the bottom
+FLUTES = 10
+FLUTE_W, FLUTE_DEPTH = 22, 3.5
+FLUTE_SPACING = 52.5    # 22 wide + 30.5 between
+FLUTE_TOP = 45          # below the rim
+
+# Rounding, scaled off the maker's drawing. The bowl is simplified: the real one
+# tapers, with a rounder floor.
+SINK_FRONT_CORNER_R = 28    # upright outside corners
+SINK_BACK_CORNER_R = 20
+SINK_BOTTOM_R = 8       # outside bottom edges
+SINK_RIM_R = 8          # outside top edge
+BOWL_CORNER_R = 10      # upright inside corners, and the worktop cutout to match
+BOWL_FLOOR_R = 9        # inside bottom edges
+BOWL_RIM_R = 4          # inside top edge
 
 # --- Sink cabinet (mm); the rail size is a proposal --------------------------
 NOTCH_BEHIND = 5        # sides are cut down to this far behind the sink
-RAIL_FACE = 80          # height of the front and back rails under the sink
-SINK_DOOR_GAP = 4       # doors to the underside of the sink
+RAIL_FACE = 80          # height of the rails and bearers under the sink
 
 # --- Carcass (mm) -----------------------------------------------------------
 CARCASS_H = 725
@@ -110,9 +125,10 @@ LAYOUTS = {     # (runner used, counted from 0; faces' worth of height; box name
 }
 
 # --- Drawer faces (mm): full overlay, all alike -----------------------------
-FACE_REVEAL = 4         # cabinet edge left showing all round the faces
-FACE_GAP = 4            # between faces on the same cabinet
-FACE_H = (CARCASS_H - 2 * FACE_REVEAL - 3 * FACE_GAP) / 4   # 176.25; a double is two plus the gap
+# Change these two numbers to try other gaps: every front follows them.
+SIDE_REVEAL = 8         # cabinet edge left showing at each side of the faces
+FACE_GAP = 4            # between faces on one cabinet, above and below them, and under the sink
+FACE_H = (CARCASS_H - 5 * FACE_GAP) / 4   # a double is two plus the gap
 T_FACE = 17             # assumed: same plywood as the carcass
 
 # --- Drawer box (mm) --------------------------------------------------------
@@ -213,6 +229,8 @@ PART_FINISHES = {
     "Sink Rear Top": WEVET,
     "Sink Front Rail": WEVET,
     "Sink Back Rail": WEVET,
+    "Sink Left Bearer": WEVET,
+    "Sink Right Bearer": WEVET,
     "Sink Left Door": WEVET,
     "Sink Right Door": WEVET,
     "Belfast Sink": CERAMIC,
@@ -243,6 +261,11 @@ class Space:
 
     def point(self, x, d, h):
         return adsk.core.Point3D.create(*self._cm(x + self.ox, d, h + self.oh))
+
+    def where(self, p):
+        """The (x, d, h) in mm of a model point: the reverse of point()."""
+        d, h = (p.y, p.z) if self.z_up else (-p.z, p.y)
+        return p.x / MM - self.ox, d / MM, h / MM - self.oh
 
     def move(self, x=0, d=0, h=0):
         matrix = adsk.core.Matrix3D.create()
@@ -326,6 +349,9 @@ def paint_parts(app, design, parts):
         return traceback.format_exc()
 
 
+NOTES = []              # anything to report at the end
+
+
 def dot(p, v):
     return p.x * v.x + p.y * v.y + p.z * v.z
 
@@ -400,6 +426,37 @@ def hole_downwards(space, comp, name, x, d, dia, h0, h1, cut_from):
     sketch = comp.sketches.add(flat)
     circles(sketch, [space.point(x, d, -space.oh)], dia)
     extrude(comp, sketch, name, space.point(0, 0, h0), space.point(0, 0, h1), cut_from)
+
+
+def round_edges(space, comp, body, name, radius, wanted):
+    """Fillet every edge for which wanted(start, end) is true, points as (x, d, h)."""
+    edges = adsk.core.ObjectCollection.create()
+    for edge in body.edges:
+        if wanted(space.where(edge.startVertex.geometry), space.where(edge.endVertex.geometry)):
+            edges.add(edge)
+    try:
+        fillets = comp.features.filletFeatures
+        inp = fillets.createInput()
+        inp.edgeSetInputs.addConstantRadiusEdgeSet(
+            edges, adsk.core.ValueInput.createByReal(radius * MM), False)
+        fillets.add(inp).name = name
+    except Exception as error:
+        NOTES.append(f"{name}: could not be rounded ({error}).")
+
+
+def near(a, b):
+    return abs(a - b) < 0.01
+
+
+def upright_at(xs, ds):
+    """Picks upright edges standing at any of the given x and depth positions."""
+    return lambda a, b: (near(a[0], b[0]) and near(a[1], b[1]) and not near(a[2], b[2])
+                         and any(near(a[0], x) for x in xs) and any(near(a[1], d) for d in ds))
+
+
+def level_at(h):
+    """Picks edges lying at one height."""
+    return lambda a, b: near(a[2], h) and near(b[2], h)
 
 
 def new_component(parent, name):
@@ -551,14 +608,14 @@ def build_cabinet(space, root, parts, W, drawers):
     faces = new_component(root, "Drawer Faces")
     drawn_faces = {}
     for slot, count, kind, _ in layout:
-        bottom = FACE_REVEAL + slot * (FACE_H + FACE_GAP)
+        bottom = FACE_GAP + slot * (FACE_H + FACE_GAP)
         if kind in drawn_faces:
             comp, first = drawn_faces[kind]
             faces.occurrences.addExistingComponent(comp, space.move(h=bottom - first))
         else:
             height = count * FACE_H + (count - 1) * FACE_GAP
             comp, _ = add_part(space, faces, parts, f"{kind} Drawer Face",
-                               rect(FACE_REVEAL, W - FACE_REVEAL, bottom, bottom + height),
+                               rect(SIDE_REVEAL, W - SIDE_REVEAL, bottom, bottom + height),
                                -T_FACE, 0)
             drawn_faces[kind] = (comp, bottom)
 
@@ -601,9 +658,51 @@ def build_dishwasher(space, comp, parts, cavity):
     section(space, machine, "Recess for toe kick",
             rect(x0, x1, bottom, bottom + DISHWASHER_RECESS_H), 0, DISHWASHER_RECESS_D, body)
     front_h = 4 * FACE_H + 3 * FACE_GAP
+    overlap = SPACER_T - SIDE_REVEAL
     add_part(space, comp, parts, "Dishwasher Front",
-             rect(-DISHWASHER_FRONT_OVERLAP, cavity + DISHWASHER_FRONT_OVERLAP, LEG_H + FACE_REVEAL,
-                   LEG_H + FACE_REVEAL + front_h), -T_FACE, 0)
+             rect(-overlap, cavity + overlap, LEG_H + FACE_GAP,
+                   LEG_H + FACE_GAP + front_h), -T_FACE, 0)
+
+
+def cut_flutes(space, comp, body, centre, bottom, rim):
+    """Cut the flutes with a round-nosed cutter shape, one revolve for each."""
+    half = FLUTE_W / 2
+    radius = (half ** 2 + FLUTE_DEPTH ** 2) / (2 * FLUTE_DEPTH)    # 19.04
+    depth = -SINK_FRONT + FLUTE_DEPTH - radius      # cutter axis, in front of the sink
+    shoulder = rim - FLUTE_TOP - half               # where the round nose starts
+    foot = bottom - 5
+
+    base = space.upright_plane(comp)
+    plane_input = comp.constructionPlanes.createInput()
+    offset = dot(space.point(0, depth, 0), base.geometry.normal)
+    plane_input.setByOffset(base, adsk.core.ValueInput.createByReal(offset))
+    plane = comp.constructionPlanes.add(plane_input)
+    plane.name = "Flute cutter plane"
+    plane.isLightBulbOn = False
+
+    for i in range(FLUTES):
+        x = centre + (i - (FLUTES - 1) / 2) * FLUTE_SPACING
+        sketch = comp.sketches.add(plane)
+        sketch.name = f"Flute {i + 1}"
+
+        def at(across, h):
+            return sketch.modelToSketchSpace(space.point(x + across, depth, h))
+
+        lines = sketch.sketchCurves.sketchLines
+        axis = lines.addByTwoPoints(at(0, foot), at(0, shoulder + radius))
+        under = lines.addByTwoPoints(axis.startSketchPoint, at(radius, foot))
+        side = lines.addByTwoPoints(under.endSketchPoint, at(radius, shoulder))
+        diagonal = radius * 0.5 ** 0.5
+        sketch.sketchCurves.sketchArcs.addByThreePoints(
+            side.endSketchPoint, at(diagonal, shoulder + diagonal), axis.endSketchPoint)
+
+        revolves = comp.features.revolveFeatures
+        inp = revolves.createInput(sketch.profiles.item(0), axis,
+                                   adsk.fusion.FeatureOperations.CutFeatureOperation)
+        inp.setAngleExtent(False, adsk.core.ValueInput.createByString("360 deg"))
+        inp.participantBodies = [body]
+        revolves.add(inp).name = f"Flute {i + 1}"
+        sketch.isVisible = False
 
 
 def build_sink_cabinet(space, comp, parts, W):
@@ -626,25 +725,51 @@ def build_sink_cabinet(space, comp, parts, W):
     rail = rect(t, W - t, top - RAIL_FACE, top)
     add_part(space, carcass, parts, "Sink Front Rail", rail, 0, t)
     add_part(space, carcass, parts, "Sink Back Rail", rail, sink_back - t, sink_back)
+    # Bearers inside the sides, so the whole of the sink's 22 mm rim is supported
+    for side, x in (("Left", t), ("Right", W - 2 * t)):
+        add_part(space, carcass, parts, f"Sink {side} Bearer",
+                 rect(x, x + t, top - RAIL_FACE, top), t, sink_back - t)
 
     doors = new_component(comp, "Sink Doors")
-    door_h = top - SINK_DOOR_GAP
+    door_h = top - FACE_GAP
     middle = W / 2
     add_part(space, doors, parts, "Sink Left Door",
-             rect(FACE_REVEAL, middle - FACE_GAP / 2, FACE_REVEAL, door_h), -T_FACE, 0)
+             rect(SIDE_REVEAL, middle - FACE_GAP / 2, FACE_GAP, door_h), -T_FACE, 0)
     add_part(space, doors, parts, "Sink Right Door",
-             rect(middle + FACE_GAP / 2, W - FACE_REVEAL, FACE_REVEAL, door_h), -T_FACE, 0)
+             rect(middle + FACE_GAP / 2, W - SIDE_REVEAL, FACE_GAP, door_h), -T_FACE, 0)
 
     x0 = (W - SINK_W) / 2
     sink, body = add_part(space, comp, parts, "Belfast Sink",
                           rect(x0, x0 + SINK_W, top, top + SINK_H), -SINK_FRONT, sink_back)
+    x1, rim = x0 + SINK_W, top + SINK_H
+    round_edges(space, sink, body, "Outside front corners", SINK_FRONT_CORNER_R,
+                upright_at((x0, x1), (-SINK_FRONT,)))
+    round_edges(space, sink, body, "Outside back corners", SINK_BACK_CORNER_R,
+                upright_at((x0, x1), (sink_back,)))
+    round_edges(space, sink, body, "Outside bottom edges", SINK_BOTTOM_R, level_at(top))
+    round_edges(space, sink, body, "Outside rim", SINK_RIM_R, level_at(rim))
+
     wall_x, wall_d = (SINK_W - BOWL_W) / 2, (SINK_D - BOWL_D) / 2
     bowl_floor = top + SINK_H - BOWL_H
     section(space, sink, "Bowl",
             rect(x0 + wall_x, x0 + SINK_W - wall_x, bowl_floor, top + SINK_H),
             wall_d - SINK_FRONT, sink_back - wall_d, body)
+    round_edges(space, sink, body, "Bowl corners", BOWL_CORNER_R,
+                upright_at((x0 + wall_x, x1 - wall_x), (wall_d - SINK_FRONT, sink_back - wall_d)))
+    round_edges(space, sink, body, "Bowl floor edges", BOWL_FLOOR_R, level_at(bowl_floor))
+    in_bowl = x0 + wall_x - 0.01, x1 - wall_x + 0.01, wall_d - SINK_FRONT - 0.01, sink_back - wall_d + 0.01
+    round_edges(space, sink, body, "Bowl rim", BOWL_RIM_R,
+                lambda a, b: level_at(rim)(a, b) and all(
+                    in_bowl[0] < p[0] < in_bowl[1] and in_bowl[2] < p[1] < in_bowl[3]
+                    for p in (a, b)))
     hole_downwards(space, sink, "Waste", W / 2, sink_back - WASTE_FROM_BACK, WASTE_DIA,
                    top, bowl_floor, body)
+    holes_from_rear(space, sink, "Overflow", [(W / 2, rim - OVERFLOW_DOWN)], OVERFLOW_DIA,
+                    sink_back - wall_d, sink_back, body)
+    try:
+        cut_flutes(space, sink, body, W / 2, top, rim)
+    except Exception as error:
+        NOTES.append(f"Sink flutes: could not be cut ({error}).")
 
     build_legs(space, comp, parts, W)
 
@@ -652,18 +777,22 @@ def build_sink_cabinet(space, comp, parts, W):
 def build_worktop(space, root, parts, length, sinks):
     """One oak top over the whole run, cut through at the front for each sink.
 
+    The cutout is flush with the inside of the bowl at the sides and back.
+
     sinks holds the centre of each sink cabinet.
     """
     bottom = LEG_H + CARCASS_H
     comp, body = add_part(space, root, parts, "Worktop",
                           rect(-length, -WORKTOP_WALL_GAP, bottom, bottom + WORKTOP_T),
                           -WORKTOP_FRONT, WORKTOP_D - WORKTOP_FRONT)
-    half = BOWL_W / 2 - SINK_LIP
+    half = BOWL_W / 2
     bowl_back = SINK_D - SINK_FRONT - (SINK_D - BOWL_D) / 2
     for centre in sinks:
         section(space, comp, "Cutout for sink",
                 rect(centre - half, centre + half, bottom, bottom + WORKTOP_T),
-                -WORKTOP_FRONT, bowl_back - SINK_LIP, body)
+                -WORKTOP_FRONT, bowl_back, body)
+        round_edges(space, comp, body, "Cutout corners", BOWL_CORNER_R,
+                    upright_at((centre - half, centre + half), (bowl_back,)))
 
 
 def build_toe_kick(space, root, parts, placed):
@@ -746,9 +875,10 @@ def run(context):
         design = adsk.fusion.Design.cast(app.activeProduct)
         design.designType = adsk.fusion.DesignTypes.ParametricDesignType
 
+        NOTES.clear()
         parts = []      # (part name, body), for finishing at the end
         placed = build_run(Space(z_up), design.rootComponent, parts)
-        problem = paint_parts(app, design, parts)
+        problem = "\n".join(NOTES + [paint_parts(app, design, parts)]).strip()
 
         app.activeViewport.fit()
         units = "\n".join(f"{name}: {-right:g} to {-left:g} mm"
@@ -756,7 +886,7 @@ def run(context):
         ui.messageBox(
             f"Kitchen built, {-placed[-1][1]:g} mm long.\n\n"
             f"Distance from the right-hand wall:\n{units}"
-            + (f"\n\nAbout the finishes:\n{problem}" if problem else ""),
+            + (f"\n\nPlease note:\n{problem}" if problem else ""),
             "Kitchen")
     except Exception:
         if ui:

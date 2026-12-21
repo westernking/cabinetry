@@ -109,7 +109,7 @@ All single drawer faces are the same height, and the runners are evenly spaced, 
 - **3 drawers:** one double at the bottom plus two singles. Leave out runner 2.
 
 ### Drawer faces
-**4 mm reveal everywhere** (decided 2026-12-21): 4 of the cabinet edge shows all round, with 4 between faces on the same cabinet. Faces are **592** wide on a 600 cabinet (W − 8), so neighbouring cabinets have 8 between their faces. Heights: 4 + 4 × 176.25 + 3 × 4 + 4 = 725.
+**Reveal: 8 at each side, 4 everywhere else** (decided 2026-12-21): 8 of each cabinet side edge shows; 4 above, below and between faces. Faces are **584** wide on a 600 cabinet (W − 16), so neighbouring cabinets have 16 between their faces. Heights: 4 + 4 × 176.25 + 3 × 4 + 4 = 725. In `fusion/Kitchen` these are `SIDE_REVEAL` and `FACE_GAP`.
 
 | Face | Height | Bottom edge, from the bottom of the side |
 |---|---|---|
@@ -158,19 +158,22 @@ Source: tapwarehouse.com product page and technical drawing.
 | Fluted front apron | flutes 22 wide × 3.5 deep, starting 45 below the rim |
 | Ceramic tolerance | ±3% (up to ≈ ±18 on width): measure the actual sink before cutting anything |
 
+Confirmed as the sink being used (2026-12-21). Rounding, scaled off the drawing: upright outside corners ≈ 28 front, 20 back; outside top and bottom edges ≈ 8; upright bowl corners ≈ 10 at the rim. 10 flutes at 52.5 centres, running out at the bottom edge. The underside is hollow: the sink stands on a rim about 22 wide.
+
 Sit-on mounting; no tap holes (tap mounted in the worktop behind the sink); waste and pipework sold separately. Capacity 28.1 L.
 
 ### Sink position (decided)
 - Rim **2 below the top of the carcass** (decided 2026-12-21), the gap to the worktop filled with silicone: rim at 873 from the floor; sink base at **653 from the floor = 503 above the bottom of the carcass**.
 - Fluted front overhangs the cabinet and is flush with the worktop front edge: 50 ahead of the carcass front, ≈ 33 proud of the drawer/door fronts. Sink back edge 400 behind the carcass front.
-- Worktop cut right through at the front: it wraps the sides and back of the sink; the fluted rim is exposed at the front. Proposed: the cutout edge overhangs the inside of the bowl by 5 at the sides and back (cutout 541 wide × 423 deep from the front edge). Tap hole position to be decided.
+- Worktop cut right through at the front: it wraps the sides and back of the sink; the fluted rim is exposed at the front. The cutout is **flush with the inside of the bowl** at both sides and the back (decided 2026-12-21): 551 wide × 428 deep from the front edge at the nominal sink size; mark it from the real sink. Tap hole position to be decided.
 - Solid oak moves across its 720 depth with the seasons. Hold it firmly near the front, so the edge stays flush with the sink and the movement goes to the wall gap; use slotted fixings further back.
 
 ### Sink cabinet construction (decided 2026-12-21: 600 wide, sink on cut-down sides)
 Replaces the 634 wide version with full-height sides.
 - **600 wide**, like the drawer cabinets.
 - Both sides cut down to **503** (653 from the floor) from the front edge back to **405**, just behind the sink; full height (725) behind that.
-- The sink sits on the top edges of the sides (about 14.5 bearing each side at the nominal 595) plus a **front rail** and a **back rail** between the sides, tops at 503. Rails proposed: 17 ply, 80 high.
+- The sink sits on the top edges of the sides (they overlap it by 14.5 each side at the nominal 595) plus a **front rail** and a **back rail** between the sides, tops at 503. Rails proposed: 17 ply, 80 high.
+- **Bearers** (decided 2026-12-21): one on the inside of each side, 17 ply, 366 × 80, top at 503, fitted between the rails, glued and screwed. The sides alone give only about 6.5 flat bearing because of the rounded bottom edge; side + bearer (34) carries the full 22 wide rim.
 - ±3% tolerance means a real sink could be up to ≈ 613 wide, which would overhang into the dishwasher cavity: **measure the sink before building.**
 - **Part top panel directly behind the sink** (decided 2026-12-21): 17 ply, 566 × 175, top edge level with the sides, from the cutout (405) to the back (580). Any tap goes through this and the worktop (42 together). Base panel, back and legs as standard.
 - Doors below the sink: **pair of doors**, front plane as the drawer faces, 3 gap under the sink.
@@ -194,7 +197,7 @@ Replaces the 634 wide version with full-height sides.
 | 6 | Sink cabinet | 600 | 1864–2464 |
 | 7 | 4-drawer cabinet | 600 | 2464–3064 |
 
-`fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 616 × 717, level with the drawer faces top and bottom.
+`fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 608 × 717, level with the drawer faces top and bottom.
 
 ### Dishwasher: Lamona LAM8607 (Howdens), fully integrated
 Source: Howdens installation guide, pp. 6–14, and data sheet.
@@ -223,14 +226,14 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
 - Built-in dishwasher next to the sink cabinet, in a clear 600 cavity between two **12 mm plywood spacers** (decided 2026-12-21), 725 × 580, one fixed to the 3-drawer cabinet and one to the sink cabinet. No dishwasher carcass.
 - Dishwasher is to the **right of the sink cabinet**, fixed to the worktop by its brackets and by one screw each side into the spacers. The sink-side screw position is where the sink cabinet side is cut away, so that spacer is needed.
   - Sink-side spacer: glue and screw it to the sink cabinet side below the cutout (503) and behind it (from 405 back), as the area beside the sink is unsupported.
-  - Spacers are **flush with the carcasses** (decided 2026-12-21). The dishwasher front is **616 wide** (decided 2026-12-21): it covers 8 of each spacer and leaves the same 4 reveal as a cabinet edge, so the gap to the neighbouring faces is 8. It passes 6.5 from the side of the sink at its nominal 595 width: check against the measured sink before cutting the front.
+  - Spacers are **flush with the carcasses** (decided 2026-12-21). The dishwasher front is **608 wide**: it covers 4 of each spacer and leaves the same 8 reveal as a cabinet side, so the gap to the neighbouring faces is 16. It passes 10.5 from the side of the sink at its nominal 595 width.
   - The fluted apron stands 33 proud of the dishwasher door and is contained within the sink cabinet width, so no clash.
   - Fit the dishwasher's moisture strip under the worktop.
 - Dishwasher details: see the Lamona LAM8607 above.
 
 ## Fronts and doors (working assumptions)
-- 4 mm reveal at each side → overlay 17 − 4 = **13** per side; front width = cabinet width − 8.
-- Sink cabinet (600): pair of doors, (600 − 4 − 4 − 4) / 2 = **294** wide each, 503 − 4 − 4 = **495** high (4 gap under the sink).
+- 8 mm reveal at each side → overlay 17 − 8 = **9** per side; front width = cabinet width − 16.
+- Sink cabinet (600): pair of doors, (600 − 8 − 8 − 4) / 2 = **290** wide each, 503 − 4 − 4 = **495** high (4 gap under the sink).
 - No shared partitions: every cabinet has its own sides, so no hinges on both faces of one panel.
 - Hinge side: Blum specifies a minimum gap (door thickness / overlay / cup boring distance) to avoid binding; see the hinge section below.
 
@@ -238,8 +241,8 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
 Source: Blum catalogue 2027/2028, pp. 70–71 (`blum/page0074.pdf`, `page0075.pdf`).
 - Mounting plates sold separately (catalogue p. 144, not yet in `blum/`).
 - Overlay FA vs cup drilling distance TB (edge of door to edge of the Ø35 cup hole), mounting plate spacing MD = 0: **FA = 11 + TB**, TB 3–7 → FA 14–18. (MD 3 gives FA 11–15.)
-- For the 13 overlay use a **3 mm mounting plate (MD 3)**: FA = 8 + TB, so **TB = 5**. A 0 mm plate cannot do it (minimum FA 14).
-- Minimum gap F, 16 / 18 mm front, any TB: 0.5 / 0.8 mm (+0.2 / +0.4 if using +2 mm side adjustment). The planned 4 mm gap is ample for 17 mm doors.
+- **Not settled:** the overlay is now 9, below what this hinge reaches on a 0 mm (14–18) or 3 mm (11–15) plate. Needs a thicker mounting plate or a half-overlay hinge; check Blum p. 144 and the half-overlay page.
+- Minimum gap F, 16 / 18 mm front, any TB: 0.5 / 0.8 mm (+0.2 / +0.4 if using +2 mm side adjustment). The planned gap is ample for 17 mm doors.
 - Cup: Ø35, screw-on; "min 13" in the screw-on drawing (cup depth/front thickness); 17 mm doors are fine.
 - Adjustment: depth (spiral screw), side ±2 mm, height per the mounting plate.
 - Front legs set back to 70, 3 behind the toe kick. Allow for the leg clips when buying legs.
@@ -247,7 +250,7 @@ Source: Blum catalogue 2027/2028, pp. 70–71 (`blum/page0074.pdf`, `page0075.pd
 ## Where we left off (2026-12-21)
 Next topic: **pulls**, and the material for the drawer faces.
 
-Then: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, TB 5 on a 3 mm plate for 13 overlay). Still to do: choose the 3 mm mounting plate (needs catalogue p. 144), hinge positions on the 294 × 495 doors.
+Then: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, but the 9 overlay is out of its range). Still to do: choose a thicker mounting plate or a half-overlay hinge (needs catalogue p. 144), hinge positions on the 290 × 495 doors.
 
 Also raised and still open: keeping cabinet widths uniform across the run. Approach discussed: standard 600 cabinets; sink cabinet also 600; any leftover length goes into one filler or one odd cabinet at a run end/corner. Needs: wall lengths, corners, appliances and widths, sink position.
 
