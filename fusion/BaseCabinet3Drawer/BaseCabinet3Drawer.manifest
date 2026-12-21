@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Complete base cabinet with drawer boxes and Blum MOVENTO 760H5500S runners. Builds a 600 mm cabinet with three drawers (a double at the bottom, two singles above) in a new document."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}

@@ -1,7 +1,13 @@
-"""Fusion 360 script: complete base cabinet with drawer boxes and runners.
+"""Fusion 360 script: complete three-drawer base cabinet, with drawer boxes and runners.
 
-Builds a 600 mm wide cabinet with four drawers in a new document, without asking
-anything. To build another size, change CABINET_W or DRAWERS below.
+Builds a 600 mm wide cabinet with three drawers, a double at the
+bottom and two singles above, in a new document,
+without asking anything.
+
+BaseCabinet4Drawer is the other version. The two files are the same apart from
+DRAWERS and these notes, so make any change in both.
+
+It builds:
     carcass          sides (with pilot holes for the runner screws), base, top, back
     drawer boxes     one coloured component per part, repeated for each drawer
     runners          Blum MOVENTO 760H5500S, left and right, for each drawer
@@ -26,7 +32,7 @@ MM = 0.1  # the Fusion API works in centimetres
 
 # --- What to build ----------------------------------------------------------
 CABINET_W = 600         # outside width (mm)
-DRAWERS = 4             # 4 = all single; 3 = a double at the bottom, two singles above
+DRAWERS = 3             # 4 = all single; 3 = a double at the bottom, two singles above
 
 # --- Carcass (mm) -----------------------------------------------------------
 CARCASS_H = 725
@@ -443,7 +449,7 @@ def run(context):
             + (f" and {CABINET_W - FACE_GAP:g} x {2 * FACE_H + FACE_GAP}" if DRAWERS == 3 else "") + "\n"
             f"Runner screw lines above the cabinet base: {screw_lines} mm"
             + (f"\n\nColouring failed:\n{problem}" if problem else ""),
-            "Base cabinet")
+            "Base cabinet, 3 drawers")
     except Exception:
         if ui:
             ui.messageBox("Failed:\n{}".format(traceback.format_exc()))
