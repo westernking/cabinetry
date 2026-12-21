@@ -3,10 +3,10 @@
 ## Materials
 | Item | Spec |
 |---|---|
-| Carcass | "18 mm" plywood, **actually 17 mm** (carcasses built at 17). Formulas below still use 18; to be reworked. |
+| Carcass | "18 mm" plywood, **actually 17 mm** (carcasses built at 17). The drawer formulas use 17; the carcass panel table still uses 18, to be reworked. |
 | Back | 9 mm board |
 | Drawer boxes | 12 mm plywood (nominal; actual thickness to be measured) |
-| Drawer bottoms | 9 mm plywood (nominal; actual thickness to be measured) |
+| Drawer bottoms | 12 mm plywood (nominal; actual thickness to be measured) |
 | Sheet size | 2440 × 1220 mm |
 | Saw kerf | 3 mm |
 
@@ -72,16 +72,16 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 ### Drawer box rules
 | Item | Formula | For cabinet width W |
 |---|---|---|
-| Internal cabinet width (LW) | W − 36 | |
-| **Internal drawer width (SKW)** | LW − 42 (tolerance +0 / −1.5) | **W − 78** |
+| Internal cabinet width (LW) | W − 34 (17 mm sides) | |
+| **Internal drawer width (SKW)** | LW − 42 (tolerance +0 / −1.5) | **W − 76** |
 | **Drawer box length (SKL)** | NL − 10 | **540** |
 | Drawer side thickness | max 16 (16 reduces side adjustment) | **12 mm ply** |
-| Drawer bottom recess (side bottom edge → underside of bottom) | 12–15 | **13** |
-| Runner bottom edge → underside of drawer bottom | min 28.5 | so side bottom edge = runner + 15.5 |
+| Drawer bottom recess (side bottom edge → underside of bottom) | 12–15 | **14** (the "skirt") |
+| Runner bottom edge → underside of drawer bottom | min 28.5 | **29.5** (side bottom edge = runner + 15.5, plus the 14 skirt) |
 | Runner bottom edge → runner fixing screw | ≈ 38 | |
 | Clearance above drawer box | min 7 (to next runner or cabinet top) | |
 | Lowest runner | may sit on the base panel (+1 mm if runners fitted before carcass assembly) | |
-| Outside drawer width | SKW + 2 × 12 | **W − 54** |
+| Outside drawer width | SKW + 2 × 12 | **W − 52** |
 | Locking device position | 75 mm from the front of the box (125 with TIP-ON BLUMOTION) | |
 | Rear hole for the runner hook | Ø6, 10 deep, in the back of each side (positions per the catalogue drawing) | |
 
@@ -91,31 +91,39 @@ Front and back fit between the sides. The bottom sits in a 6 mm deep groove in a
 | Part | Qty | Size (mm) | Material |
 |---|---|---|---|
 | Box side | 2 | 540 × H | 12 ply |
-| Box front / back | 2 | (W − 78) × H | 12 ply |
-| Box bottom | 1 | (W − 68) × 526 | 9 ply |
+| Box front / back | 2 | (W − 76) × H | 12 ply |
+| Box bottom | 1 | (W − 66) × 526 | 12 ply |
 
-Bottom size assumes a 6 mm groove with 1 mm clearance at each edge: (W − 78) + 2 × 5 by (540 − 2 × 12) + 2 × 5.
-**Groove:** 9 mm wide × 6 mm deep, from 13 to 22 mm up from the bottom edge, in all four box parts.
+Bottom size assumes a 6 mm groove with 1 mm clearance at each edge: (W − 76) + 2 × 5 by (540 − 2 × 12) + 2 × 5.
+Widths based on 17 mm carcass sides. For W = 600: box front/back **524**, outside box width **548**, bottom **534 × 526**.
+**Groove:** 12 mm wide × 6 mm deep, from 14 to 26 mm up from the bottom edge, in all four box parts. Cut the width to the measured ply thickness.
 
-## Standard base cabinet: 3 drawers
-Defined by **clear height**: from the top face of a drawer's bottom panel to the lowest point above it (the next runner's bottom edge, or the underside of the carcass top). That is the tallest item that can stand in the drawer. Exact values, no allowance for runner sag or adjustment.
+## Standard base cabinet: 4 equal drawer spaces (decided 2026-12-21)
+Replaces the earlier 3-drawer layout built around a 330 clear bottom drawer. The clear inside height (691) is divided into **4 equal spaces of 172.75**. Every cabinet side is marked out the same way, and can be fitted as:
+- **4 drawers:** four equal drawers, or
+- **3 drawers:** one double drawer taking two spaces, plus two single drawers. Leave out the runner in the upper of the two spaces.
 
-Heights are measured from the **bottom edge of the cabinet side**: carcass 725, 17 mm ply, base top at 17, top panel underside at 708, clear inside height 691. Same for every cabinet width.
+**Clear height** = top face of a drawer's bottom panel to the lowest point above it (next runner's bottom edge, or the underside of the carcass top). Exact values, no allowance for sag or adjustment.
 
-Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the box bottom, then 9 bottom, so the top face of the bottom = runner + 37.5. Box side bottom edge = runner + 15.5.
+Stack per drawer, from the runner bottom edge up: 15.5 to the box side bottom edge, 14 skirt, 12 bottom, so the top face of the bottom = runner + 41.5.
 
-| Drawer | Runner bottom edge | Box side bottom edge | Top face of bottom panel | Clear height | Limited by | Max box height H (7 mm clearance) |
-|---|---|---|---|---|---|---|
-| 3 (top) | 546.25 | 561.75 | 583.75 | **124.25** | carcass top at 708 | 139.25 |
-| 2 | 384.5 | 400 | 422 | **124.25** | runner 3 at 546.25 | 139.25 |
-| 1 (bottom) | 17 (on base) | 32.5 | 54.5 | **330** | runner 2 at 384.5 | 345 |
+| Position | Runner bottom edge above base (= spacer height) | Screw line above base | Screw line from bottom edge of side |
+|---|---|---|---|
+| 4 (top) | 518.25 | 556.25 | 573.25 |
+| 3 | 345.5 | 383.5 | 400.5 |
+| 2 | 172.75 | 210.75 | 227.75 |
+| 1 (bottom) | 0 (on base) | 38 | 55 |
 
-- Bottom drawer: pans, bottles, tall items. Upper drawers: a 400 g tin (~110 mm) stands upright.
+| Drawer | Clear height | Max box height H (7 mm clearance above) |
+|---|---|---|
+| Single | **131.25** | 150.25 |
+| Double | **304** | 323 |
+
+- 3-drawer version with the double at the bottom: runners at positions 1, 3 and 4.
+- Screw line ≈ 38 above the runner bottom edge is read from the catalogue drawing; confirm against the runner itself.
 - Runners fitted into assembled carcasses, so no +1 mm on the bottom runner.
-- Fitting: runner spacer heights above the base panel = **0 (on base), 367.5, 529.25**.
-- Runner fixing screws ≈ 38 above each runner bottom edge; confirm against the runner itself.
-- Rule: clear height = next runner (or 708) − (runner + 37.5). Box H ≤ (next runner or 708) − 7 − (runner + 15.5).
-- To decide: box heights and drawer fronts (heights, gaps, alignment with runners).
+- To decide: box heights and finger gap. The drawers will be used without faces at first, so there must be finger room above each box front. Proposed: sides and back near max H, only the box front lowered or notched.
+- To decide: drawer face heights and gaps.
 
 ## Sink cabinet
 ### Sink: Butler & Rose fluted fireclay Belfast, 595 × 450 (BR-FLUBUT01)
@@ -138,29 +146,30 @@ Sit-on mounting; no tap holes (tap mounted in the worktop behind the sink); wast
 - Fluted front overhangs the cabinet and is flush with the worktop front edge: 50 ahead of the carcass front, ≈ 33 proud of the drawer/door fronts. Sink back edge 400 behind the carcass front.
 - Worktop cut right through at the front: it wraps the sides and back of the sink; the fluted rim is exposed at the front.
 
-### Sink cabinet construction (option A: sides cut down)
-- Width 600 (final value after measuring the actual sink).
-- Both sides notched at the top front: cut down to **505** from the front edge back to just behind the sink (≈ 405); full height (725) behind that to the back.
-- Sink sits on the side top edges at 505, plus a **front rail** and a **back rail** fixed between the sides with their tops at 505. The rails matter: a narrower-than-nominal sink bears on less of the side edges.
+### Sink cabinet construction (decided 2026-12-10: sink between full-height sides)
+Replaces option A (notched sides). Reason: the dishwasher fixes with screws driven from inside the machine out into the neighbouring cabinet sides, and the notch left nothing to screw into at the top front.
+- Both sides **full height (725) and full depth**, no notch. The sink sits **between** the sides.
+- Inside width = **measured sink width + ≈ 4** (≈ 2 each side). Outside width = inside + 34. Nominal: 600 inside → **634** wide, i.e. 34 wider than the standard cabinets.
+- ±3% tolerance means a real sink could be up to ≈ 613 wide: **measure the sink, then build this cabinet last.**
+- Sink base at **505** above the carcass bottom (655 from the floor), on a **front rail** and a **back rail** between the sides (tops at 505) plus bearers on the inside of the sides.
 - No carcass top panel. Base panel, back and legs as standard.
+- The worktop ends either side of the sink bear on the full-height sides.
 - Doors below the sink: **pair of doors**; front plane as the drawer fronts; height ≈ 505 minus a gap under the sink. Hinges to be designed.
 
 ## Fusion 360 model
-`fusion/BaseCabinet/BaseCabinet.py` builds the cabinet (asks for the width). **Out of date:** it still builds the earlier 4-drawer, 18 mm design; update it once the 3-drawer boxes and fronts are settled.
+`fusion/BaseCabinet/BaseCabinet.py` builds the cabinet (asks for the width). **Out of date:** it still builds the earlier 4-drawer, 18 mm design; update it once the drawer boxes and fronts are settled.
 
 ## Run layout decisions
-- All carcasses 600 wide.
+- All carcasses 600 wide, **except the sink cabinet** (≈ 634: measured sink + ≈ 4 + 34; see above).
 - Built-in dishwasher next to the sink cabinet, needs a 600 cavity. **No dishwasher carcass:** the cavity is the 600 gap between the sink cabinet side and the next cabinet's side (or an end panel). Dishwasher front = 597, same as every other front.
-- Dishwasher is to the **right of the sink cabinet**. Its left wall is the sink cabinet side, which is cut down for the sink (front ≈ 405, from 655 to 875 above the floor), so there the wall is the sink itself. Consequences:
-  - Fix the dishwasher with **top brackets to the worktop underside** (plus side brackets into the right-hand cabinet); left side brackets only low down or behind the notch.
-  - The sink must not overhang into the cavity: any extra sink width must not go on the dishwasher side. Measure the sink first.
-  - Seal the cut edges of the side notch against steam; fit the dishwasher's moisture strip under the worktop.
-  - The fluted apron stands 33 proud of the dishwasher door; no clash as long as the sink stays out of the cavity width.
-- Dishwasher model: not yet known (needed for fixing method, cavity height range, door panel limits).
+- Dishwasher is to the **right of the sink cabinet**. It is fixed by **screws from inside the machine out into the cabinet sides on both sides** (no brackets). Both walls are full-height 17 mm sides.
+  - The fluted apron stands 33 proud of the dishwasher door and is contained within the sink cabinet width, so no clash.
+  - Fit the dishwasher's moisture strip under the worktop.
+- Dishwasher model: not yet known (needed for cavity height range, screw positions, door panel limits).
 
 ## Fronts and doors (working assumptions)
 - Full overlay, 3 mm gap between neighbouring fronts/doors → overlay 17 − 1.5 = **15.5** per side; front width = cabinet width − 3.
-- Sink cabinet (600): pair of doors, (600 − 3 − 3) / 2 = **297** wide each, ≈ 502 high (3 mm gap under the sink).
+- Sink cabinet (634 nominal): pair of doors, (634 − 3 − 3) / 2 = **314** wide each, ≈ 502 high (3 mm gap under the sink). The only odd front size; recalculate from the final cabinet width.
 - No shared partitions: every cabinet has its own sides, so no hinges on both faces of one panel.
 - Hinge side: Blum specifies a minimum gap (door thickness / overlay / cup boring distance) to avoid binding; see the hinge section below.
 
@@ -174,8 +183,10 @@ Source: Blum catalogue 2027/2028, pp. 70–71 (`blum/page0074.pdf`, `page0075.pd
 - Adjustment: depth (spiral screw), side ±2 mm, height per the mounting plate.
 - Toe-kick (proposed, not confirmed): plinth face 100 behind the worktop edge (50 behind the carcass front); front legs move back to ≈ 70.
 
-## Where we left off (2026-12-09)
-Next topic: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, TB 4.5 on a 0 mm plate for 15.5 overlay). Still to do: choose the mounting plate (needs catalogue p. 144), hinge positions on the 297 × 502 doors.
+## Where we left off (2026-12-21)
+Next topic: **drawer box heights and finger gap** (suggested sides: 150 single, 322 double).
+
+Then: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, TB 4.5 on a 0 mm plate for 15.5 overlay). Still to do: choose the mounting plate (needs catalogue p. 144), hinge positions on the 314 × 502 doors.
 
 Also raised and still open: keeping cabinet widths uniform across the run. Approach discussed: standard 600 cabinets; sink cabinet sized to the **measured** sink (+3–4 mm) and built last; any leftover length goes into one filler or one odd cabinet at a run end/corner. Needs: wall lengths, corners, appliances and widths, sink position.
 
@@ -185,6 +196,6 @@ Also raised and still open: keeping cabinet widths uniform across the run. Appro
 - [ ] Run layout: wall lengths, corners, appliances, sink position
 - [ ] Measure the actual sink, then fix the sink cabinet width
 - [ ] Hinge choice and positions (needs Blum pages)
-- [ ] Drawer box heights and drawer front heights for the 3-drawer cabinet
+- [ ] Drawer box heights (single and double), finger gap, and drawer face heights
 - [ ] Fronts: cut from the same plywood, or bought in?
-- [ ] Update the Fusion script (3 drawers, 17 mm carcass, sink cabinet)
+- [ ] Update the Fusion script (4-space drawer layout, 17 mm carcass, sink cabinet)
