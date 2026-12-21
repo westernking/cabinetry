@@ -1,13 +1,12 @@
 """Fusion 360 script: complete base cabinet with drawer boxes and runners.
 
-Asks for the cabinet width and for 4 drawers (all single) or 3 (a double at the
-bottom, two singles above), then builds everything in a new document:
+Builds a 600 mm wide cabinet with four drawers in a new document, without asking
+anything. To build another size, change CABINET_W or DRAWERS below.
     carcass          sides (with pilot holes for the runner screws), base, top, back
     drawer boxes     one coloured component per part, repeated for each drawer
     runners          Blum MOVENTO 760H5500S, left and right, for each drawer
-    legs, worktop    placeholders, for reference
-
-Drawer faces are not included yet: their sizes are still to be decided.
+    drawer faces     grouped in one component, so one click hides them all
+    legs             placeholders, for reference
 
 Origin: outside bottom front corner of the left cabinet side. Left and right
 are as you face the front of the cabinet.
@@ -25,6 +24,10 @@ import adsk.fusion
 
 MM = 0.1  # the Fusion API works in centimetres
 
+# --- What to build ----------------------------------------------------------
+CABINET_W = 600         # outside width (mm)
+DRAWERS = 4             # 4 = all single; 3 = a double at the bottom, two singles above
+
 # --- Carcass (mm) -----------------------------------------------------------
 CARCASS_H = 725
 CARCASS_D = 580         # inside depth; the back is fixed on behind
@@ -37,19 +40,19 @@ LEG_INSET_SIDE = 50
 LEG_INSET_FRONT = 70
 LEG_INSET_BACK = 50
 
-WORKTOP_T = 25
-WORKTOP_D = 720
-WORKTOP_FRONT = 50      # worktop front edge ahead of the carcass
-
 # --- Drawer layout (mm) -----------------------------------------------------
-SPACES = 4
-PITCH = (CARCASS_H - 2 * T_CARCASS) / SPACES    # 172.75
-SINGLE_H, DOUBLE_H = 150, 322
-LAYOUTS = {             # (space the runner sits in, counted from 0; box name; box height)
-    4: [(0, "Single", SINGLE_H), (1, "Single", SINGLE_H),
-        (2, "Single", SINGLE_H), (3, "Single", SINGLE_H)],
-    3: [(0, "Double", DOUBLE_H), (2, "Single", SINGLE_H), (3, "Single", SINGLE_H)],
+RUNNERS = [0, 164, 345, 526]    # runner bottom edges above the cabinet base, lowest first
+SINGLE_H, DOUBLE_H = 142, 322
+LAYOUTS = {     # (runner used, counted from 0; faces' worth of height; box name; box height)
+    4: [(0, 1, "Single", SINGLE_H), (1, 1, "Single", SINGLE_H),
+        (2, 1, "Single", SINGLE_H), (3, 1, "Single", SINGLE_H)],
+    3: [(0, 2, "Double", DOUBLE_H), (2, 1, "Single", SINGLE_H), (3, 1, "Single", SINGLE_H)],
 }
+
+# --- Drawer faces (mm): full overlay, all alike -----------------------------
+FACE_H = 178            # a double face is two of these plus the gap between
+FACE_GAP = 3            # between faces, and between neighbouring cabinets
+T_FACE = 17             # assumed: same plywood as the carcass
 
 # --- Drawer box (mm) --------------------------------------------------------
 BOX_L = 540             # runner length 550 - 10
@@ -105,10 +108,11 @@ COLOURS = {
     "Drawer Box Front": (255, 225, 0),          # yellow
     "Drawer Box Back": (0, 200, 60),            # green
     "Drawer Box Base": (255, 0, 200),           # magenta
+    "Single Drawer Face": (0, 130, 120),        # teal
+    "Double Drawer Face": (0, 130, 120),        # teal
     "Left Runner": (235, 235, 235),             # white
     "Right Runner": (80, 80, 80),               # dark grey
     "Leg": (20, 20, 20),                        # black
-    "Worktop": (150, 90, 40),                   # brown
 }
 
 
@@ -261,7 +265,7 @@ def build_carcass(space, root, parts, W):
     t = T_CARCASS
 
     # Every side gets the screw holes for all four runner positions
-    pilots = [(d, t + i * PITCH + SCREW_HEIGHT) for i in range(SPACES) for d in SCREW_DEPTHS]
+    pilots = [(d, t + runner + SCREW_HEIGHT) for runner in RUNNERS for d in SCREW_DEPTHS]
     comp, body = add_part(space, carcass, parts, "Cabinet Left Side",
                           rect(0, t, 0, CARCASS_H), 0, CARCASS_D)
     holes_from_side(space, comp, "Pilot holes for runner screws", pilots, PILOT_DIA,
@@ -367,24 +371,39 @@ def build(space, root, parts, W, drawers):
     layout = LAYOUTS[drawers]
     build_carcass(space, root, parts, W)
 
-    # Draw each different part once, in the lowest space that uses it, then
+    # Draw each different part once, in the lowest position that uses it, then
     # place copies straight above it for the other drawers.
     drawn = {}
 
     def place_part(key, slot, draw):
         if key in drawn:
             comp, first = drawn[key]
-            root.occurrences.addExistingComponent(comp, space.move(h=(slot - first) * PITCH))
+            root.occurrences.addExistingComponent(comp, space.move(h=RUNNERS[slot] - RUNNERS[first]))
         else:
-            drawn[key] = (draw(T_CARCASS + slot * PITCH), slot)
+            drawn[key] = (draw(T_CARCASS + RUNNERS[slot]), slot)
 
-    for slot, kind, box_h in layout:
+    for slot, _, kind, box_h in layout:
         place_part(kind, slot, lambda h: build_box(
             space.shifted(T_CARCASS, h), root, parts, f"{kind} Drawer Box", inside, box_h))
         place_part("Left", slot, lambda h: build_runner(
             space.shifted(T_CARCASS, h), root, parts, "Left"))
         place_part("Right", slot, lambda h: build_runner(
             space.shifted(W - T_CARCASS, h), root, parts, "Right"))
+
+    # Faces: the first starts level with the underside of the cabinet
+    faces = new_component(root, "Drawer Faces")
+    drawn_faces = {}
+    for slot, count, kind, _ in layout:
+        bottom = slot * (FACE_H + FACE_GAP)
+        if kind in drawn_faces:
+            comp, first = drawn_faces[kind]
+            faces.occurrences.addExistingComponent(comp, space.move(h=bottom - first))
+        else:
+            height = count * FACE_H + (count - 1) * FACE_GAP
+            comp, _ = add_part(space, faces, parts, f"{kind} Drawer Face",
+                               rect(FACE_GAP / 2, W - FACE_GAP / 2, bottom, bottom + height),
+                               -T_FACE, 0)
+            drawn_faces[kind] = (comp, bottom)
 
     left, front = LEG_INSET_SIDE, LEG_INSET_FRONT
     leg, _ = add_part(space, root, parts, "Leg",
@@ -394,41 +413,12 @@ def build(space, root, parts, W, drawers):
     for x, d in ((across, 0), (0, back), (across, back)):
         root.occurrences.addExistingComponent(leg, space.move(x, d))
 
-    add_part(space, root, parts, "Worktop",
-             rect(0, W, CARCASS_H, CARCASS_H + WORKTOP_T),
-             -WORKTOP_FRONT, WORKTOP_D - WORKTOP_FRONT)
-
-
-def ask_number(ui, prompt, default):
-    """Returns a number, or None if cancelled or not a number."""
-    value, cancelled = ui.inputBox(prompt, "Base cabinet", default)
-    if cancelled:
-        return None
-    try:
-        return float(value)
-    except ValueError:
-        ui.messageBox(f"'{value}' is not a number.")
-        return None
-
 
 def run(context):
     ui = None
     try:
         app = adsk.core.Application.get()
         ui = app.userInterface
-
-        W = ask_number(ui, "Cabinet outside width (mm)", "600")
-        if W is None:
-            return
-        if W < 300:
-            ui.messageBox("That width is too narrow for these drawers.")
-            return
-        drawers = ask_number(ui, "Number of drawers: 4 (all single) or 3 (double at the bottom)", "4")
-        if drawers is None:
-            return
-        if drawers not in LAYOUTS:
-            ui.messageBox("Please enter 4 or 3.")
-            return
 
         z_up = True
         try:
@@ -442,13 +432,15 @@ def run(context):
         design.designType = adsk.fusion.DesignTypes.ParametricDesignType
 
         parts = []      # (part name, body), for colouring at the end
-        build(Space(z_up), design.rootComponent, parts, W, drawers)
+        build(Space(z_up), design.rootComponent, parts, CABINET_W, DRAWERS)
         problem = paint_parts(app, design, parts)
 
         app.activeViewport.fit()
-        screw_lines = ", ".join(f"{i * PITCH + SCREW_HEIGHT:g}" for i in range(SPACES))
+        screw_lines = ", ".join(f"{runner + SCREW_HEIGHT:g}" for runner in RUNNERS)
         ui.messageBox(
-            f"Base cabinet built: {W:g} mm wide with {drawers:g} drawers.\n\n"
+            f"Base cabinet built: {CABINET_W:g} mm wide with {DRAWERS} drawers.\n\n"
+            f"Drawer faces: {CABINET_W - FACE_GAP:g} x {FACE_H}"
+            + (f" and {CABINET_W - FACE_GAP:g} x {2 * FACE_H + FACE_GAP}" if DRAWERS == 3 else "") + "\n"
             f"Runner screw lines above the cabinet base: {screw_lines} mm"
             + (f"\n\nColouring failed:\n{problem}" if problem else ""),
             "Base cabinet")

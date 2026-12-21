@@ -3,7 +3,7 @@
 	"type": "script",
 	"author": "",
 	"description": {
-		"": "Complete base cabinet with drawer boxes and Blum MOVENTO 760H5500S runners. Asks for the width and 4 or 3 drawers, and builds it in a new document."
+		"": "Complete base cabinet with drawer boxes and Blum MOVENTO 760H5500S runners. Builds a 600 mm cabinet with four drawers in a new document."
 	},
 	"supportedOS": "windows|mac",
 	"editEnabled": true

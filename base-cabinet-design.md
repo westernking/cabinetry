@@ -98,34 +98,49 @@ Front and back fit between the sides. The bottom sits in a 6 mm deep groove in t
 | Box bottom | 1 | (W − 66) × 533 | 12 ply |
 
 Bottom size assumes a 6 mm groove with 1 mm clearance at the front and side edges: (W − 76) + 2 × 5 by (540 − 12) + 5.
-Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × (H − 26)** (124 single, 296 double), outside box width **548**, bottom **534 × 533**.
+Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × (H − 26)** (116 single, 296 double), outside box width **548**, bottom **534 × 533**.
 **Groove:** 12 mm wide × 6 mm deep, from 14 to 26 mm up from the bottom edge, in the front and both sides (full length). Cut the width to the measured ply thickness.
 
-## Standard base cabinet: 4 equal drawer spaces (decided 2026-12-21)
-Replaces the earlier 3-drawer layout built around a 330 clear bottom drawer. The clear inside height (691) is divided into **4 equal spaces of 172.75**. Every cabinet side is marked out the same way, and can be fitted as:
-- **4 drawers:** four equal drawers, or
-- **3 drawers:** one double drawer taking two spaces, plus two single drawers. Leave out the runner in the upper of the two spaces.
+## Standard base cabinet: 4 equal drawer faces (decided 2026-12-21)
+All single drawer faces are the same height, and the runners are placed to suit them. Every cabinet side is marked out the same way, and can be fitted as:
+- **4 drawers:** four singles, or
+- **3 drawers:** one double at the bottom plus two singles. Leave out runner 2.
 
-**Clear height** = top face of a drawer's bottom panel to the lowest point above it (next runner's bottom edge, or the underside of the carcass top). Exact values, no allowance for sag or adjustment.
+### Drawer faces
+Full overlay, **597** wide on a 600 cabinet (W − 3). Bottom face level with the underside of the carcass, 3 between faces, 4 under the worktop: 4 × 178 + 3 × 3 + 4 = 725.
 
-Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the box bottom, then 12 bottom, so the top face of the bottom = runner + 40.5. The 14 skirt hangs down beside the runner, so the box bottom edge = runner + 14.5.
+| Face | Height | Bottom edge, from the bottom of the side |
+|---|---|---|
+| Single | **178** | 0, 181, 362, 543 |
+| Double (bottom) | **359** | 0 |
 
-| Position | Runner bottom edge above base (= spacer height) | Screw line above base | Screw line from bottom edge of side |
+- Thickness 17 (assumed: same plywood as the carcass; to be confirmed).
+- Proposed: one pull per drawer, centred across the width, the same distance (50) down from the top edge on every face. Fix each face with four screws from inside the box front, through oversized holes for adjustment.
+
+### Runners
+| Runner | Bottom edge above base (= spacer height) | Screw line above base | Screw line from bottom edge of side |
 |---|---|---|---|
-| 4 (top) | 518.25 | 556.25 | 573.25 |
-| 3 | 345.5 | 383.5 | 400.5 |
-| 2 | 172.75 | 210.75 | 227.75 |
+| 4 (top) | 526 | 564 | 581 |
+| 3 | 345 | 383 | 400 |
+| 2 | 164 | 202 | 219 |
 | 1 (bottom) | 0 (on base) | 38 | 55 |
 
-| Drawer | Clear height | Max box height H (7 mm clearance above) |
-|---|---|---|
-| Single | **132.25** | 151.25 |
-| Double | **305** | 324 |
+Equal faces need these positions: with equal 172.75 spaces, box 1 would catch face 2 and runner 4 would catch face 3 when opened. Runners are fitted into assembled carcasses, so no +1 mm on the bottom runner.
 
-- 3-drawer version with the double at the bottom: runners at positions 1, 3 and 4.
-- Runners fitted into assembled carcasses, so no +1 mm on the bottom runner.
-- Box heights (recommended): **150** single, **322** double; front and sides the same height, back 26 less with its top edge level. The drawers get fronts with pulls, so no finger gap is needed.
-- To decide: drawer face heights and gaps.
+### Drawer boxes
+Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the box bottom, then 12 bottom, so the top face of the bottom = runner + 40.5. The 14 skirt hangs down beside the runner, so the box bottom edge = runner + 14.5.
+
+**Clear height** = top face of the box bottom to the next runner's bottom edge, or to the underside of the carcass top. No allowance for sag or adjustment.
+
+| Drawer | Clear height | Max box height (7 clearance above) | Box height |
+|---|---|---|---|
+| 4 (top) | 124.5 | 143.5 | **142** |
+| 3 | 140.5 | 159.5 | **142** |
+| 2 | 140.5 | 159.5 | **142** |
+| 1 (bottom) | **123.5** | 142.5 | **142** |
+| Double (in place of 1 and 2) | **304.5** | 323.5 | **322** |
+
+Box front and sides are the same height; the back is 26 less with its top edge level (116 single, 296 double).
 
 ## Sink cabinet
 ### Sink: Butler & Rose fluted fireclay Belfast, 595 × 450 (BR-FLUBUT01)
@@ -159,7 +174,7 @@ Replaces option A (notched sides). Reason: the dishwasher fixes with screws driv
 - Doors below the sink: **pair of doors**; front plane as the drawer fronts; height ≈ 505 minus a gap under the sink. Hinges to be designed.
 
 ## Fusion 360 model
-`fusion/BaseCabinet` builds the complete cabinet: carcass with pilot holes for the runner screws, drawer boxes, runners, legs and worktop. Asks for the width and 4 or 3 drawers. Drawer faces are not included until their sizes are decided; the sink cabinet is not modelled.
+`fusion/BaseCabinet` builds the complete cabinet: carcass with pilot holes for the runner screws, drawer boxes, faces, runners and legs. Always 600 wide with 4 drawers; change `CABINET_W` or `DRAWERS` at the top of the script for another version. The faces are grouped in one component so they can be hidden together. The sink cabinet is not modelled.
 
 `fusion/MoventoRunnerLeft` and `fusion/MoventoRunnerRight` each build a space model of one runner with all 18 mounting holes, to insert once per drawer at the heights above. Origin: inside face of the cabinet side, its front edge, runner bottom edge. The six main screw positions are catalogue values; the spare holes and the profile shape are scaled off Blum's drawings (about ±1 mm).
 
@@ -190,7 +205,7 @@ Source: Blum catalogue 2027/2028, pp. 70–71 (`blum/page0074.pdf`, `page0075.pd
 - Toe-kick (proposed, not confirmed): plinth face 100 behind the worktop edge (50 behind the carcass front); front legs move back to ≈ 70.
 
 ## Where we left off (2026-12-21)
-Next topic: **drawers modelled in Fusion**, then drawer face heights, gaps and pulls.
+Next topic: **pulls**, and the material for the drawer faces.
 
 Then: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, TB 4.5 on a 0 mm plate for 15.5 overlay). Still to do: choose the mounting plate (needs catalogue p. 144), hinge positions on the 314 × 502 doors.
 
@@ -202,6 +217,6 @@ Also raised and still open: keeping cabinet widths uniform across the run. Appro
 - [ ] Run layout: wall lengths, corners, appliances, sink position
 - [ ] Measure the actual sink, then fix the sink cabinet width
 - [ ] Hinge choice and positions (needs Blum pages)
-- [ ] Drawer face heights, gaps and pull positions
+- [ ] Choose the pulls and confirm their position; confirm face thickness
 - [ ] Fronts: cut from the same plywood, or bought in?
-- [ ] Fusion: add drawer faces to the base cabinet script; model the sink cabinet
+- [ ] Fusion: model the sink cabinet

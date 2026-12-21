@@ -29,7 +29,7 @@ import adsk.fusion
 MM = 0.1  # the Fusion API works in centimetres
 
 # --- Drawer box (mm) --------------------------------------------------------
-BOX_H = 150             # height of sides and front; the back is SKIRT + T_BASE less
+BOX_H = 142             # height of sides and front; the back is SKIRT + T_BASE less
 BOX_L = 540             # runner length 550 - 10
 T_BOX = 12              # sides, front and back
 T_BASE = 12             # base panel
