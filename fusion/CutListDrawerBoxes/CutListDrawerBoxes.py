@@ -157,8 +157,8 @@ def build(flat, root, bodies):
         cut_outs = []
         x = 0
         for number, parts in strips:
-            labels_ok &= label(flat, text, f"Strip {number}", x, x + STRIP,
-                               y_sheet - 110, y_sheet - 20, 45)
+            labels_ok &= label(flat, text, f"Strip {number}: {STRIP:g} wide", x, x + STRIP,
+                               y_sheet - 110, y_sheet - 20, 40)
             y = 0
             for key in parts:
                 name, part_l, part_w = PARTS[key]
