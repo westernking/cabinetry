@@ -3,8 +3,9 @@
 Shows the 1695 x 1220 offcut and the 2440 x 1220 sheet flat, side by side, as
 cut-list-drawer-boxes.md describes. Every part is a body in its place, coloured
 by type and labelled with its final and rough sizes. Each part sits inside its
-rough (4 mm oversize) footprint: the track saw kerfs and the trimming margins show
-as gaps; waste is pale and see-through.
+rough (4 mm oversize) footprint. Each piece of ply is grey with the parts cut out
+of it, so everything grey is waste: saw kerfs, trimming margins, length offcuts,
+the spare at the end of each strip and the left over.
 
 Each piece of ply is cut into strips 557 wide straight across its 1220 width; each
 strip is then ripped into rough parts, widest first, from its straight edge. Every
@@ -62,7 +63,7 @@ COLOURS = {
     "Single side": (255, 30, 30),   # red
     "Single front": (255, 225, 0),  # yellow
     "Single back": (0, 110, 255),   # blue
-    "Waste": (200, 200, 200, 90),   # pale and see-through
+    "Waste": (128, 128, 128),       # grey
 }
 
 
@@ -85,30 +86,42 @@ def dot(p, v):
     return p.x * v.x + p.y * v.y + p.z * v.z
 
 
-def slab(flat, comp, name, x0, x1, y0, y1):
-    """A body the thickness of the ply, its top face at z = 0."""
+def slabs(flat, comp, name, rects, cut_from=None):
+    """Ply-thick blocks over (x0, x1, y0, y1) rectangles, top face at z = 0.
+
+    Makes one new body from the first rectangle, or cuts all of them out of cut_from.
+    """
     sketch = comp.sketches.add(flat.plane(comp))
     sketch.name = name
-    pts = [sketch.modelToSketchSpace(flat.point(x, y)) for x, y in
-           ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
     lines = sketch.sketchCurves.sketchLines
-    first = lines.addByTwoPoints(pts[0], pts[1])
-    last = first
-    for p in pts[2:]:
-        last = lines.addByTwoPoints(last.endSketchPoint, p)
-    lines.addByTwoPoints(last.endSketchPoint, first.startSketchPoint)
+    for x0, x1, y0, y1 in rects:
+        pts = [sketch.modelToSketchSpace(flat.point(x, y)) for x, y in
+               ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+        first = lines.addByTwoPoints(pts[0], pts[1])
+        last = first
+        for p in pts[2:]:
+            last = lines.addByTwoPoints(last.endSketchPoint, p)
+        lines.addByTwoPoints(last.endSketchPoint, first.startSketchPoint)
+    profiles = adsk.core.ObjectCollection.create()
+    for i in range(sketch.profiles.count):
+        profiles.add(sketch.profiles.item(i))
 
     normal = sketch.xDirection.crossProduct(sketch.yDirection)
     lo, hi = sorted((dot(flat.point(0, 0, -PLY_T), normal), dot(flat.point(0, 0, 0), normal)))
+    ops = adsk.fusion.FeatureOperations
     extrudes = comp.features.extrudeFeatures
-    inp = extrudes.createInput(sketch.profiles.item(0),
-                               adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+    inp = extrudes.createInput(profiles,
+                               ops.CutFeatureOperation if cut_from else ops.NewBodyFeatureOperation)
     inp.startExtent = adsk.fusion.OffsetStartDefinition.create(
         adsk.core.ValueInput.createByReal(lo))
     inp.setDistanceExtent(False, adsk.core.ValueInput.createByReal(hi - lo))
+    if cut_from:
+        inp.participantBodies = [cut_from]
     feature = extrudes.add(inp)
     feature.name = name
     sketch.isVisible = False
+    if cut_from:
+        return None
     body = feature.bodies.item(0)
     body.name = name
     return body
@@ -141,6 +154,7 @@ def build(flat, root, bodies):
         text.name = "Labels"
         labels_ok &= label(flat, text, title, 0, length, y_sheet + SHEET_W + 20,
                            y_sheet + SHEET_W + 120, 60)
+        cut_outs = []
         x = 0
         for number, parts in strips:
             labels_ok &= label(flat, text, f"Strip {number}", x, x + STRIP,
@@ -149,28 +163,26 @@ def build(flat, root, bodies):
             for key in parts:
                 name, part_l, part_w = PARTS[key]
                 counts[name] = counts.get(name, 0) + 1
-                rough_w = part_w + ALLOW
                 # The final part, inside its rough footprint, half the allowance in from each edge
                 x0, y0 = x + ALLOW / 2, y_sheet + y + ALLOW / 2
-                bodies.append((name, slab(flat, comp, f"Strip {number}: {name} {part_l} x {part_w}",
-                                          x0, x0 + part_l, y0, y0 + part_w)))
-                size = min(30, part_w * 0.22)
-                labels_ok &= label(flat, text, f"{name} {part_l} x {part_w}  (rough {STRIP} x {rough_w})",
-                                   x0 + 10, x0 + part_l - 10, y0 + 5, y0 + part_w - 5, size)
-                end = x0 + part_l + ALLOW / 2      # where the final length cut leaves off
-                if x + STRIP - end > KERF:          # offcut from cutting to length
-                    bodies.append(("Waste", slab(flat, comp, f"Strip {number}: length offcut",
-                                                 end + KERF, x + STRIP, y0, y0 + part_w)))
-                y += rough_w + KERF
-            if SHEET_W - y > 0:             # left at the far edge of the strip
-                bodies.append(("Waste", slab(flat, comp, f"Strip {number}: spare {SHEET_W - (y - KERF):g}",
-                                             x, x + STRIP, y_sheet + y, y_sheet + SHEET_W)))
+                rect = (x0, x0 + part_l, y0, y0 + part_w)
+                cut_outs.append(rect)
+                bodies.append((name, slabs(flat, comp, f"Strip {number}: {name} {part_l} x {part_w}",
+                                           [rect])))
+                labels_ok &= label(flat, text,
+                                   f"{name} {part_l} x {part_w}  (rough {STRIP} x {part_w + ALLOW})",
+                                   x0 + 10, x0 + part_l - 10, y0 + 5, y0 + part_w - 5,
+                                   min(30, part_w * 0.22))
+                y += part_w + ALLOW + KERF
             x += STRIP + KERF
-        if length - x > 0:                  # left at the end of the piece of ply
-            bodies.append(("Waste", slab(flat, comp, f"Left over {length - x:g} x {SHEET_W}",
-                                         x, length, y_sheet, y_sheet + SHEET_W)))
+        if length - x > 0:
             labels_ok &= label(flat, text, f"Left over {length - x:g} x {SHEET_W}", x, length,
                                y_sheet, y_sheet + SHEET_W, min(40, (length - x) * 0.2))
+
+        # The rest of the sheet is waste: the whole piece, with the parts cut out of it
+        waste = slabs(flat, comp, "Waste", [(0, length, y_sheet, y_sheet + SHEET_W)])
+        slabs(flat, comp, "Parts cut out of the waste", cut_outs, cut_from=waste)
+        bodies.append(("Waste", waste))
         y_sheet += SHEET_W + SHEET_SPACING
     return counts, labels_ok
 
