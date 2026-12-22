@@ -161,17 +161,17 @@ def build_box(space, root, inside):
     section(space, comp, "Groove for base", rect(x1, x2, h1, h2), t - g, t, body)
     bodies[name] = body
 
-    # Back: no skirt, stands on top of the base
+    # Back: no skirt, stands on top of the base. Panel sizes are rounded to whole mm.
     hooks = [(x1 + HOOK_IN, h1 + HOOK_UP), (x2 - HOOK_IN, h1 + HOOK_UP)]
     name = "Drawer Box Back"
-    comp, body = add_part(space, root, name, rect(x1, x2, h2, top), BOX_L - t, BOX_L)
+    comp, body = add_part(space, root, name, rect(x1, x2, h2, h2 + round(top - h2)), BOX_L - t, BOX_L)
     holes(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
     bodies[name] = body
 
     # Base: in the front and side grooves, running out flush with the rear face
     name = "Drawer Box Base"
     e = g - BASE_PLAY
-    comp, body = add_part(space, root, name, rect(x1 - e, x2 + e, h1, h2), t - e, BOX_L)
+    comp, body = add_part(space, root, name, rect(x1 - e, x2 + e, h1, h2), BOX_L - round(BOX_L - t + e), BOX_L)
     holes(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
     bodies[name] = body
 
@@ -252,8 +252,8 @@ def run(context):
             f"Single drawer box built for a {width:g} mm cabinet.\n\n"
             f"Sides (2): {BOX_L} x {BOX_H}\n"
             f"Front: {between:g} x {BOX_H}\n"
-            f"Back: {between:g} x {BOX_H - SKIRT - T_BASE}\n"
-            f"Base: {between + 2 * in_groove:g} x {BOX_L - T_BOX + in_groove}"
+            f"Back: {between:g} x {round(BOX_H - SKIRT - T_BASE)}\n"
+            f"Base: {between + 2 * in_groove:g} x {round(BOX_L - T_BOX + in_groove)}"
             + (f"\n\nColouring failed:\n{problem}" if problem else ""),
             "Single drawer box")
     except Exception:

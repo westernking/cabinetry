@@ -97,11 +97,12 @@ Front and back fit between the sides. The bottom sits in a 6 mm deep groove in t
 |---|---|---|---|
 | Box side | 2 | 540 × H | 11.4 ply |
 | Box front | 1 | (W − 76) × H | 11.4 ply |
-| Box back | 1 | (W − 76) × (H − 25.4) | 11.4 ply |
-| Box bottom | 1 | (W − 66) × 533.6 | 11.4 ply |
+| Box back | 1 | (W − 76) × (H − 25), rounded | 11.4 ply |
+| Box bottom | 1 | (W − 66) × 534 | 11.4 ply |
 
 Bottom size assumes a 6 mm groove with 1 mm clearance at the front and side edges: (W − 76) + 2 × 5 by (540 − 11.4) + 5.
-Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × (H − 25.4)** (116.6 single, 291.6 double), outside box width **546.8**, bottom **534 × 533.6**.
+Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × 117** single, **524 × 292** double, outside box width **546.8**, bottom **534 × 534**.
+**All panel sizes are whole millimetres** (decided 2026-12-22). The back stands 0.4 above the sides: sand it flush. The bottom is flush at the back, leaving 0.6 play in the front groove.
 **Groove:** 11.4 mm wide × 6 mm deep, from 14 to 25.4 mm up from the bottom edge, in the front and both sides (full length). Cut the width to the measured ply thickness.
 
 ## Standard base cabinet: 4 equal drawer faces (decided 2026-12-21)
@@ -110,12 +111,12 @@ All single drawer faces are the same height, and the runners are evenly spaced, 
 - **3 drawers:** one double at the bottom plus two singles. Leave out runner 2.
 
 ### Drawer faces
-**Reveal: 8 at each side, 4 everywhere else** (decided 2026-12-21): 8 of each cabinet side edge shows; 4 above, below and between faces. Faces are **584** wide on a 600 cabinet (W − 16), so neighbouring cabinets have 16 between their faces. Heights: 4 + 4 × 176.25 + 3 × 4 + 4 = 725. In `fusion/Kitchen` these are `SIDE_REVEAL` and `FACE_GAP`.
+**Reveal: 8 at each side, 4 everywhere else** (decided 2026-12-21): 8 of each cabinet side edge shows; 4 above, below and between faces. Faces are **584** wide on a 600 cabinet (W − 16), so neighbouring cabinets have 16 between their faces. Heights: 4 + 4 × 176 + 3 × 4 + 5 = 725 (whole-mm faces, so the gap under the worktop is 5). In `fusion/Kitchen` these are `SIDE_REVEAL` and `FACE_GAP`.
 
 | Face | Height | Bottom edge, from the bottom of the side |
 |---|---|---|
-| Single | **176.25** | 4, 184.25, 364.5, 544.75 |
-| Double (bottom) | **356.5** | 4 |
+| Single | **176** | 4, 184, 364, 544 |
+| Double (bottom) | **356** | 4 |
 
 - Thickness 17 (assumed: same plywood as the carcass; to be confirmed).
 - Proposed: one pull per drawer, centred across the width, the same distance (50) down from the top edge on every face. Fix each face with four screws from inside the box front, through oversized holes for adjustment.
@@ -143,7 +144,7 @@ Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the b
 | 1 (bottom) | 135.1 | 153.5 | **142** |
 | Double (in place of 1 and 2) | **310.1** | 328.5 | **317** (142 + 175, so its top edge lines up with single box 2) |
 
-Box front and sides are the same height; the back is 25.4 less with its top edge level (116.6 single, 291.6 double).
+Box front and sides are the same height; the back is **117** (single) or **292** (double), standing on the bottom; its top is 0.4 above the sides.
 
 ## Sink cabinet
 ### Sink: Butler & Rose fluted fireclay Belfast, 595 × 450 (BR-FLUBUT01)
@@ -199,7 +200,7 @@ Replaces the 634 wide version with full-height sides.
 | 7 | 4-drawer cabinet | 600 | 2462.8–3062.8 |
 | 8 | Bin cupboard, on the chimney breast | 450 | 3062.8–3512.8 |
 
-`fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 606.8 × 717, level with the drawer faces top and bottom.
+`fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 607 × 716, level with the drawer faces top and bottom.
 
 ### Dishwasher: Lamona LAM8607 (Howdens), fully integrated
 Source: Howdens installation guide, pp. 6–14, and data sheet.
@@ -208,7 +209,7 @@ Source: Howdens installation guide, pp. 6–14, and data sheet.
 - **Timber worktop: fix through the top brackets up into the worktop** (4 screws, 3.5 × 14), **plus one 4 × 36 screw through each side** near the top front.
 - Sink side: the 4 × 36 screw goes into the 11.4 mm spacer with the sink directly behind. Measure how far it projects and **use a shorter screw so it cannot reach the sink**. Drawer side: 28.4 of ply, runners behind.
 - **Condensation protection strip under the timber worktop is required.**
-- Standard door height 716 with a 2 gap at the top; ours is 717 with a 4 gap. Check that it clears the toe kick when opening.
+- Standard door height 716 with a 2 gap at the top; ours is 716 with a 5 gap. Check that it clears the toe kick when opening.
 
 ### Bin cupboard, on the chimney breast
 - **420 deep outside, including the 9 back** (411 inside); no service gap: fixed through its back straight to the chimney breast.
@@ -220,7 +221,7 @@ Source: Howdens installation guide, pp. 6–14, and data sheet.
 ### Toe kick
 - 17 mm ply, front face **100 behind the worktop edge** (decided 2026-12-21): 50 behind the cabinet fronts, 67 behind the drawer faces. 147 high (3 gap under the cabinets).
 - The recess in the base of the dishwasher must be at least **67** deep from the front of the machine to clear it. The maker gives no figure: **measure it.**
-- Runs under everything except the washing machine: 2872.8 long so far, so it needs a join (sheets are 2440).
+- Runs under everything except the washing machine: 2873 long so far, so it needs a join (sheets are 2440).
 
 ### Washing machine: Samsung WW90T534DAN, graphite
 Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
@@ -235,7 +236,7 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
 - Built-in dishwasher next to the sink cabinet, in a clear 600 cavity between two **"12 mm" plywood spacers (11.4 measured)** (decided 2026-12-21), 725 × 580, one fixed to the 3-drawer cabinet and one to the sink cabinet. No dishwasher carcass.
 - Dishwasher is to the **right of the sink cabinet**, fixed to the worktop by its brackets and by one screw each side into the spacers. The sink-side screw position is where the sink cabinet side is cut away, so that spacer is needed.
   - Sink-side spacer: glue and screw it to the sink cabinet side below the cutout (503) and behind it (from 405 back), as the area beside the sink is unsupported.
-  - Spacers are **flush with the carcasses** (decided 2026-12-21). The dishwasher front is **606.8 wide**: it covers 3.4 of each spacer and leaves the same 8 reveal as a cabinet side, so the gap to the neighbouring faces is 16. It passes 10.5 from the side of the sink at its nominal 595 width.
+  - Spacers are **flush with the carcasses** (decided 2026-12-21). The dishwasher front is **607 wide**, centred: it covers about 3.5 of each spacer and leaves about the same 8 reveal as a cabinet side, so the gap to the neighbouring faces is 16. It passes 10.5 from the side of the sink at its nominal 595 width.
   - The fluted apron stands 33 proud of the dishwasher door and is contained within the sink cabinet width, so no clash.
   - Fit the dishwasher's moisture strip under the worktop.
 - Dishwasher details: see the Lamona LAM8607 above.

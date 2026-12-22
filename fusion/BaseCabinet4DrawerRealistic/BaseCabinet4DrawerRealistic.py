@@ -61,7 +61,8 @@ LAYOUTS = {     # (runner used, counted from 0; faces' worth of height; box name
 # --- Drawer faces (mm): full overlay, all alike -----------------------------
 SIDE_REVEAL = 8         # cabinet edge left showing at each side of the faces
 FACE_GAP = 4            # between faces, and above and below them
-FACE_H = (CARCASS_H - 5 * FACE_GAP) / 4   # 176.25; a double is two plus the gap
+FACE_H = round((CARCASS_H - 5 * FACE_GAP) / 4)    # 176, whole mm; the spare 1 mm goes
+                                                  # under the worktop. A double is two plus the gap
 T_FACE = 17             # assumed: same plywood as the carcass
 
 # --- Drawer box (mm) --------------------------------------------------------
@@ -355,16 +356,16 @@ def build_box(space, root, parts, name, inside, box_h):
                           rect(x1, x2, h0, top), 0, t)
     section(space, comp, "Groove for base", rect(x1, x2, h1, h2), t - g, t, body)
 
-    # Back: no skirt, stands on top of the base
+    # Back: no skirt, stands on top of the base. Panel sizes are rounded to whole mm.
     hooks = [(x1 + HOOK_IN, h1 + HOOK_UP), (x2 - HOOK_IN, h1 + HOOK_UP)]
     comp, body = add_part(space, box, parts, "Drawer Box Back",
-                          rect(x1, x2, h2, top), BOX_L - t, BOX_L)
+                          rect(x1, x2, h2, h2 + round(top - h2)), BOX_L - t, BOX_L)
     holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
 
     # Base: in the front and side grooves, running out flush with the rear face
     e = g - BASE_PLAY
     comp, body = add_part(space, box, parts, "Drawer Box Base",
-                          rect(x1 - e, x2 + e, h1, h2), t - e, BOX_L)
+                          rect(x1 - e, x2 + e, h1, h2), BOX_L - round(BOX_L - t + e), BOX_L)
     holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
     return box
 

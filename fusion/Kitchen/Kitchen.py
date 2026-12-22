@@ -143,7 +143,8 @@ LAYOUTS = {     # (runner used, counted from 0; faces' worth of height; box name
 # Change these two numbers to try other gaps: every front follows them.
 SIDE_REVEAL = 8         # cabinet edge left showing at each side of the faces
 FACE_GAP = 4            # between faces on one cabinet, above and below them, and under the sink
-FACE_H = (CARCASS_H - 5 * FACE_GAP) / 4   # a double is two plus the gap
+FACE_H = round((CARCASS_H - 5 * FACE_GAP) / 4)    # whole mm; any spare goes under the worktop.
+                                                  # A double is two plus the gap
 T_FACE = 17             # assumed: same plywood as the carcass
 
 # --- Drawer box (mm) --------------------------------------------------------
@@ -552,16 +553,16 @@ def build_box(space, root, parts, name, inside, box_h):
                           rect(x1, x2, h0, top), 0, t)
     section(space, comp, "Groove for base", rect(x1, x2, h1, h2), t - g, t, body)
 
-    # Back: no skirt, stands on top of the base
+    # Back: no skirt, stands on top of the base. Panel sizes are rounded to whole mm.
     hooks = [(x1 + HOOK_IN, h1 + HOOK_UP), (x2 - HOOK_IN, h1 + HOOK_UP)]
     comp, body = add_part(space, box, parts, "Drawer Box Back",
-                          rect(x1, x2, h2, top), BOX_L - t, BOX_L)
+                          rect(x1, x2, h2, h2 + round(top - h2)), BOX_L - t, BOX_L)
     holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
 
     # Base: in the front and side grooves, running out flush with the rear face
     e = g - BASE_PLAY
     comp, body = add_part(space, box, parts, "Drawer Box Base",
-                          rect(x1 - e, x2 + e, h1, h2), t - e, BOX_L)
+                          rect(x1 - e, x2 + e, h1, h2), BOX_L - round(BOX_L - t + e), BOX_L)
     holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
     return box
 
@@ -691,9 +692,9 @@ def build_dishwasher(space, comp, parts, cavity):
     section(space, machine, "Recess for toe kick",
             rect(x0, x1, bottom, bottom + DISHWASHER_RECESS_H), 0, DISHWASHER_RECESS_D, body)
     front_h = 4 * FACE_H + 3 * FACE_GAP
-    overlap = SPACER_T - SIDE_REVEAL
+    width = round(cavity + 2 * (SPACER_T - SIDE_REVEAL))      # whole mm, centred
     add_part(space, comp, parts, "Dishwasher Front",
-             rect(-overlap, cavity + overlap, LEG_H + FACE_GAP,
+             rect((cavity - width) / 2, (cavity + width) / 2, LEG_H + FACE_GAP,
                    LEG_H + FACE_GAP + front_h), -T_FACE, 0)
 
 
@@ -844,6 +845,7 @@ def build_worktop(space, root, parts, length, sinks, chimneys):
     chimney breast, which the back of the worktop steps around.
     """
     bottom = LEG_H + CARCASS_H
+    length = round(length - WORKTOP_WALL_GAP) + WORKTOP_WALL_GAP     # whole mm
     comp, body = add_part(space, root, parts, "Worktop",
                           rect(-length, -WORKTOP_WALL_GAP, bottom, bottom + WORKTOP_T),
                           -WORKTOP_FRONT, WORKTOP_D - WORKTOP_FRONT)
@@ -874,6 +876,7 @@ def build_toe_kick(space, root, parts, placed):
             stretches.append([right, left])
     front = TOE_KICK_SETBACK - WORKTOP_FRONT
     for right, left in stretches:
+        left = right - round(right - left)      # whole mm
         add_part(space, root, parts, "Toe Kick", rect(left, right, 0, LEG_H - TOE_KICK_GAP),
                  front, front + TOE_KICK_T)
 
