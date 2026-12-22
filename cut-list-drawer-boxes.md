@@ -32,7 +32,7 @@ Every piece of ply is first cut into **strips 557 wide**, straight across the sh
 
 Rough widths across each strip, in the order they come off from the straight reference edge; "spare" is what is left of the 1220.
 
-### Offcut, 1695 × 1220: 3 strips, 19 left over
+### Offcut, 1695 × 1220: 3 strips, 16 left over
 
 | Strip | Rough parts across the 1220 | Spare |
 |---|---|---|
@@ -40,7 +40,7 @@ Rough widths across each strip, in the order they come off from the straight ref
 | 2 | Bottom 538 · Bottom 538 · Single back 121 | 18 |
 | 3 | Bottom 538 · Bottom 538 · Single back 121 | 18 |
 
-### Full sheet, 2440 × 1220: 4 strips, 204 × 1220 left over
+### Full sheet, 2440 × 1220: 4 strips, 202 × 1220 left over
 
 | Strip | Rough parts across the 1220 | Spare |
 |---|---|---|
@@ -94,5 +94,5 @@ After M10: label every part (drawer number, side, inside face), then groove the 
 
 ## Left over
 
-- Offcut: 19 × 1220.
-- Sheet: **204 × 1220**, useful for later small parts.
+- Offcut: 16 × 1220.
+- Sheet: **202 × 1220**, useful for later small parts.
