@@ -7,7 +7,7 @@ rough (4 mm oversize) footprint. Each piece of ply is grey with the parts cut ou
 of it, so everything grey is waste: saw kerfs, trimming margins, length offcuts,
 the spare at the end of each strip and the left over.
 
-Each piece of ply is cut into strips 557 wide straight across its 1220 width; each
+Each piece of ply is cut into strips 560 wide straight across its 1220 width; each
 strip is then ripped into rough parts, widest first, from its straight edge. Every
 part is then trimmed to size on the MFT.
 
@@ -26,7 +26,7 @@ PLY_T = 11.4            # "12 mm" plywood, measured
 KERF = 2.5              # track saw
 ALLOW = 4               # rough parts are this much oversize in each direction
 SHEET_W = 1220
-STRIP = 557             # every strip is cut this wide, straight across the sheet
+STRIP = 560             # every strip is cut this wide, straight across the sheet
 SHEET_SPACING = 300     # gap between the two pieces of ply in the view
 
 # Part types: name, final length (along the strip), final width (across it)
@@ -164,7 +164,7 @@ def build(flat, root, bodies):
                 name, part_l, part_w = PARTS[key]
                 counts[name] = counts.get(name, 0) + 1
                 # The final part, inside its rough footprint, half the allowance in from each edge
-                x0, y0 = x + ALLOW / 2, y_sheet + y + ALLOW / 2
+                x0, y0 = x + (STRIP - max(p[1] for p in PARTS.values())) / 2, y_sheet + y + ALLOW / 2
                 rect = (x0, x0 + part_l, y0, y0 + part_w)
                 cut_outs.append(rect)
                 bodies.append((name, slabs(flat, comp, f"Strip {number}: {name} {part_l} x {part_w}",

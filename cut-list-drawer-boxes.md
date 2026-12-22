@@ -26,13 +26,13 @@
 
 Stock: the offcut 1695 × 1220, plus **one** full sheet 2440 × 1220.
 
-Every piece of ply is first cut into **strips 557 wide**, straight across the sheet (a 1220 cut). Each strip is then ripped into rough parts along its 557 length, widest first. If the face grain runs along the sheet's length, it runs along the drawer sides and front to back on the bottoms: check the offcut.
+Every piece of ply is first cut into **strips 560 wide**, straight across the sheet (a 1220 cut). Each strip is then ripped into rough parts along its 560 length, widest first. If the face grain runs along the sheet's length, it runs along the drawer sides and front to back on the bottoms: check the offcut.
 
 ## Plan
 
 Rough widths across each strip, in the order they come off from the straight reference edge; "spare" is what is left of the 1220.
 
-### Offcut, 1695 × 1220: 3 strips, 16 left over
+### Offcut, 1695 × 1220: 3 strips, about 7 left over
 
 | Strip | Rough parts across the 1220 | Spare |
 |---|---|---|
@@ -40,7 +40,7 @@ Rough widths across each strip, in the order they come off from the straight ref
 | 2 | Bottom 538 · Bottom 538 · Single back 121 | 18 |
 | 3 | Bottom 538 · Bottom 538 · Single back 121 | 18 |
 
-### Full sheet, 2440 × 1220: 4 strips, 202 × 1220 left over
+### Full sheet, 2440 × 1220: 4 strips, 190 × 1220 left over
 
 | Strip | Rough parts across the 1220 | Spare |
 |---|---|---|
@@ -53,7 +53,7 @@ Rough widths across each strip, in the order they come off from the straight ref
  Strips 1-3                                           Strips 5-7
  ← 1220 ───────────────────────────────────→          ← 1220 ──────────────────────────────────────→
 ┌────────────────┬────────────────┬─────┬──┐ ↑       ┌──────────┬────┬────┬────┬────┬────┬────┬─┐ ↑
-│ Bottom 538     │ Bottom 538     │Back │  │ 557     │ Double   │146 │146 │146 │146 │146 │146 │ │ 557
+│ Bottom 538     │ Bottom 538     │Back │  │ 560     │ Double   │146 │146 │146 │146 │146 │146 │ │ 560
 │                │                │ 121 │  │ ↓       │ 321      │    │    │    │    │    │    │ │ ↓
 └────────────────┴────────────────┴─────┴──┘         └──────────┴────┴────┴────┴────┴────┴────┴─┘
 ```
@@ -64,14 +64,14 @@ Rough widths across each strip, in the order they come off from the straight ref
 
 | Setup | Cut | Pieces | Strips |
 |---|---|---|---|
-| R1 | Strips **557** across the 1220 | 7 strips | offcut 1–3, sheet 4–7 |
+| R1 | Strips **560** across the 1220 (decided 2026-12-22: uses up the offcut) | 7 strips | offcut 1–3, sheet 4–7 |
 | R2 | Rip **538** | 7 | 1, 2, 3 (two each), 4 |
 | R3 | Rip **321** | 3 | 5, 6, 7 |
 | R4 | Rip **296** | 1 | 4 |
 | R5 | Rip **146** | 18 | 5, 6, 7 (six each) |
 | R6 | Rip **121** | 6 | 1, 2, 3, 4 (three) |
 
-Every rough part is 557 long (the strip width); fronts, backs and bottoms are shortened on the MFT.
+Every rough part is 560 long (the strip width), so sides are 7 over length; fronts, backs and bottoms are shortened on the MFT.
 
 ### MFT: final sizes
 
@@ -83,7 +83,7 @@ Every rough part is 557 long (the strip width); fronts, backs and bottoms are sh
 | M4 | Width **292** | 1 double back |
 | M5 | Width **142** | 12 single sides, 6 single fronts |
 | M6 | Width **117** | 6 single backs |
-| M7 | Square one end of every part, about 2 mm | 35 |
+| M7 | Square one end of every part, about 3 mm | 35 |
 | M8 | Length **553** | 14 sides |
 | M9 | Length **547** | 7 bottoms |
 | M10 | Length **524** | 15 fronts and backs |
@@ -94,5 +94,5 @@ After M10: label every part (drawer number, side, inside face), then groove the 
 
 ## Left over
 
-- Offcut: 16 × 1220.
-- Sheet: **202 × 1220**, useful for later small parts.
+- Offcut: about 7 × 1220 (all used).
+- Sheet: **190 × 1220**, useful for later small parts.
