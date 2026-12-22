@@ -25,7 +25,7 @@
 
 ## Plan
 
-Kerf 3. Parts across each strip are listed left to right; "spare" is what is left of the 1220.
+Kerf 3. Parts across each strip are listed in the order they come off, from the straight reference edge; "spare" is what is left of the 1220.
 
 ### Offcut, 1695 × 1220: 3 strips, 66 left over
 
@@ -49,22 +49,33 @@ Kerf 3. Parts across each strip are listed left to right; "spare" is what is lef
 
 | Strip | Parts across the 1220 | Spare |
 |---|---|---|
-| 4 | Bottom 534 · Double back 292 · Single back 117 · Single back 117 · Single side 142 | 6 |
-| 5 | Double side 317 · Double side 317 · Single side 142 × 3 · Single back 117 | 28 |
+| 4 | Bottom 534 · Double back 292 · Single side 142 · Single back 117 × 2 | 6 |
+| 5 | Double side 317 × 2 · Single side 142 × 3 · Single back 117 | 28 |
 | 6 | Double front 317 · Single side 142 × 5 · Single back 117 | 58 |
 | 7 | Single front 142 × 6 · Single back 117 × 2 | 113 |
 
-Strip 7 can be cut 524 long instead of 540.
+## Order of work: one setup at a time
 
-## Order of work
+Every size is cut in a single batch, so each fence stop is set once (decided 2026-12-22). Within every strip the parts come off widest first, which is the same order as the setups below, so a strip is never needed for an earlier setting again.
 
-1. Check the stock is "12 mm" (11.4) and flat. Choose the better face for the outside of the drawers.
-2. Square one long edge of each piece if the factory edge is damaged.
-3. Cut the strips: offcut into strips 1–3, sheet into strips 4–7, each **540** (strip 7: 524).
-4. Cut each strip into widths along its length. Cut all the parts of one width at one saw setting: all 142s, then all 117s, and so on, so matching parts are identical.
-5. Trim to length: fronts and backs from 540 to **524**, bottoms from 540 to **534**. Use a stop so every part of a size is the same.
-6. Label every part (drawer number, side, inside face) before grooving.
-7. Groove the sides and fronts: 11.4 wide × 6 deep, 14 to 25.4 up from the bottom edge. Set the width from an offcut of this ply.
+| Setup | Cut | Pieces | Strips | Notes |
+|---|---|---|---|---|
+| 1 | Strips **540** across the 1220 | 7 strips | offcut 1–3, sheet 4–7 | Every strip 540, including strip 7 |
+| 2 | Rip **534** | 7 | 1, 2, 3 (two each), 4 | Bottoms |
+| 3 | Rip **317** | 3 | 5 (two), 6 | Double sides and double front |
+| 4 | Rip **292** | 1 | 4 | Double back |
+| 5 | Rip **142** | 18 | 1–7 | 12 single sides, 6 single fronts |
+| 6 | Rip **117** | 6 | 4 (two), 5, 6, 7 (two) | Single backs |
+| 7 | Trim to **534** long | 7 | | Bottoms, 540 → 534 |
+| 8 | Trim to **524** long | 15 | | All fronts and backs, 540 → 524 |
+
+After setup 6 each strip has only its spare left (4 to 113): set that aside.
+
+The 540 parts (all sides) need no trimming: their length is the strip width from setup 1.
+
+Before setup 1: check the stock is "12 mm" (11.4) and flat, choose the better face for the outside of the drawers, and straighten one long edge of each piece if the factory edge is damaged. It is the reference edge for setup 1.
+
+After setup 8: label every part (drawer number, side, inside face), then groove the sides and fronts, 11.4 wide × 6 deep, 14 to 25.4 up from the bottom edge, as one more batch. Set the groove width from an offcut of this ply.
 
 ## Left over
 
