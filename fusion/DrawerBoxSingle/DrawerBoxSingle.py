@@ -9,10 +9,13 @@ Builds the box in a new document, one named and coloured component per part:
 
 Left and right are as you face the front of the cabinet.
 
-The origin is the same as MoventoRunnerLeft, so insert both at the same point:
+Origin:
     across  inside face of the LEFT cabinet side
-    depth   front edge of the cabinet side
+    depth   front edge of the cabinet side (the front of the box)
     height  bottom edge of the runner
+Insert MoventoRunnerLeft 11 mm further back: the box front is the "front" the
+locking devices screw into, so the runners are set back by it (Blum's inner
+drawer layout) and the drawer works without its face.
 
 The base sits in grooves in the front and sides. At the rear it runs out flush
 with the box, and the back stands on top of it, so the back has no skirt.
@@ -30,7 +33,7 @@ MM = 0.1  # the Fusion API works in centimetres
 
 # --- Drawer box (mm) --------------------------------------------------------
 BOX_H = 142             # height of sides and front; the back is SKIRT + T_BASE less
-BOX_L = 540             # runner length 550 - 10
+BOX_L = 551             # box sides: 550 - 10 + the box front (11.4), whole mm
 T_BOX = 11.4            # sides, front and back: "12 mm" ply, measured
 T_BASE = 11.4           # base panel: "12 mm" ply, measured
 SKIRT = 14              # bottom edge of the box to underside of the base

@@ -67,7 +67,7 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 | Nominal length (NL) | 550 mm |
 | Dynamic load | 40 kg |
 | Type | Concealed full extension, BLUMOTION S soft-close (TIP-ON BLUMOTION / SERVO-DRIVE compatible) |
-| Min. clear cabinet depth | NL + 3 = 553 (+1 if runners fitted before carcass assembly; +12 with side stabilisation). 580 available ✔ |
+| Min. clear cabinet depth | NL + 3 + box front (inner drawer) = 564.4 (+1 if runners fitted before carcass assembly; +12 with side stabilisation). 580 available ✔ |
 | Locking devices | **T51.7601**, ordered separately (left and right) |
 | Side stabilisation set (optional, wide drawers) | ZS7M600MU, for cabinet widths up to 1400 |
 | Drilling template | T65.1000.02 |
@@ -77,12 +77,13 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 |---|---|---|
 | Internal cabinet width (LW) | W − 34 (17 mm sides) | |
 | **Internal drawer width (SKW)** | LW − 42 (tolerance +0 / −1.5) | **W − 76** |
-| **Drawer box length (SKL)** | NL − 10 | **540** |
+| **Drawer box length (SKL)** | NL − 10, behind the box front | **540**, so the box sides are 540 + 11.4 = **551** |
+| **Runner setback** (decided 2026-12-22) | runner front edge behind the front edge of the cabinet side | **11** (the 11.4 box front, whole mm). The box front is the "front" the locking devices screw into, so the drawer works without its face: Blum's inner drawer layout (ISKL = SKL + X) |
 | Drawer side thickness | max 16 (16 reduces side adjustment) | **11.4 ply** |
 | Drawer bottom recess (side bottom edge → underside of bottom) | 12–15 | **14** (the "skirt") |
 | Runner bottom edge → underside of drawer bottom | min 28.5 | **28.5**: the bottom rests on the runner and the skirt hangs beside it, so side bottom edge = runner + 14.5 |
 | Runner bottom edge → fixing screws | min 38 | **38** |
-| Fixing screws from the front edge of the cabinet side (NL 550) | **19, 37, 69, 243, 261, 293** | chipboard screws Ø3.5 × 15 (609.1500), pilot Ø2.7. Optional extra at about 329, 26 above the runner bottom, for best stability (scaled off the drawing: mark from the runner). The runner has 18 holes in all; the rest are spares. Sources: Blum catalogue 2024/2025, p. 428; data sheet TD-132/1, p. 13 |
+| Fixing screws from the front edge of the runner (NL 550) | **19, 37, 69, 243, 261, 293**; from the front edge of the cabinet side, with the 11 setback: **30, 48, 80, 254, 272, 304** | chipboard screws Ø3.5 × 15 (609.1500), pilot Ø2.7. Optional extra at about 329, 26 above the runner bottom, for best stability (scaled off the drawing: mark from the runner). The runner has 18 holes in all; the rest are spares. Sources: Blum catalogue 2024/2025, p. 428; data sheet TD-132/1, p. 13 |
 | Clearance above drawer box | min 7 (to next runner or cabinet top) | |
 | Lowest runner | may sit on the base panel (+1 mm if runners fitted before carcass assembly) | |
 | Outside drawer width | SKW + 2 × 11.4 | **W − 53.2** |
@@ -95,13 +96,13 @@ Front and back fit between the sides. The bottom sits in a 6 mm deep groove in t
 
 | Part | Qty | Size (mm) | Material |
 |---|---|---|---|
-| Box side | 2 | 540 × H | 11.4 ply |
+| Box side | 2 | 551 × H | 11.4 ply |
 | Box front | 1 | (W − 76) × H | 11.4 ply |
 | Box back | 1 | (W − 76) × (H − 25), rounded | 11.4 ply |
-| Box bottom | 1 | (W − 66) × 534 | 11.4 ply |
+| Box bottom | 1 | (W − 66) × 545 | 11.4 ply |
 
-Bottom size assumes a 6 mm groove with 1 mm clearance at the front and side edges: (W − 76) + 2 × 5 by (540 − 11.4) + 5.
-Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × 117** single, **524 × 292** double, outside box width **546.8**, bottom **534 × 534**.
+Bottom size assumes a 6 mm groove with 1 mm clearance at the front and side edges: (W − 76) + 2 × 5 by (551 − 11.4) + 5, whole mm.
+Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × 117** single, **524 × 292** double, outside box width **546.8**, bottom **534 × 545**.
 **All panel sizes are whole millimetres** (decided 2026-12-22). The back stands 0.4 above the sides: sand it flush. The bottom is flush at the back, leaving 0.6 play in the front groove.
 **Groove:** 11.4 mm wide × 6 mm deep, from 14 to 25.4 mm up from the bottom edge, in the front and both sides (full length). Cut the width to the measured ply thickness.
 

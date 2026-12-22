@@ -148,7 +148,10 @@ FACE_H = round((CARCASS_H - 5 * FACE_GAP) / 4)    # whole mm; any spare goes und
 T_FACE = 17             # assumed: same plywood as the carcass
 
 # --- Drawer box (mm) --------------------------------------------------------
-BOX_L = 540             # runner length 550 - 10
+BOX_L = 551             # box sides: 550 - 10 + the box front (11.4), whole mm
+# The box front is the "front" the locking devices screw into, so the drawer works
+# without its face (Blum's inner drawer layout): the runners are set back by it.
+RUNNER_SETBACK = 11     # runner front edge behind the front edge of the cabinet side
 T_BOX = 11.4            # sides, front and back: "12 mm" ply, measured
 T_BASE = 11.4           # base panel: "12 mm" ply, measured
 SKIRT = 14              # bottom edge of the box to underside of the base
@@ -277,11 +280,11 @@ class Space:
     ox and oh move the origin, so a part can be drawn from its own reference point.
     """
 
-    def __init__(self, z_up, ox=0, oh=0):
-        self.z_up, self.ox, self.oh = z_up, ox, oh
+    def __init__(self, z_up, ox=0, oh=0, od=0):
+        self.z_up, self.ox, self.oh, self.od = z_up, ox, oh, od
 
-    def shifted(self, ox, oh):
-        return Space(self.z_up, self.ox + ox, self.oh + oh)
+    def shifted(self, ox, oh, od=0):
+        return Space(self.z_up, self.ox + ox, self.oh + oh, self.od + od)
 
     def _cm(self, x, d, h):
         if self.z_up:
@@ -289,12 +292,12 @@ class Space:
         return x * MM, h * MM, -d * MM
 
     def point(self, x, d, h):
-        return adsk.core.Point3D.create(*self._cm(x + self.ox, d, h + self.oh))
+        return adsk.core.Point3D.create(*self._cm(x + self.ox, d + self.od, h + self.oh))
 
     def where(self, p):
         """The (x, d, h) in mm of a model point: the reverse of point()."""
         d, h = (p.y, p.z) if self.z_up else (-p.z, p.y)
-        return p.x / MM - self.ox, d / MM, h / MM - self.oh
+        return p.x / MM - self.ox, d / MM - self.od, h / MM - self.oh
 
     def move(self, x=0, d=0, h=0):
         matrix = adsk.core.Matrix3D.create()
@@ -425,7 +428,7 @@ def draw_outline(sketch, pts):
 def section(space, comp, name, outline, d0, d1, cut_from=None):
     """Extrude an (x, h) outline from depth d0 to d1."""
     sketch = comp.sketches.add(space.upright_plane(comp))
-    pts = [sketch.modelToSketchSpace(space.point(x, 0, h)) for x, h in outline]
+    pts = [sketch.modelToSketchSpace(space.point(x, -space.od, h)) for x, h in outline]
     draw_outline(sketch, pts)
     return extrude(comp, sketch, name, space.point(0, d0, 0), space.point(0, d1, 0), cut_from)
 
@@ -443,7 +446,7 @@ def circles(sketch, points, dia):
 def holes_from_rear(space, comp, name, centres, dia, d0, d1, cut_from=None):
     """Round holes (or pins) at (x, h) centres, running front to back."""
     sketch = comp.sketches.add(space.upright_plane(comp))
-    circles(sketch, [space.point(x, 0, h) for x, h in centres], dia)
+    circles(sketch, [space.point(x, -space.od, h) for x, h in centres], dia)
     return extrude(comp, sketch, name, space.point(0, d0, 0), space.point(0, d1, 0), cut_from)
 
 
@@ -512,7 +515,7 @@ def build_carcass(space, root, parts, W):
     t = T_CARCASS
 
     # Every side gets the screw holes for all four runner positions
-    pilots = [(d, t + runner + SCREW_HEIGHT) for runner in RUNNERS for d in SCREW_DEPTHS]
+    pilots = [(RUNNER_SETBACK + d, t + runner + SCREW_HEIGHT) for runner in RUNNERS for d in SCREW_DEPTHS]
     comp, body = add_part(space, carcass, parts, "Cabinet Left Side",
                           rect(0, t, 0, CARCASS_H), 0, CARCASS_D)
     holes_from_side(space, comp, "Pilot holes for runner screws", pilots, PILOT_DIA,
@@ -602,7 +605,7 @@ def build_runner(space, root, parts, side):
     ]), NL - HOOK_PLATE_T, NL)
     pin = holes_from_rear(space, comp, "Rear hook pin",
                           [(place(SIDE_SPACE + HOOK_IN), BASE_HEIGHT + HOOK_UP)], HOOK_DIA,
-                          BOX_L - HOOK_DEPTH, NL - HOOK_PLATE_T)
+                          NL - 10 - HOOK_DEPTH, NL - HOOK_PLATE_T)
 
     for group, centres in HOLE_GROUPS:
         holes_from_side(space, comp, group, centres, MOUNT_HOLE_DIA,
@@ -634,9 +637,9 @@ def build_cabinet(space, root, parts, W, drawers):
         place_part(kind, slot, lambda h: build_box(
             space.shifted(T_CARCASS, h), root, parts, f"{kind} Drawer Box", inside, box_h))
         place_part("Left", slot, lambda h: build_runner(
-            space.shifted(T_CARCASS, h), root, parts, "Left"))
+            space.shifted(T_CARCASS, h, RUNNER_SETBACK), root, parts, "Left"))
         place_part("Right", slot, lambda h: build_runner(
-            space.shifted(W - T_CARCASS, h), root, parts, "Right"))
+            space.shifted(W - T_CARCASS, h, RUNNER_SETBACK), root, parts, "Right"))
 
     # Faces: the first starts just above the underside of the cabinet
     faces = new_component(root, "Drawer Faces")
