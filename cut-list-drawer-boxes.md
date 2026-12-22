@@ -16,6 +16,8 @@
 
 35 parts, 4.39 m².
 
+`fusion/CutListDrawerBoxes` shows this plan in Fusion 360: every part on the ply, coloured and labelled. Change the plan in both places.
+
 ## Stock and the 1300 cut limit
 
 - Offcut 1695 × 1220, plus **one** full sheet 2440 × 1220.

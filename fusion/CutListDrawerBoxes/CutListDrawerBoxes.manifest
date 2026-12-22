@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Shows the drawer box cut list laid out on the plywood: every part in its place, coloured by type and labelled, with the waste shown pale. Builds it in a new document."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
