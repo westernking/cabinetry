@@ -16,6 +16,8 @@
 
 35 parts, 4.39 m².
 
+Also **14 shims, 75 × 14 × 2**, from solid oak construction veneer, not the ply: two per drawer, glued to the back of the box front behind each locking device. Run the grain along the 75. Size to check against the locking devices.
+
 `fusion/CutListDrawerBoxes` shows this plan in Fusion 360: every part on the ply, coloured and labelled. Change the plan in both places.
 
 ## Stock and the 1300 cut limit

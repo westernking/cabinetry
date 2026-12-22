@@ -68,6 +68,8 @@ BOX_L = 553             # box sides: 550 - 10 + box front (11.4) + shim (2), who
 # drawer works without its face (Blum's inner drawer layout): the runners are set
 # back by the front and the shim.
 RUNNER_SETBACK = 13     # runner front edge behind the front edge of the cabinet side
+SHIM_T = 2              # solid oak, glued to the back of the box front
+SHIM_W = 75             # in from the inside of each box side: where the locking device sits
 T_BOX = 11.4            # sides, front and back: "12 mm" ply, measured
 T_BASE = 11.4           # base panel: "12 mm" ply, measured
 SKIRT = 14              # bottom edge of the box to underside of the base
@@ -120,6 +122,7 @@ COLOURS = {
     "Drawer Box Front": (255, 225, 0),          # yellow
     "Drawer Box Back": (0, 200, 60),            # green
     "Drawer Box Base": (255, 0, 200),           # magenta
+    "Locking Device Shim": (139, 69, 19),       # brown
     "Single Drawer Face": (0, 130, 120),        # teal
     "Double Drawer Face": (0, 130, 120),        # teal
     "Left Runner": (235, 235, 235),             # white
@@ -329,6 +332,10 @@ def build_box(space, root, parts, name, inside, box_h):
     comp, body = add_part(space, box, parts, "Drawer Box Base",
                           rect(x1 - e, x2 + e, h1, h2), BOX_L - round(BOX_L - t + e), BOX_L)
     holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
+
+    # Shims behind the locking devices: below the base, on the back of the front
+    for side, x in (("Left", x1), ("Right", x2 - SHIM_W)):
+        add_part(space, box, parts, "Locking Device Shim", rect(x, x + SHIM_W, h0, h1), t, t + SHIM_T)
     return box
 
 

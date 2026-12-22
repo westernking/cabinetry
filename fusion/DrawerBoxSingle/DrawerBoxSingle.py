@@ -6,6 +6,8 @@ Builds the box in a new document, one named and coloured component per part:
     Drawer Box Front        yellow
     Drawer Box Back         green
     Drawer Box Base         magenta
+    Drawer Box Shim Left    brown: 2 mm oak behind each locking device
+    Drawer Box Shim Right   brown
 
 Left and right are as you face the front of the cabinet.
 
@@ -34,6 +36,8 @@ MM = 0.1  # the Fusion API works in centimetres
 # --- Drawer box (mm) --------------------------------------------------------
 BOX_H = 142             # height of sides and front; the back is SKIRT + T_BASE less
 BOX_L = 553             # box sides: 550 - 10 + box front (11.4) + shim (2), whole mm
+SHIM_T = 2              # solid oak, glued to the back of the box front
+SHIM_W = 75             # in from the inside of each box side: where the locking device sits
 T_BOX = 11.4            # sides, front and back: "12 mm" ply, measured
 T_BASE = 11.4           # base panel: "12 mm" ply, measured
 SKIRT = 14              # bottom edge of the box to underside of the base
@@ -56,6 +60,8 @@ COLOURS = {
     "Drawer Box Front": (255, 225, 0),
     "Drawer Box Back": (0, 200, 60),
     "Drawer Box Base": (255, 0, 200),
+    "Drawer Box Shim Left": (139, 69, 19),
+    "Drawer Box Shim Right": (139, 69, 19),
 }
 
 
@@ -177,6 +183,12 @@ def build_box(space, root, inside):
     comp, body = add_part(space, root, name, rect(x1 - e, x2 + e, h1, h2), BOX_L - round(BOX_L - t + e), BOX_L)
     holes(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
     bodies[name] = body
+
+
+    # Shims behind the locking devices: below the base, on the back of the front
+    for side, x in (("Left", x1), ("Right", x2 - SHIM_W)):
+        name = f"Drawer Box Shim {side}"
+        bodies[name] = add_part(space, root, name, rect(x, x + SHIM_W, h0, h1), t, t + SHIM_T)[1]
 
     return bodies
 
