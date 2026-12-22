@@ -2,11 +2,13 @@
 
 Shows the 1695 x 1220 offcut and the 2440 x 1220 sheet flat, side by side, as
 cut-list-drawer-boxes.md describes. Every part is a body in its place, coloured
-by type and labelled with its size and the setups that cut it. Saw kerfs are
-real gaps; waste is pale and see-through.
+by type and labelled with its final and rough sizes. Each part sits inside its
+rough (4 mm oversize) footprint: the track saw kerfs and the trimming margins show
+as gaps; waste is pale and see-through.
 
-Each piece of ply is cut into strips 540 wide straight across its 1220 width
-(setup 1); each strip is then cut into parts, from its straight edge outwards.
+Each piece of ply is cut into strips 557 wide straight across its 1220 width; each
+strip is then ripped into rough parts, widest first, from its straight edge. Every
+part is then trimmed to size on the MFT.
 
 The plan below must match cut-list-drawer-boxes.md: change both together.
 Run from Utilities > Add-ins > Scripts and Add-ins.
@@ -20,34 +22,35 @@ import adsk.fusion
 MM = 0.1  # the Fusion API works in centimetres
 
 PLY_T = 11.4            # "12 mm" plywood, measured
-KERF = 3
+KERF = 2.5              # track saw
+ALLOW = 4               # rough parts are this much oversize in each direction
 SHEET_W = 1220
-STRIP = 553             # every strip is cut this wide, straight across the sheet
+STRIP = 557             # every strip is cut this wide, straight across the sheet
 SHEET_SPACING = 300     # gap between the two pieces of ply in the view
 
-# Part types: name, length along the strip, width across it, rip setup, trim setup
+# Part types: name, final length (along the strip), final width (across it)
 PARTS = {
-    "B": ("Bottom", 547, 534, 2, 7),
-    "DS": ("Double side", 553, 317, 3, None),
-    "DF": ("Double front", 524, 317, 3, 8),
-    "DB": ("Double back", 524, 292, 4, 8),
-    "S": ("Single side", 553, 142, 5, None),
-    "F": ("Single front", 524, 142, 5, 8),
-    "K": ("Single back", 524, 117, 6, 8),
+    "B": ("Bottom", 547, 534),
+    "DS": ("Double side", 553, 317),
+    "DF": ("Double front", 524, 317),
+    "DB": ("Double back", 524, 292),
+    "S": ("Single side", 553, 142),
+    "F": ("Single front", 524, 142),
+    "K": ("Single back", 524, 117),
 }
 
-# The plan: each piece of ply with its strips, parts in the order they come off
+# The plan: each piece of ply with its strips, rough parts in the order they come off
 PLAN = [
     ("Offcut 1695 x 1220", 1695, [
-        (1, ["B", "B", "S"]),
-        (2, ["B", "B", "S"]),
-        (3, ["B", "B", "S"]),
+        (1, ["B", "B", "K"]),
+        (2, ["B", "B", "K"]),
+        (3, ["B", "B", "K"]),
     ]),
     ("Sheet 2440 x 1220", 2440, [
-        (4, ["B", "DB", "S", "K", "K"]),
-        (5, ["DS", "DS", "S", "S", "S", "K"]),
-        (6, ["DF", "S", "S", "S", "S", "S", "K"]),
-        (7, ["F", "F", "F", "F", "F", "F", "K", "K"]),
+        (4, ["B", "DB", "K", "K", "K"]),
+        (5, ["DS", "S", "S", "S", "S", "S", "S"]),
+        (6, ["DS", "S", "S", "S", "S", "S", "S"]),
+        (7, ["DF", "F", "F", "F", "F", "F", "F"]),
     ]),
 ]
 
@@ -144,21 +147,23 @@ def build(flat, root, bodies):
                                y_sheet - 110, y_sheet - 20, 45)
             y = 0
             for key in parts:
-                name, part_l, part_w, rip, trim = PARTS[key]
+                name, part_l, part_w = PARTS[key]
                 counts[name] = counts.get(name, 0) + 1
-                y0, y1 = y_sheet + y, y_sheet + y + part_w
+                rough_w = part_w + ALLOW
+                # The final part, inside its rough footprint, half the allowance in from each edge
+                x0, y0 = x + ALLOW / 2, y_sheet + y + ALLOW / 2
                 bodies.append((name, slab(flat, comp, f"Strip {number}: {name} {part_l} x {part_w}",
-                                          x, x + part_l, y0, y1)))
-                setups = f"setups 1, {rip}" + (f", {trim}" if trim else "")
+                                          x0, x0 + part_l, y0, y0 + part_w)))
                 size = min(30, part_w * 0.22)
-                labels_ok &= label(flat, text, f"{name} {part_l} x {part_w}  ({setups})",
-                                   x + 10, x + part_l - 10, y0 + 5, y1 - 5, size)
-                if STRIP - part_l > KERF:   # offcut from trimming to length
-                    bodies.append(("Waste", slab(flat, comp, f"Strip {number}: trim waste",
-                                                 x + part_l + KERF, x + STRIP, y0, y1)))
-                y += part_w + KERF
+                labels_ok &= label(flat, text, f"{name} {part_l} x {part_w}  (rough {STRIP} x {rough_w})",
+                                   x0 + 10, x0 + part_l - 10, y0 + 5, y0 + part_w - 5, size)
+                end = x0 + part_l + ALLOW / 2      # where the final length cut leaves off
+                if x + STRIP - end > KERF:          # offcut from cutting to length
+                    bodies.append(("Waste", slab(flat, comp, f"Strip {number}: length offcut",
+                                                 end + KERF, x + STRIP, y0, y0 + part_w)))
+                y += rough_w + KERF
             if SHEET_W - y > 0:             # left at the far edge of the strip
-                bodies.append(("Waste", slab(flat, comp, f"Strip {number}: spare {SHEET_W - y:g}",
+                bodies.append(("Waste", slab(flat, comp, f"Strip {number}: spare {SHEET_W - (y - KERF):g}",
                                              x, x + STRIP, y_sheet + y, y_sheet + SHEET_W)))
             x += STRIP + KERF
         if length - x > 0:                  # left at the end of the piece of ply
