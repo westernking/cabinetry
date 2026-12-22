@@ -31,8 +31,8 @@ MM = 0.1  # the Fusion API works in centimetres
 # --- Drawer box (mm) --------------------------------------------------------
 BOX_H = 142             # height of sides and front; the back is SKIRT + T_BASE less
 BOX_L = 540             # runner length 550 - 10
-T_BOX = 12              # sides, front and back
-T_BASE = 12             # base panel
+T_BOX = 11.4            # sides, front and back: "12 mm" ply, measured
+T_BASE = 11.4           # base panel: "12 mm" ply, measured
 SKIRT = 14              # bottom edge of the box to underside of the base
 GROOVE_DEPTH = 6
 BASE_PLAY = 1           # gap between the base edge and the bottom of the groove

@@ -25,6 +25,8 @@ MM = 0.1  # the Fusion API works in centimetres
 # --- What to build ----------------------------------------------------------
 CABINET_W = 600         # outside width of a drawer cabinet (mm)
 
+SPACER_T = 11.4         # "12 mm" ply, measured; the dishwasher front covers all but the reveal
+
 # The units from the right-hand wall towards the left:
 #   ("washing machine", width of the cavity)
 #   ("cabinet", number of drawers: 3 or 4)
@@ -35,9 +37,9 @@ CABINET_W = 600         # outside width of a drawer cabinet (mm)
 RUN = [
     ("washing machine", 640),
     ("cabinet", 3),
-    ("spacer", 12),     # plywood either side, for the dishwasher screws (see SPACER_T)
+    ("spacer", SPACER_T),   # plywood either side, for the dishwasher screws
     ("dishwasher", 600),
-    ("spacer", 12),
+    ("spacer", SPACER_T),
     ("sink", 600),
     ("cabinet", 4),
     ("bin", 450),
@@ -80,7 +82,6 @@ WASHER_DOOR_DIA, WASHER_DOOR_UP = 500, 465
 # maker: its depth is assumed and its height is scaled off a drawing.
 DISHWASHER_W, DISHWASHER_D, DISHWASHER_H = 598, 550, 818
 DISHWASHER_RECESS_D, DISHWASHER_RECESS_H = 70, 100
-SPACER_T = 12           # panels either side; the front covers all but the reveal
 
 # --- Toe kick (mm) ----------------------------------------------------------
 TOE_KICK_T = 17
@@ -147,8 +148,8 @@ T_FACE = 17             # assumed: same plywood as the carcass
 
 # --- Drawer box (mm) --------------------------------------------------------
 BOX_L = 540             # runner length 550 - 10
-T_BOX = 12              # sides, front and back
-T_BASE = 12             # base panel
+T_BOX = 11.4            # sides, front and back: "12 mm" ply, measured
+T_BASE = 11.4           # base panel: "12 mm" ply, measured
 SKIRT = 14              # bottom edge of the box to underside of the base
 GROOVE_DEPTH = 6
 BASE_PLAY = 1           # gap between the base edge and the bottom of the groove

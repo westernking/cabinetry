@@ -5,8 +5,8 @@
 |---|---|
 | Carcass | "18 mm" plywood, **actually 17 mm** (carcasses built at 17). All formulas use 17. |
 | Back | 9 mm board |
-| Drawer boxes | 12 mm plywood (nominal; actual thickness to be measured) |
-| Drawer bottoms | 12 mm plywood (nominal; actual thickness to be measured) |
+| Drawer boxes | "12 mm" plywood, **measured 11.4** (2026-12-22) |
+| Drawer bottoms | "12 mm" plywood, **measured 11.4** |
 | Sheet size | 2440 × 1220 mm |
 | Saw kerf | 3 mm |
 | Finish: carcass and drawer faces | Farrow & Ball Wevet (No. 273) |
@@ -78,14 +78,14 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 | Internal cabinet width (LW) | W − 34 (17 mm sides) | |
 | **Internal drawer width (SKW)** | LW − 42 (tolerance +0 / −1.5) | **W − 76** |
 | **Drawer box length (SKL)** | NL − 10 | **540** |
-| Drawer side thickness | max 16 (16 reduces side adjustment) | **12 mm ply** |
+| Drawer side thickness | max 16 (16 reduces side adjustment) | **11.4 ply** |
 | Drawer bottom recess (side bottom edge → underside of bottom) | 12–15 | **14** (the "skirt") |
 | Runner bottom edge → underside of drawer bottom | min 28.5 | **28.5**: the bottom rests on the runner and the skirt hangs beside it, so side bottom edge = runner + 14.5 |
 | Runner bottom edge → fixing screws | min 38 | **38** |
 | Fixing screws from the front edge of the cabinet side (NL 550) | **19, 37, 69, 243, 261, 293** | chipboard screws Ø3.5 × 15 (609.1500), pilot Ø2.7. Optional extra at about 329, 26 above the runner bottom, for best stability (scaled off the drawing: mark from the runner). The runner has 18 holes in all; the rest are spares. Sources: Blum catalogue 2024/2025, p. 428; data sheet TD-132/1, p. 13 |
 | Clearance above drawer box | min 7 (to next runner or cabinet top) | |
 | Lowest runner | may sit on the base panel (+1 mm if runners fitted before carcass assembly) | |
-| Outside drawer width | SKW + 2 × 12 | **W − 52** |
+| Outside drawer width | SKW + 2 × 11.4 | **W − 53.2** |
 | Space for the locking device, under the box behind its front | 75 in from the inside of each side | |
 | Clearance for the runner at the back of the box | 75 in from the inside of each side (125 with TIP-ON BLUMOTION) | **no skirt on the back**, so nothing to notch |
 | Rear holes for the runner hooks | Ø6, 10 deep, drilled into the rear face of the box | centre 7 in from the inside of the side, 11 above the underside of the bottom (= **25** above the bottom edge of the sides). The hole straddles the joint: about two thirds in the bottom, the rest in the back. Drill after the bottom is glued and screwed to the back; keep screws clear of it |
@@ -95,14 +95,14 @@ Front and back fit between the sides. The bottom sits in a 6 mm deep groove in t
 
 | Part | Qty | Size (mm) | Material |
 |---|---|---|---|
-| Box side | 2 | 540 × H | 12 ply |
-| Box front | 1 | (W − 76) × H | 12 ply |
-| Box back | 1 | (W − 76) × (H − 26) | 12 ply |
-| Box bottom | 1 | (W − 66) × 533 | 12 ply |
+| Box side | 2 | 540 × H | 11.4 ply |
+| Box front | 1 | (W − 76) × H | 11.4 ply |
+| Box back | 1 | (W − 76) × (H − 25.4) | 11.4 ply |
+| Box bottom | 1 | (W − 66) × 533.6 | 11.4 ply |
 
-Bottom size assumes a 6 mm groove with 1 mm clearance at the front and side edges: (W − 76) + 2 × 5 by (540 − 12) + 5.
-Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × (H − 26)** (116 single, 291 double), outside box width **548**, bottom **534 × 533**.
-**Groove:** 12 mm wide × 6 mm deep, from 14 to 26 mm up from the bottom edge, in the front and both sides (full length). Cut the width to the measured ply thickness.
+Bottom size assumes a 6 mm groove with 1 mm clearance at the front and side edges: (W − 76) + 2 × 5 by (540 − 11.4) + 5.
+Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × (H − 25.4)** (116.6 single, 291.6 double), outside box width **546.8**, bottom **534 × 533.6**.
+**Groove:** 11.4 mm wide × 6 mm deep, from 14 to 25.4 mm up from the bottom edge, in the front and both sides (full length). Cut the width to the measured ply thickness.
 
 ## Standard base cabinet: 4 equal drawer faces (decided 2026-12-21)
 All single drawer faces are the same height, and the runners are evenly spaced, **175** apart, so the boxes are evenly spaced too (33 between boxes). Every cabinet side is marked out the same way, and can be fitted as:
@@ -131,19 +131,19 @@ All single drawer faces are the same height, and the runners are evenly spaced, 
 Runner 4 must stay above the top edge of face 3 (540.75 from the bottom of the side), or it catches that face when opened; at 175 spacing its bottom edge is at 542. Runners are fitted into assembled carcasses, so no +1 mm on the bottom runner.
 
 ### Drawer boxes
-Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the box bottom, then 12 bottom, so the top face of the bottom = runner + 40.5. The 14 skirt hangs down beside the runner, so the box bottom edge = runner + 14.5.
+Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the box bottom, then 11.4 bottom, so the top face of the bottom = runner + 39.9. The 14 skirt hangs down beside the runner, so the box bottom edge = runner + 14.5.
 
 **Clear height** = top face of the box bottom to the next runner's bottom edge, or to the underside of the carcass top. No allowance for sag or adjustment.
 
 | Drawer | Clear height | Max box height (7 clearance above) | Box height |
 |---|---|---|---|
-| 4 (top) | **125.5** | 144.5 | **142** |
-| 3 | 134.5 | 153.5 | **142** |
-| 2 | 134.5 | 153.5 | **142** |
-| 1 (bottom) | 134.5 | 153.5 | **142** |
-| Double (in place of 1 and 2) | **309.5** | 328.5 | **317** (142 + 175, so its top edge lines up with single box 2) |
+| 4 (top) | **126.1** | 144.5 | **142** |
+| 3 | 135.1 | 153.5 | **142** |
+| 2 | 135.1 | 153.5 | **142** |
+| 1 (bottom) | 135.1 | 153.5 | **142** |
+| Double (in place of 1 and 2) | **310.1** | 328.5 | **317** (142 + 175, so its top edge lines up with single box 2) |
 
-Box front and sides are the same height; the back is 26 less with its top edge level (116 single, 291 double).
+Box front and sides are the same height; the back is 25.4 less with its top edge level (116.6 single, 291.6 double).
 
 ## Sink cabinet
 ### Sink: Butler & Rose fluted fireclay Belfast, 595 × 450 (BR-FLUBUT01)
@@ -192,21 +192,21 @@ Replaces the 634 wide version with full-height sides.
 |---|---|---|---|
 | 1 | Washing machine cavity | 640 | 0–640 |
 | 2 | 3-drawer cabinet | 600 | 640–1240 |
-| 3 | Spacer | 12 | 1240–1252 |
-| 4 | Dishwasher cavity | 600 | 1252–1852 |
-| 5 | Spacer | 12 | 1852–1864 |
-| 6 | Sink cabinet | 600 | 1864–2464 |
-| 7 | 4-drawer cabinet | 600 | 2464–3064 |
-| 8 | Bin cupboard, on the chimney breast | 450 | 3064–3514 |
+| 3 | Spacer | 11.4 | 1240–1251.4 |
+| 4 | Dishwasher cavity | 600 | 1251.4–1851.4 |
+| 5 | Spacer | 11.4 | 1851.4–1862.8 |
+| 6 | Sink cabinet | 600 | 1862.8–2462.8 |
+| 7 | 4-drawer cabinet | 600 | 2462.8–3062.8 |
+| 8 | Bin cupboard, on the chimney breast | 450 | 3062.8–3512.8 |
 
-`fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 608 × 717, level with the drawer faces top and bottom.
+`fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 606.8 × 717, level with the drawer faces top and bottom.
 
 ### Dishwasher: Lamona LAM8607 (Howdens), fully integrated
 Source: Howdens installation guide, pp. 6–14, and data sheet.
 - 598 wide × 550 deep × 818 high, + up to 100 on its feet. Niche 820–920 high (ours 875), **600 (+1) wide**, at least 570 deep.
 - Raise it until it touches the underside of the worktop at the front, dead level.
 - **Timber worktop: fix through the top brackets up into the worktop** (4 screws, 3.5 × 14), **plus one 4 × 36 screw through each side** near the top front.
-- Sink side: the 4 × 36 screw goes into the 12 mm spacer with the sink directly behind. Measure how far it projects and **use a shorter screw so it cannot reach the sink**. Drawer side: 29 of ply, runners behind.
+- Sink side: the 4 × 36 screw goes into the 11.4 mm spacer with the sink directly behind. Measure how far it projects and **use a shorter screw so it cannot reach the sink**. Drawer side: 28.4 of ply, runners behind.
 - **Condensation protection strip under the timber worktop is required.**
 - Standard door height 716 with a 2 gap at the top; ours is 717 with a 4 gap. Check that it clears the toe kick when opening.
 
@@ -220,7 +220,7 @@ Source: Howdens installation guide, pp. 6–14, and data sheet.
 ### Toe kick
 - 17 mm ply, front face **100 behind the worktop edge** (decided 2026-12-21): 50 behind the cabinet fronts, 67 behind the drawer faces. 147 high (3 gap under the cabinets).
 - The recess in the base of the dishwasher must be at least **67** deep from the front of the machine to clear it. The maker gives no figure: **measure it.**
-- Runs under everything except the washing machine: 2874 long so far, so it needs a join (sheets are 2440).
+- Runs under everything except the washing machine: 2872.8 long so far, so it needs a join (sheets are 2440).
 
 ### Washing machine: Samsung WW90T534DAN, graphite
 Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
@@ -232,10 +232,10 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
 
 ## Run layout decisions
 - All carcasses 600 wide, including the sink cabinet, except the 450 bin cupboard.
-- Built-in dishwasher next to the sink cabinet, in a clear 600 cavity between two **12 mm plywood spacers** (decided 2026-12-21), 725 × 580, one fixed to the 3-drawer cabinet and one to the sink cabinet. No dishwasher carcass.
+- Built-in dishwasher next to the sink cabinet, in a clear 600 cavity between two **"12 mm" plywood spacers (11.4 measured)** (decided 2026-12-21), 725 × 580, one fixed to the 3-drawer cabinet and one to the sink cabinet. No dishwasher carcass.
 - Dishwasher is to the **right of the sink cabinet**, fixed to the worktop by its brackets and by one screw each side into the spacers. The sink-side screw position is where the sink cabinet side is cut away, so that spacer is needed.
   - Sink-side spacer: glue and screw it to the sink cabinet side below the cutout (503) and behind it (from 405 back), as the area beside the sink is unsupported.
-  - Spacers are **flush with the carcasses** (decided 2026-12-21). The dishwasher front is **608 wide**: it covers 4 of each spacer and leaves the same 8 reveal as a cabinet side, so the gap to the neighbouring faces is 16. It passes 10.5 from the side of the sink at its nominal 595 width.
+  - Spacers are **flush with the carcasses** (decided 2026-12-21). The dishwasher front is **606.8 wide**: it covers 3.4 of each spacer and leaves the same 8 reveal as a cabinet side, so the gap to the neighbouring faces is 16. It passes 10.5 from the side of the sink at its nominal 595 width.
   - The fluted apron stands 33 proud of the dishwasher door and is contained within the sink cabinet width, so no clash.
   - Fit the dishwasher's moisture strip under the worktop.
 - Dishwasher details: see the Lamona LAM8607 above.
