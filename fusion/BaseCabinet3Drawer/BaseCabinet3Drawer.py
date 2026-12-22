@@ -63,10 +63,11 @@ FACE_H = round((CARCASS_H - 5 * FACE_GAP) / 4)    # 176, whole mm; the spare 1 m
 T_FACE = 17             # assumed: same plywood as the carcass
 
 # --- Drawer box (mm) --------------------------------------------------------
-BOX_L = 551             # box sides: 550 - 10 + the box front (11.4), whole mm
-# The box front is the "front" the locking devices screw into, so the drawer works
-# without its face (Blum's inner drawer layout): the runners are set back by it.
-RUNNER_SETBACK = 11     # runner front edge behind the front edge of the cabinet side
+BOX_L = 553             # box sides: 550 - 10 + box front (11.4) + shim (2), whole mm
+# The locking devices screw into the box front through a 2 mm oak shim, so the
+# drawer works without its face (Blum's inner drawer layout): the runners are set
+# back by the front and the shim.
+RUNNER_SETBACK = 13     # runner front edge behind the front edge of the cabinet side
 T_BOX = 11.4            # sides, front and back: "12 mm" ply, measured
 T_BASE = 11.4           # base panel: "12 mm" ply, measured
 SKIRT = 14              # bottom edge of the box to underside of the base

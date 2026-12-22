@@ -22,16 +22,16 @@ MM = 0.1  # the Fusion API works in centimetres
 PLY_T = 11.4            # "12 mm" plywood, measured
 KERF = 3
 SHEET_W = 1220
-STRIP = 551             # every strip is cut this wide, straight across the sheet
+STRIP = 553             # every strip is cut this wide, straight across the sheet
 SHEET_SPACING = 300     # gap between the two pieces of ply in the view
 
 # Part types: name, length along the strip, width across it, rip setup, trim setup
 PARTS = {
-    "B": ("Bottom", 545, 534, 2, 7),
-    "DS": ("Double side", 551, 317, 3, None),
+    "B": ("Bottom", 547, 534, 2, 7),
+    "DS": ("Double side", 553, 317, 3, None),
     "DF": ("Double front", 524, 317, 3, 8),
     "DB": ("Double back", 524, 292, 4, 8),
-    "S": ("Single side", 551, 142, 5, None),
+    "S": ("Single side", 553, 142, 5, None),
     "F": ("Single front", 524, 142, 5, 8),
     "K": ("Single back", 524, 117, 6, 8),
 }

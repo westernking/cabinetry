@@ -67,7 +67,7 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 | Nominal length (NL) | 550 mm |
 | Dynamic load | 40 kg |
 | Type | Concealed full extension, BLUMOTION S soft-close (TIP-ON BLUMOTION / SERVO-DRIVE compatible) |
-| Min. clear cabinet depth | NL + 3 + box front (inner drawer) = 564.4 (+1 if runners fitted before carcass assembly; +12 with side stabilisation). 580 available ✔ |
+| Min. clear cabinet depth | NL + 3 + box front + shim (inner drawer) = 566.4 (+1 if runners fitted before carcass assembly; +12 with side stabilisation). 580 available ✔ |
 | Locking devices | **T51.7601**, ordered separately (left and right) |
 | Side stabilisation set (optional, wide drawers) | ZS7M600MU, for cabinet widths up to 1400 |
 | Drilling template | T65.1000.02 |
@@ -77,17 +77,17 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 |---|---|---|
 | Internal cabinet width (LW) | W − 34 (17 mm sides) | |
 | **Internal drawer width (SKW)** | LW − 42 (tolerance +0 / −1.5) | **W − 76** |
-| **Drawer box length (SKL)** | NL − 10, behind the box front | **540**, so the box sides are 540 + 11.4 = **551** |
-| **Runner setback** (decided 2026-12-22) | runner front edge behind the front edge of the cabinet side | **11** (the 11.4 box front, whole mm). The box front is the "front" the locking devices screw into, so the drawer works without its face: Blum's inner drawer layout (ISKL = SKL + X) |
+| **Drawer box length (SKL)** | NL − 10, behind the box front | **540** behind the shim, so the box sides are 540 + 11.4 + 2 = **553** (whole mm) |
+| **Runner setback** (decided 2026-12-22) | runner front edge behind the front edge of the cabinet side | **13** (11.4 box front + 2 shim, whole mm). The locking devices screw into the box front through a **2 mm solid oak shim** (decided 2026-12-22, in place of Blum's T59.K010M spacer for thin fronts), so the drawer works without its face: Blum's inner drawer layout (ISKL = SKL + X) |
 | Drawer side thickness | max 16 (16 reduces side adjustment) | **11.4 ply** |
 | Drawer bottom recess (side bottom edge → underside of bottom) | 12–15 | **14** (the "skirt") |
 | Runner bottom edge → underside of drawer bottom | min 28.5 | **28.5**: the bottom rests on the runner and the skirt hangs beside it, so side bottom edge = runner + 14.5 |
 | Runner bottom edge → fixing screws | min 38 | **38** |
-| Fixing screws from the front edge of the runner (NL 550) | **19, 37, 69, 243, 261, 293**; from the front edge of the cabinet side, with the 11 setback: **30, 48, 80, 254, 272, 304** | chipboard screws Ø3.5 × 15 (609.1500), pilot Ø2.7. Optional extra at about 329, 26 above the runner bottom, for best stability (scaled off the drawing: mark from the runner). The runner has 18 holes in all; the rest are spares. Sources: Blum catalogue 2024/2025, p. 428; data sheet TD-132/1, p. 13 |
+| Fixing screws from the front edge of the runner (NL 550) | **19, 37, 69, 243, 261, 293**; from the front edge of the cabinet side, with the 13 setback: **32, 50, 82, 256, 274, 306** | chipboard screws Ø3.5 × 15 (609.1500), pilot Ø2.7. Optional extra at about 329, 26 above the runner bottom, for best stability (scaled off the drawing: mark from the runner). The runner has 18 holes in all; the rest are spares. Sources: Blum catalogue 2024/2025, p. 428; data sheet TD-132/1, p. 13 |
 | Clearance above drawer box | min 7 (to next runner or cabinet top) | |
 | Lowest runner | may sit on the base panel (+1 mm if runners fitted before carcass assembly) | |
 | Outside drawer width | SKW + 2 × 11.4 | **W − 53.2** |
-| Locking devices T51.7601 L and R | 75 in from the inside of each side (template T65.1000.02) | **Screwed into the back face of the box front**, two screws each at a fixed angle, the device flat against the underside of the box bottom. Pilot Ø2.5 × 10 deep using the template; screws #6 × 5/8" (606N / 606P). Blum: fronts of 12–13 need the spacer **T59.K010M**, and ours are 11.4, so check with Blum before drilling. Source: Blum MOVENTO brochure (2019, US), pp. 7 and 26. |
+| Locking devices T51.7601 L and R | 75 in from the inside of each side (template T65.1000.02) | **Screwed into the back face of the box front**, two screws each at a fixed angle, the device flat against the underside of the box bottom. Pilot Ø2.5 × 10 deep using the template; screws #6 × 5/8" (606N / 606P). Blum: fronts of 12–13 need the spacer **T59.K010M**; ours are 11.4, so a 2 mm oak shim goes between each device and the front. Glue it on and drill the pilots through it. Source: Blum MOVENTO brochure (2019, US), pp. 7 and 26. |
 | Clearance for the runner at the back of the box | 75 in from the inside of each side (125 with TIP-ON BLUMOTION) | **no skirt on the back**, so nothing to notch |
 | Rear holes for the runner hooks | Ø6, 10 deep, drilled into the rear face of the box | centre 7 in from the inside of the side, 11 above the underside of the bottom (= **25** above the bottom edge of the sides). The hole straddles the joint: about two thirds in the bottom, the rest in the back. Drill after the bottom is glued and screwed to the back; keep screws clear of it |
 
@@ -96,13 +96,13 @@ Front and back fit between the sides. The bottom sits in a 6 mm deep groove in t
 
 | Part | Qty | Size (mm) | Material |
 |---|---|---|---|
-| Box side | 2 | 551 × H | 11.4 ply |
+| Box side | 2 | 553 × H | 11.4 ply |
 | Box front | 1 | (W − 76) × H | 11.4 ply |
 | Box back | 1 | (W − 76) × (H − 25), rounded | 11.4 ply |
-| Box bottom | 1 | (W − 66) × 545 | 11.4 ply |
+| Box bottom | 1 | (W − 66) × 547 | 11.4 ply |
 
-Bottom size assumes a 6 mm groove with 1 mm clearance at the front and side edges: (W − 76) + 2 × 5 by (551 − 11.4) + 5, whole mm.
-Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × 117** single, **524 × 292** double, outside box width **546.8**, bottom **534 × 545**.
+Bottom size assumes a 6 mm groove with 1 mm clearance at the front and side edges: (W − 76) + 2 × 5 by (553 − 11.4) + 5, whole mm.
+Widths based on 17 mm carcass sides. For W = 600: box front **524 × H**, back **524 × 117** single, **524 × 292** double, outside box width **546.8**, bottom **534 × 547**.
 **All panel sizes are whole millimetres** (decided 2026-12-22). The back stands 0.4 above the sides: sand it flush. The bottom is flush at the back, leaving 0.6 play in the front groove.
 **Groove:** 11.4 mm wide × 6 mm deep, from 14 to 25.4 mm up from the bottom edge, in the front and both sides (full length). Cut the width to the measured ply thickness.
 

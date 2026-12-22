@@ -7,8 +7,8 @@ Origin of the runner:
     across  inside face of the right cabinet side
     depth   front edge of the cabinet side
     height  bottom edge of the runner
-In these cabinets the runner is set back 11 mm from the front edge of the side,
-so that the locking devices engage on the back of the 11.4 mm box front.
+In these cabinets the runner is set back 13 mm from the front edge of the side,
+so that the locking devices engage behind the 11.4 mm box front and 2 mm shim.
 
 MoventoRunnerLeft is the mirror image. The two files are the same apart from
 SIDE and this note, so make any change in both.

@@ -1,18 +1,18 @@
 # Cut list: drawer boxes (6 single, 1 double)
 
-"12 mm" plywood, measured 11.4. Sizes in mm, from `base-cabinet-design.md` (600 cabinets, MOVENTO 760H5500S set back 11, box sides 551).
+"12 mm" plywood, measured 11.4. Sizes in mm, from `base-cabinet-design.md` (600 cabinets, MOVENTO 760H5500S set back 13, box sides 553).
 
 ## Parts
 
 | Part | Size | Single (× 6) | Double (× 1) | Total |
 |---|---|---|---|---|
-| Side | 551 × 142 | 2 each | | **12** |
+| Side | 553 × 142 | 2 each | | **12** |
 | Front | 524 × 142 | 1 each | | **6** |
 | Back | 524 × 117 | 1 each | | **6** |
-| Side | 551 × 317 | | 2 | **2** |
+| Side | 553 × 317 | | 2 | **2** |
 | Front | 524 × 317 | | 1 | **1** |
 | Back | 524 × 292 | | 1 | **1** |
-| Bottom | 545 × 534 | 1 each | 1 | **7** |
+| Bottom | 547 × 534 | 1 each | 1 | **7** |
 
 35 parts, 4.39 m².
 
@@ -21,15 +21,15 @@
 ## Stock and the 1300 cut limit
 
 - Offcut 1695 × 1220, plus **one** full sheet 2440 × 1220.
-- Every piece is first cut into a **strip 551 long × 1220 wide**, by cutting straight across the sheet: a 1220 cut.
-- Each strip is then cut into parts along its 551 length: **no cut is longer than 1220.**
-- Every part has its long side (524–551) along the strip, so if the face grain runs along the sheet's length, it runs along the drawer sides and front to back on the bottoms. Check the grain direction on the offcut before you start.
+- Every piece is first cut into a **strip 553 long × 1220 wide**, by cutting straight across the sheet: a 1220 cut.
+- Each strip is then cut into parts along its 553 length: **no cut is longer than 1220.**
+- Every part has its long side (524–553) along the strip, so if the face grain runs along the sheet's length, it runs along the drawer sides and front to back on the bottoms. Check the grain direction on the offcut before you start.
 
 ## Plan
 
 Kerf 3. Parts across each strip are listed in the order they come off, from the straight reference edge; "spare" is what is left of the 1220.
 
-### Offcut, 1695 × 1220: 3 strips, 33 left over
+### Offcut, 1695 × 1220: 3 strips, 27 left over
 
 | Strip | Parts across the 1220 | Spare |
 |---|---|---|
@@ -40,14 +40,14 @@ Kerf 3. Parts across each strip are listed in the order they come off, from the 
 ```
  ← 1220 ──────────────────────────────────────────────→
 ┌──────────────────┬──────────────────┬──────┬─┐  ↑
-│ Bottom 545 × 534 │ Bottom 545 × 534 │ Side │ │ 551   × 3 strips
+│ Bottom 547 × 534 │ Bottom 547 × 534 │ Side │ │ 553   × 3 strips
 │                  │                  │ 142  │ │  ↓
 └──────────────────┴──────────────────┴──────┴─┘
 ```
 
-**Only 4 spare across these strips**: measure the offcut first. If it is under 1219 wide after cleaning up a damaged edge, leave out the side from these strips and cut those 3 sides from the 224 spare at the end of the full sheet. Their grain will then run across them.
+**Only 4 spare across these strips**: measure the offcut first. If it is under 1219 wide after cleaning up a damaged edge, leave out the side from these strips and cut those 3 sides from the 216 spare at the end of the full sheet. Their grain will then run across them.
 
-### Full sheet, 2440 × 1220: 4 strips, 224 × 1220 left over
+### Full sheet, 2440 × 1220: 4 strips, 216 × 1220 left over
 
 | Strip | Parts across the 1220 | Spare |
 |---|---|---|
@@ -62,18 +62,18 @@ Every size is cut in a single batch, so each fence stop is set once (decided 202
 
 | Setup | Cut | Pieces | Strips | Notes |
 |---|---|---|---|---|
-| 1 | Strips **551** across the 1220 | 7 strips | offcut 1–3, sheet 4–7 | Every strip 551, including strip 7 |
+| 1 | Strips **553** across the 1220 | 7 strips | offcut 1–3, sheet 4–7 | Every strip 553, including strip 7 |
 | 2 | Rip **534** | 7 | 1, 2, 3 (two each), 4 | Bottoms |
 | 3 | Rip **317** | 3 | 5 (two), 6 | Double sides and double front |
 | 4 | Rip **292** | 1 | 4 | Double back |
 | 5 | Rip **142** | 18 | 1–7 | 12 single sides, 6 single fronts |
 | 6 | Rip **117** | 6 | 4 (two), 5, 6, 7 (two) | Single backs |
-| 7 | Trim to **545** long | 7 | | Bottoms, 551 → 545 |
-| 8 | Trim to **524** long | 15 | | All fronts and backs, 551 → 524 |
+| 7 | Trim to **547** long | 7 | | Bottoms, 553 → 547 |
+| 8 | Trim to **524** long | 15 | | All fronts and backs, 553 → 524 |
 
 After setup 6 each strip has only its spare left (4 to 113): set that aside.
 
-The 551 parts (all sides) need no trimming: their length is the strip width from setup 1.
+The 553 parts (all sides) need no trimming: their length is the strip width from setup 1.
 
 Before setup 1: check the stock is "12 mm" (11.4) and flat, choose the better face for the outside of the drawers, and straighten one long edge of each piece if the factory edge is damaged. It is the reference edge for setup 1.
 
@@ -81,5 +81,5 @@ After setup 8: label every part (drawer number, side, inside face), then groove 
 
 ## Left over
 
-- Offcut: 33 × 1220.
-- Sheet: **224 × 1220**, useful for later small parts.
+- Offcut: 27 × 1220.
+- Sheet: **216 × 1220**, useful for later small parts.
