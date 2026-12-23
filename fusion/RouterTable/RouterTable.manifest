@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Plywood router table that hangs off the end of the Benchdogs ULTRA MFT Workstation, for a DeWalt D26200, with fence and dust hood. Builds it in a new document."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}

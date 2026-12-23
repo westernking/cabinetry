@@ -1,6 +1,6 @@
 # Kitchen cabinets project
 
-The design record is `base-cabinet-design.md`. Fusion 360 scripts are in `fusion/` (`Kitchen` models the whole run). Blum catalogue pages are in `blum/`. `index.html` is the cut list optimiser.
+The design record is `base-cabinet-design.md`. Fusion 360 scripts are in `fusion/` (`Kitchen` models the whole run). Blum catalogue pages are in `blum/`. `index.html` is the cut list optimiser. `router-table.md` and `fusion/RouterTable` are the router table for the MFT.
 
 ## Git: commit and push without asking
 
