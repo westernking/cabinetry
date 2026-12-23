@@ -147,6 +147,17 @@ FACE_H = round((CARCASS_H - 5 * FACE_GAP) / 4)    # whole mm; any spare goes und
                                                   # A double is two plus the gap
 T_FACE = 17             # assumed: same plywood as the carcass
 
+# --- Tongue-and-groove look and knobs (mm) ----------------------------------
+# Only in this script so far. The grooves are decided, but switched off until all
+# the kitchen components are modelled; set to True to put them back.
+GROOVED_FRONTS = False
+KNOBS = True
+BOARD_W = 70            # wanted width; each front gets the whole number of boards nearest to it
+FRONT_GROOVE_W = 3      # one saw kerf
+FRONT_GROOVE_DEPTH = 3
+KNOB_DOWN = 50          # centre below the top edge of the front
+KNOB_DIA, KNOB_STEM_DIA, KNOB_OUT = 25, 12, 30     # placeholder: ball on a stem
+
 # --- Drawer box (mm) --------------------------------------------------------
 BOX_L = 553             # box sides: 550 - 10 + box front (11.4) + shim (2), whole mm
 # The locking devices screw into the box front through a 2 mm oak shim, so the
@@ -206,6 +217,7 @@ CERAMIC = "White fireclay"
 WALL = "Wall"
 SLATE = "Black slate-effect tile"
 GROUT = "Medium grey grout"
+BRASS = "Brass"
 
 # Screen colours. Wevet No. 273 is an unofficial match (#ECEBE9), as Farrow & Ball
 # does not publish one. The wood and slate colours are only used if none of the library
@@ -221,11 +233,13 @@ FINISHES = {
     WALL: (205, 200, 190),
     SLATE: (45, 47, 50),
     GROUT: (140, 140, 138),
+    BRASS: (201, 164, 92),
 }
 LIBRARY_FINISHES = {    # the first one found is used
     PLYWOOD: ["Plywood - Maple veneer - Satin varnish"],
     SLATE: ["Slate - Black", "Slate - Cut - Black", "Slate - Flooring - Dark Grey"],
     OAK: ["Oak - Semigloss", "Oak", "White Oak - Natural", "Wood - oak finished semigloss"],
+    BRASS: ["Brass - Satin", "Brass - Polished", "Brass - Matte"],
 }
 
 PART_FINISHES = {
@@ -275,6 +289,7 @@ PART_FINISHES = {
     "Back Wall": WALL,
     "Floor Tiles": SLATE,
     "Floor Grout": GROUT,
+    "Knob": BRASS,
 }
 
 
@@ -514,6 +529,81 @@ def add_part(space, parent, parts, name, outline, d0, d1):
     return comp, body
 
 
+def front_boards(x0, x1):
+    """[left, right] of each board across a front, all the same width."""
+    pitch = BOARD_W + FRONT_GROOVE_W
+    count = max(1, round((x1 - x0 + FRONT_GROOVE_W) / pitch))
+    width = (x1 - x0 - (count - 1) * FRONT_GROOVE_W) / count
+    starts = [x0 + i * (width + FRONT_GROOVE_W) for i in range(count)]
+    return [(x, x + width) for x in starts]
+
+
+def build_knob(space, parent, parts, x, h):
+    """A ball knob on the front of a face, centred at (x, h). Returns its component."""
+    comp = new_component(parent, "Knob")
+    flat = comp.xYConstructionPlane if space.z_up else comp.xZConstructionPlane
+    plane_input = comp.constructionPlanes.createInput()
+    offset = dot(space.point(0, 0, h), flat.geometry.normal)
+    plane_input.setByOffset(flat, adsk.core.ValueInput.createByReal(offset))
+    plane = comp.constructionPlanes.add(plane_input)
+    plane.name = "Knob plane"
+    plane.isLightBulbOn = False
+    sketch = comp.sketches.add(plane)
+    sketch.name = "Knob"
+
+    def at(across, out):
+        return sketch.modelToSketchSpace(space.point(x + across, -T_FACE - out, h))
+
+    ball, stem = KNOB_DIA / 2, KNOB_STEM_DIA / 2
+    middle = KNOB_OUT - ball                            # centre of the ball
+    neck = middle - (ball ** 2 - stem ** 2) ** 0.5      # where the stem meets it
+    lines = sketch.sketchCurves.sketchLines
+    axis = lines.addByTwoPoints(at(0, 0), at(0, KNOB_OUT))
+    foot = lines.addByTwoPoints(axis.startSketchPoint, at(stem, 0))
+    side = lines.addByTwoPoints(foot.endSketchPoint, at(stem, neck))
+    sketch.sketchCurves.sketchArcs.addByThreePoints(
+        side.endSketchPoint, at(ball, middle), axis.endSketchPoint)
+
+    revolves = comp.features.revolveFeatures
+    inp = revolves.createInput(sketch.profiles.item(0), axis,
+                               adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+    inp.setAngleExtent(False, adsk.core.ValueInput.createByString("360 deg"))
+    feature = revolves.add(inp)
+    feature.name = "Knob"
+    sketch.isVisible = False
+    body = feature.bodies.item(0)
+    body.name = "Knob"
+    parts.append(("Knob", body))
+    return comp
+
+
+def add_front(space, parent, parts, name, outline, knob_boards=(1, -2)):
+    """A drawer face or door, with its grooves and knobs. Returns (component, body).
+
+    knob_boards says which boards carry a knob, counted like a Python list: the
+    default is the second board in from each end.
+    """
+    comp, body = add_part(space, parent, parts, name, outline, -T_FACE, 0)
+    xs, hs = [x for x, _ in outline], [h for _, h in outline]
+    boards = front_boards(min(xs), max(xs))
+    if GROOVED_FRONTS and len(boards) > 1:
+        sketch = comp.sketches.add(space.upright_plane(comp))
+        for (_, left), (right, _) in zip(boards, boards[1:]):
+            draw_outline(sketch, [sketch.modelToSketchSpace(space.point(x, 0, h))
+                                  for x, h in rect(left, right, min(hs), max(hs))])
+        extrude(comp, sketch, "Tongue-and-groove lines", space.point(0, -T_FACE, 0),
+                space.point(0, -T_FACE + FRONT_GROOVE_DEPTH, 0), body)
+    if KNOBS:
+        try:
+            centres = [sum(boards[i]) / 2 for i in knob_boards]
+            knob = build_knob(space, comp, parts, centres[0], max(hs) - KNOB_DOWN)
+            for x in centres[1:]:
+                comp.occurrences.addExistingComponent(knob, space.move(x=x - centres[0]))
+        except Exception as error:
+            NOTES.append(f"{name}: knobs could not be added ({error}).")
+    return comp, body
+
+
 def build_carcass(space, root, parts, W):
     carcass = new_component(root, "Cabinet Carcass")
     t = T_CARCASS
@@ -659,9 +749,8 @@ def build_cabinet(space, root, parts, W, drawers):
             faces.occurrences.addExistingComponent(comp, space.move(h=bottom - first))
         else:
             height = count * FACE_H + (count - 1) * FACE_GAP
-            comp, _ = add_part(space, faces, parts, f"{kind} Drawer Face",
-                               rect(SIDE_REVEAL, W - SIDE_REVEAL, bottom, bottom + height),
-                               -T_FACE, 0)
+            comp, _ = add_front(space, faces, parts, f"{kind} Drawer Face",
+                                rect(SIDE_REVEAL, W - SIDE_REVEAL, bottom, bottom + height))
             drawn_faces[kind] = (comp, bottom)
 
     build_legs(space, root, parts, W)
@@ -704,9 +793,9 @@ def build_dishwasher(space, comp, parts, cavity):
             rect(x0, x1, bottom, bottom + DISHWASHER_RECESS_H), 0, DISHWASHER_RECESS_D, body)
     front_h = 4 * FACE_H + 3 * FACE_GAP
     width = round(cavity + 2 * (SPACER_T - SIDE_REVEAL))      # whole mm, centred
-    add_part(space, comp, parts, "Dishwasher Front",
-             rect((cavity - width) / 2, (cavity + width) / 2, LEG_H + FACE_GAP,
-                   LEG_H + FACE_GAP + front_h), -T_FACE, 0)
+    add_front(space, comp, parts, "Dishwasher Front",
+              rect((cavity - width) / 2, (cavity + width) / 2, LEG_H + FACE_GAP,
+                   LEG_H + FACE_GAP + front_h))
 
 
 def cut_flutes(space, comp, body, centre, bottom, rim):
@@ -778,10 +867,11 @@ def build_sink_cabinet(space, comp, parts, W):
     doors = new_component(comp, "Sink Doors")
     door_h = top - FACE_GAP
     middle = W / 2
-    add_part(space, doors, parts, "Sink Left Door",
-             rect(SIDE_REVEAL, middle - FACE_GAP / 2, FACE_GAP, door_h), -T_FACE, 0)
-    add_part(space, doors, parts, "Sink Right Door",
-             rect(middle + FACE_GAP / 2, W - SIDE_REVEAL, FACE_GAP, door_h), -T_FACE, 0)
+    # One knob each, on the board next to the other door
+    add_front(space, doors, parts, "Sink Left Door",
+              rect(SIDE_REVEAL, middle - FACE_GAP / 2, FACE_GAP, door_h), knob_boards=(-1,))
+    add_front(space, doors, parts, "Sink Right Door",
+              rect(middle + FACE_GAP / 2, W - SIDE_REVEAL, FACE_GAP, door_h), knob_boards=(0,))
 
     x0 = (W - SINK_W) / 2
     sink, body = add_part(space, comp, parts, "Belfast Sink",
@@ -830,8 +920,8 @@ def build_bin_cupboard(space, comp, parts, W):
             ("Top", rect(t, W - t, CARCASS_H - t, CARCASS_H))):
         add_part(space, carcass, parts, f"Bin Cupboard {name}", outline, 0, inside_d)
     add_part(space, carcass, parts, "Bin Cupboard Back", rect(0, W, 0, CARCASS_H), inside_d, BIN_D)
-    add_part(space, comp, parts, "Bin Cupboard Front",
-             rect(SIDE_REVEAL, W - SIDE_REVEAL, FACE_GAP, CARCASS_H - FACE_GAP), -T_FACE, 0)
+    add_front(space, comp, parts, "Bin Cupboard Front",
+              rect(SIDE_REVEAL, W - SIDE_REVEAL, FACE_GAP, CARCASS_H - FACE_GAP))
     build_legs(space, comp, parts, W, BIN_D)
 
 

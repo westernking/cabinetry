@@ -120,7 +120,7 @@ All single drawer faces are the same height, and the runners are evenly spaced, 
 | Double (bottom) | **356** | 4 |
 
 - Thickness 17 (assumed: same plywood as the carcass; to be confirmed).
-- Proposed: one pull per drawer, centred across the width, the same distance (50) down from the top edge on every face. Fix each face with four screws from inside the box front, through oversized holes for adjustment.
+- **Two knobs per drawer face** (chosen 2026-12-21; knob itself not yet chosen), on the second board in from each end (108.6 from each edge of a 584 face), centred 50 down from the top edge on every face. Not one central pull: with 8 boards a groove runs down the middle. Fix each face with four screws from inside the box front, through oversized holes for adjustment.
 
 ### Runners
 | Runner | Bottom edge above base (= spacer height) | Screw line above base | Screw line from bottom edge of side |
@@ -248,6 +248,21 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
 - No shared partitions: every cabinet has its own sides, so no hinges on both faces of one panel.
 - Hinge side: Blum specifies a minimum gap (door thickness / overlay / cup boring distance) to avoid binding; see the hinge section below.
 
+### Tongue-and-groove look (decided 2026-12-21)
+Vertical grooves cut with the saw kerf in every drawer face and door: 3 wide × 3 deep, whole boards of equal width across each front.
+
+| Front | Width | Boards | Board width | Knobs |
+|---|---|---|---|---|
+| Drawer faces | 584 | 8 | 70.4 | 2, second board in from each end |
+| Sink doors (each) | 290 | 4 | 70.25 | 1, on the board next to the other door |
+| Dishwasher | 607 | 8 | 73.25 | 2, as the drawer faces |
+| Bin cupboard | 434 | 6 | 69.8 | 2 if pull-out, 1 if hinged |
+
+- Groove one tall panel per cabinet, then crosscut it into faces, so the lines run through the stack.
+- The first groove is about 70 in, clear of the hinge cups (about 40 in).
+- Knob screws: at 50 down, the sink door knobs are in front of the sink's front rail, and the dishwasher door's screws are in front of the machine. Countersink the screw heads into the back of the doors, or move the sink knobs at least 80 down.
+- In `fusion/Kitchen`: `GROOVED_FRONTS` (**off for now**, until all the kitchen components are modelled) and `KNOBS` (on; 25 ball knobs as placeholders). Not yet in the separate cabinet scripts.
+
 ### Hinge: Blum CLIP top BLUMOTION 110°, overlay, screw-on boss: **71B3550**
 Source: Blum catalogue 2027/2028, pp. 70–71 (`blum/page0074.pdf`, `page0075.pdf`).
 - Mounting plates sold separately (catalogue p. 144, not yet in `blum/`).
@@ -275,3 +290,5 @@ Also raised and still open: keeping cabinet widths uniform across the run. Appro
 - [ ] Choose the pulls and confirm their position; confirm face thickness
 - [ ] Fronts: cut from the same plywood, or bought in?
 - [ ] Fusion: model the sink cabinet
+- [ ] Fusion: switch the grooves back on once all components are modelled, and add grooves and knobs to the separate cabinet scripts
+- [ ] Choose the knobs (size, finish), then replace the placeholders
