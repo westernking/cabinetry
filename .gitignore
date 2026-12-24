@@ -1,2 +1,3 @@
 # Editor settings Fusion 360 creates next to each script
 fusion/*/.vscode/
+.DS_Store
