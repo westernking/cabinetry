@@ -116,6 +116,19 @@ BOWL_RIM_R = 4          # inside top edge
 NOTCH_BEHIND = 5        # sides are cut down to this far behind the sink
 RAIL_FACE = 80          # height of the rails and bearers under the sink
 
+# --- Joining carcasses side to side (mm) ------------------------------------
+# Clearance holes in the side the screw goes in from, so the head pulls the two
+# sides tight. SPAX 4 x 30 between two 17 sides; 4 x 25 from an 11.4 spacer.
+# (depth from the front edge, height from the bottom of the side). Heights miss the
+# runner screws in a drawer cabinet (55, 230, 405, 580 up, 32 to 306 back).
+CONNECTOR_DIA = 4.5
+CONNECTORS = {
+    "bin": [(30, h) for h in (25, 142, 318, 492, 660)] + [(380, h) for h in (25, 318, 660)],
+    "drawers": [(30, h) for h in (25, 142, 318, 492, 660)] + [(550, h) for h in (25, 318, 660)],
+    # The sink cabinet side is cut down at the front; the bearer and rail fill 423-503
+    "sink": [(30, h) for h in (25, 142, 318)] + [(550, h) for h in (25, 318, 492, 660)],
+}
+
 # --- Carcass (mm) -----------------------------------------------------------
 CARCASS_H = 725
 SILICONE = 2            # joint between the sink rim and the worktop
@@ -839,8 +852,11 @@ def cut_flutes(space, comp, body, centre, bottom, rim):
         sketch.isVisible = False
 
 
-def build_sink_cabinet(space, comp, parts, W):
-    """The sink sits on top of the sides, which are cut down at the front for it."""
+def build_sink_cabinet(space, comp, parts, W, joined=()):
+    """The sink sits on top of the sides, which are cut down at the front for it.
+
+    joined: "Left" and/or "Right", the sides screwed to a drawer cabinet next to it.
+    """
     t = T_CARCASS
     top = SINK_BASE
     sink_back = SINK_D - SINK_FRONT
@@ -850,6 +866,9 @@ def build_sink_cabinet(space, comp, parts, W):
                                rect(x, x + t, 0, CARCASS_H), 0, CARCASS_D)
         section(space, panel, "Cutout for sink", rect(x, x + t, top, CARCASS_H),
                 0, sink_back + NOTCH_BEHIND, body)
+        if side in joined:
+            holes_from_side(space, panel, "Holes for connector screws", CONNECTORS["sink"],
+                            CONNECTOR_DIA, x, x + t, body)
     add_part(space, carcass, parts, "Sink Cabinet Base", rect(t, W - t, 0, t), 0, CARCASS_D)
     add_part(space, carcass, parts, "Sink Cabinet Back",
              rect(0, W, 0, CARCASS_H), CARCASS_D, CARCASS_D + T_BACK)
@@ -909,13 +928,20 @@ def build_sink_cabinet(space, comp, parts, W):
     build_legs(space, comp, parts, W)
 
 
-def build_bin_cupboard(space, comp, parts, W):
-    """A shallow carcass fixed through its back to the chimney breast."""
+def build_bin_cupboard(space, comp, parts, W, joined=()):
+    """A shallow carcass fixed through its back to the chimney breast.
+
+    joined: "Left" and/or "Right", the sides screwed to a drawer cabinet next to it.
+    """
     t, inside_d = T_CARCASS, BIN_D - T_BACK
     carcass = new_component(comp, "Bin Cupboard Carcass")
+    for side, x in (("Left", 0), ("Right", W - t)):
+        panel, body = add_part(space, carcass, parts, f"Bin Cupboard {side} Side",
+                               rect(x, x + t, 0, CARCASS_H), 0, inside_d)
+        if side in joined:
+            holes_from_side(space, panel, "Holes for connector screws", CONNECTORS["bin"],
+                            CONNECTOR_DIA, x, x + t, body)
     for name, outline in (
-            ("Left Side", rect(0, t, 0, CARCASS_H)),
-            ("Right Side", rect(W - t, W, 0, CARCASS_H)),
             ("Base", rect(t, W - t, 0, t)),
             ("Top", rect(t, W - t, CARCASS_H - t, CARCASS_H))):
         add_part(space, carcass, parts, f"Bin Cupboard {name}", outline, 0, inside_d)
@@ -1028,27 +1054,39 @@ def build_run(space, root, parts):
     placed = []
     drawn = {}
     right = 0
-    for kind, value in RUN:
+    for i, (kind, value) in enumerate(RUN):
         width = CABINET_W if kind == "cabinet" else value
         left = right - width
         name = {"cabinet": f"{value} Drawer Cabinet", "washing machine": "Washing Machine",
                 "dishwasher": "Dishwasher", "spacer": "Dishwasher Spacer", "sink": "Sink Cabinet",
                 "bin": "Bin Cupboard"}[kind]
-        if (kind, value) in drawn:
-            comp, first = drawn[(kind, value)]
+        # What stands either side; RUN goes from right to left
+        neighbours = {"Right": RUN[i - 1][0] if i > 0 else None,
+                      "Left": RUN[i + 1][0] if i + 1 < len(RUN) else None}
+        joined = tuple(side for side, n in neighbours.items() if n == "cabinet")
+        key = (kind, value, tuple(sorted(neighbours.items(), key=lambda kv: kv[0])))
+        if key in drawn:
+            comp, first = drawn[key]
             root.occurrences.addExistingComponent(comp, space.move(x=left - first))
         else:
             comp = new_component(root, name)
-            drawn[(kind, value)] = (comp, left)
+            drawn[key] = (comp, left)
             if kind == "cabinet":
                 build_cabinet(space.shifted(left, LEG_H), comp, parts, width, value)
             elif kind == "sink":
-                build_sink_cabinet(space.shifted(left, LEG_H), comp, parts, width)
+                build_sink_cabinet(space.shifted(left, LEG_H), comp, parts, width, joined)
             elif kind == "bin":
-                build_bin_cupboard(space.shifted(left, LEG_H), comp, parts, width)
+                build_bin_cupboard(space.shifted(left, LEG_H), comp, parts, width, joined)
             elif kind == "spacer":
-                add_part(space.shifted(left, LEG_H), comp, parts, "Dishwasher Spacer",
-                         rect(0, width, 0, CARCASS_H), 0, CARCASS_D)
+                shifted = space.shifted(left, LEG_H)
+                spacer, body = add_part(shifted, comp, parts, "Dishwasher Spacer",
+                                        rect(0, width, 0, CARCASS_H), 0, CARCASS_D)
+                # Screwed from the spacer side into the cabinet next to it
+                fixed_to = "sink" if "sink" in neighbours.values() else (
+                    "drawers" if joined else None)
+                if fixed_to:
+                    holes_from_side(shifted, spacer, "Holes for connector screws",
+                                    CONNECTORS[fixed_to], CONNECTOR_DIA, 0, width, body)
             elif kind == "dishwasher":
                 build_dishwasher(space.shifted(left, 0), comp, parts, width)
             else:

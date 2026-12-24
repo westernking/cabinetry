@@ -242,6 +242,23 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
   - Fit the dishwasher's moisture strip under the worktop.
 - Dishwasher details: see the Lamona LAM8607 above.
 
+### Joining carcasses side to side (decided 2026-12-24)
+SPAX TX flat-head self-drilling cabinet connector screws, **4 × 30** (Screwfix 878VA), between two 17 sides: they reach 13 into the far side, leaving 4. **4 × 25** from an 11.4 spacer into a cabinet side (13.6 into the 17).
+- Drill a **4.5 clearance hole** through the side the screw goes in from, so the head pulls the sides tight and closes any bow. Clamp the front edges flush first.
+- Screw from inside the sink cabinet and the bin cupboard, and from the spacers: no heads among the drawer runners.
+- Heights miss the runner screws in the drawer cabinets (55, 230, 405, 580 up; 32 to 306 back).
+
+Positions: (back from the front edge, up from the bottom of the side).
+
+| Joint | Front column | Rear column | Screws |
+|---|---|---|---|
+| Bin cupboard → 4-drawer | 30: 25, 142, 318, 492, 660 | 380: 25, 318, 660 | 8 × 4 × 30 |
+| Sink cabinet → 4-drawer | 30: 25, 142, 318 (side cut down; bearer and rail fill 423–503) | 550: 25, 318, 492, 660 | 7 × 4 × 30 |
+| Spacer → 3-drawer | 30: 25, 142, 318, 492, 660 | 550: 25, 318, 660 | 8 × 4 × 25 |
+| Spacer → sink cabinet | 30: 25, 142, 318 | 550: 25, 318, 492, 660 | 7 × 4 × 25 |
+
+In `fusion/Kitchen` these are `CONNECTORS`; the holes are placed from the neighbours in `RUN`.
+
 ## Fronts and doors (working assumptions)
 - 8 mm reveal at each side → overlay 17 − 8 = **9** per side; front width = cabinet width − 16.
 - Sink cabinet (600): pair of doors, (600 − 8 − 8 − 4) / 2 = **290** wide each, 503 − 4 − 4 = **495** high (4 gap under the sink).
