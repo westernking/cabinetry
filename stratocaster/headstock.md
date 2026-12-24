@@ -58,7 +58,13 @@ This is the whole neck and headstock routed from flat maple, before anything els
 | Heel end | an R127 arc, with R6.35 corners |
 | Smallest board for the blank | 92 wide (set by the headstock) × 660 long × 20 |
 
-The heel-to-nut length comes from Plan-01. Check it against the body you build, because it
-sets where the bridge has to go. The headstock is not thinned and there is no truss rod
+The heel-to-nut length comes from Plan-01. It is 18 7/16", the length usually quoted for
+21-fret Strat necks (18 3/8" is also common). Checked against the '62 body drawing (2026-12-24):
+- The bridge screw line is 6.813" from the end of the neck pocket.
+- So the 25.5" scale point falls 25.5 − 18.4375 − 6.813 = 0.25" behind the screw line.
+- The 21st fret is 455.2 from the nut, which leaves 13 mm of neck beyond it.
+
+Fit the neck before drilling the bridge holes. Then set the bridge from the real nut:
+the high E saddle must be able to reach 25.5" from the nut, with travel left behind it for intonation. The headstock is not thinned and there is no truss rod
 channel yet. The model shows the tuner and string tree centres as marking-out points, and
 the back carve line on the back.
