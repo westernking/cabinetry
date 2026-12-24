@@ -65,6 +65,7 @@ The heel-to-nut length comes from Plan-01. It is 18 7/16", the length usually qu
 - The 21st fret is 455.2 from the nut, which leaves 13 mm of neck beyond it.
 
 Fit the neck before drilling the bridge holes. Then set the bridge from the real nut:
-the high E saddle must be able to reach 25.5" from the nut, with travel left behind it for intonation. The headstock is not thinned and there is no truss rod
-channel yet. The model shows the tuner and string tree centres as marking-out points, and
-the back carve line on the back.
+the high E saddle must be able to reach 25.5" from the nut, with travel left behind it for intonation.
+
+The headstock is not thinned and there is no truss rod channel yet. The model shows the
+tuner and string tree centres as marking-out points, and the back carve line on the back.
