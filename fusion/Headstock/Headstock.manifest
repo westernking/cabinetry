@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Stratocaster headstock, '62 / 60s outline traced from the Fender headstock drawings, with tuner holes, string tree, nut and the end of the neck and fingerboard. Builds it in a new document."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
