@@ -98,6 +98,15 @@ LOWER_DEPTHS = [10, 19, 28, 37]
 REAR_HOLE_DEPTH = 329                       # optional extra screw, at LOWER_HEIGHT
 CABINET_PROFILE = (2, 367)                  # start and end of the fixed part
 FLANGE_T, FLANGE_H = 2, 49
+
+# --- Connector screws to the neighbouring carcass (mm) -----------------------
+# SPAX 4 x 30 flat-head cabinet connectors (4 x 25 into an 11.4 spacer), driven from
+# inside this cabinet through clearance holes, so the heads pull the sides tight.
+# One in each gap between a runner's flange and the next runner (or the top), centred.
+CONNECTOR_DIA = 4.5     # clearance for the 4 mm screw
+CONNECTOR_IN = 50       # from the front edge of the side
+CONNECTOR_HEIGHTS = [T_CARCASS + (low + FLANGE_H + high) / 2     # from the bottom of the side
+                     for low, high in zip(RUNNERS, RUNNERS[1:] + [CARCASS_H - 2 * T_CARCASS])]
 FOOT_H = 3.5
 RAIL_IN, RAIL_OUT, RAIL_H = 22, 54, 14.5
 DRAWER_IN, DRAWER_OUT = 22.5, 51
@@ -325,14 +334,21 @@ def build_carcass(space, root, parts, W):
 
     # Every side gets the screw holes for all four runner positions
     pilots = [(RUNNER_SETBACK + d, t + runner + SCREW_HEIGHT) for runner in RUNNERS for d in SCREW_DEPTHS]
+    # Both sides, as the neighbours aren't known here. Next to the sink cabinet,
+    # leave out the top screw: that side is cut away there and the sink is behind it.
+    connectors = [(CONNECTOR_IN, h) for h in CONNECTOR_HEIGHTS]
     comp, body = add_part(space, carcass, parts, "Cabinet Left Side",
                           rect(0, t, 0, CARCASS_H), 0, CARCASS_D)
     holes_from_side(space, comp, "Pilot holes for runner screws", pilots, PILOT_DIA,
                     t - PILOT_DEPTH, t, body)
+    holes_from_side(space, comp, "Holes for connector screws", connectors, CONNECTOR_DIA,
+                    0, t, body)
     comp, body = add_part(space, carcass, parts, "Cabinet Right Side",
                           rect(W - t, W, 0, CARCASS_H), 0, CARCASS_D)
     holes_from_side(space, comp, "Pilot holes for runner screws", pilots, PILOT_DIA,
                     W - t, W - t + PILOT_DEPTH, body)
+    holes_from_side(space, comp, "Holes for connector screws", connectors, CONNECTOR_DIA,
+                    W - t, W, body)
 
     add_part(space, carcass, parts, "Cabinet Base", rect(t, W - t, 0, t), 0, CARCASS_D)
     add_part(space, carcass, parts, "Cabinet Top",

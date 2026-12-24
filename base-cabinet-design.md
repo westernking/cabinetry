@@ -243,21 +243,19 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
 - Dishwasher details: see the Lamona LAM8607 above.
 
 ### Joining carcasses side to side (decided 2026-12-24)
-SPAX TX flat-head self-drilling cabinet connector screws, **4 × 30** (Screwfix 878VA), between two 17 sides: they reach 13 into the far side, leaving 4. **4 × 25** from an 11.4 spacer into a cabinet side (13.6 into the 17).
-- Drill a **4.5 clearance hole** through the side the screw goes in from, so the head pulls the sides tight and closes any bow. Clamp the front edges flush first.
-- Screw from inside the sink cabinet and the bin cupboard, and from the spacers: no heads among the drawer runners.
-- Heights miss the runner screws in the drawer cabinets (55, 230, 405, 580 up; 32 to 306 back).
+SPAX TX flat-head self-drilling cabinet connector screws (Screwfix 878VA), **driven from inside the drawer cabinets**, heads on the inside face of the side between the runners.
+- **4 × 30** into a 17 carcass side (13 into it, leaving 4). **4 × 25** into an 11.4 dishwasher spacer (8 into it, leaving 3.4): a 30 would come through into the dishwasher cavity.
+- Drill a **4.5 clearance hole** through the drawer cabinet side, so the head pulls the sides tight and closes any bow. Clamp the front edges flush first.
+- **50 back from the front edge.** One screw centred in each gap between a runner's flange (49 high) and the next runner or the carcass top: **129, 304, 479 and 649.5** up from the bottom of the side. They clear the runner flanges and are 69.5 or more from the runner screw lines.
 
-Positions: (back from the front edge, up from the bottom of the side).
+| Joint | Screws |
+|---|---|
+| 4-drawer → bin cupboard | 4 × 4 × 30: 129, 304, 479, 649.5 |
+| 4-drawer → sink cabinet | 3 × 4 × 30: 129, 304, 479. **No screw at 649.5**: the sink cabinet side is cut away above 503 and the sink is right behind it |
+| 3-drawer → dishwasher spacer | 4 × 4 × 25: 129, 304, 479, 649.5 |
+| 3-drawer, washing machine side | none |
 
-| Joint | Front column | Rear column | Screws |
-|---|---|---|---|
-| Bin cupboard → 4-drawer | 30: 25, 142, 318, 492, 660 | 380: 25, 318, 660 | 8 × 4 × 30 |
-| Sink cabinet → 4-drawer | 30: 25, 142, 318 (side cut down; bearer and rail fill 423–503) | 550: 25, 318, 492, 660 | 7 × 4 × 30 |
-| Spacer → 3-drawer | 30: 25, 142, 318, 492, 660 | 550: 25, 318, 660 | 8 × 4 × 25 |
-| Spacer → sink cabinet | 30: 25, 142, 318 | 550: 25, 318, 492, 660 | 7 × 4 × 25 |
-
-In `fusion/Kitchen` these are `CONNECTORS`; the holes are placed from the neighbours in `RUN`.
+The separate cabinet scripts drill all four holes in both sides, as they don't know the neighbours; `fusion/Kitchen` drills only the sides with a carcass or spacer next to them (from `RUN`) and leaves out the top hole next to the sink. Settings: `CONNECTOR_IN`, `CONNECTOR_HEIGHTS`.
 
 ## Fronts and doors (working assumptions)
 - 8 mm reveal at each side → overlay 17 − 8 = **9** per side; front width = cabinet width − 16.

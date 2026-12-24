@@ -116,19 +116,6 @@ BOWL_RIM_R = 4          # inside top edge
 NOTCH_BEHIND = 5        # sides are cut down to this far behind the sink
 RAIL_FACE = 80          # height of the rails and bearers under the sink
 
-# --- Joining carcasses side to side (mm) ------------------------------------
-# Clearance holes in the side the screw goes in from, so the head pulls the two
-# sides tight. SPAX 4 x 30 between two 17 sides; 4 x 25 from an 11.4 spacer.
-# (depth from the front edge, height from the bottom of the side). Heights miss the
-# runner screws in a drawer cabinet (55, 230, 405, 580 up, 32 to 306 back).
-CONNECTOR_DIA = 4.5
-CONNECTORS = {
-    "bin": [(30, h) for h in (25, 142, 318, 492, 660)] + [(380, h) for h in (25, 318, 660)],
-    "drawers": [(30, h) for h in (25, 142, 318, 492, 660)] + [(550, h) for h in (25, 318, 660)],
-    # The sink cabinet side is cut down at the front; the bearer and rail fill 423-503
-    "sink": [(30, h) for h in (25, 142, 318)] + [(550, h) for h in (25, 318, 492, 660)],
-}
-
 # --- Carcass (mm) -----------------------------------------------------------
 CARCASS_H = 725
 SILICONE = 2            # joint between the sink rim and the worktop
@@ -204,6 +191,15 @@ LOWER_DEPTHS = [10, 19, 28, 37]
 REAR_HOLE_DEPTH = 329                       # optional extra screw, at LOWER_HEIGHT
 CABINET_PROFILE = (2, 367)                  # start and end of the fixed part
 FLANGE_T, FLANGE_H = 2, 49
+
+# --- Connector screws to the neighbouring carcass (mm) -----------------------
+# SPAX 4 x 30 flat-head cabinet connectors (4 x 25 into an 11.4 spacer), driven from
+# inside this cabinet through clearance holes, so the heads pull the sides tight.
+# Only on sides with a carcass or spacer next to them, from RUN. One in each gap between a runner's flange and the next runner (or the top), centred.
+CONNECTOR_DIA = 4.5     # clearance for the 4 mm screw
+CONNECTOR_IN = 50       # from the front edge of the side
+CONNECTOR_HEIGHTS = [T_CARCASS + (low + FLANGE_H + high) / 2     # from the bottom of the side
+                     for low, high in zip(RUNNERS, RUNNERS[1:] + [CARCASS_H - 2 * T_CARCASS])]
 FOOT_H = 3.5
 RAIL_IN, RAIL_OUT, RAIL_H = 22, 54, 14.5
 DRAWER_IN, DRAWER_OUT = 22.5, 51
@@ -617,9 +613,24 @@ def add_front(space, parent, parts, name, outline, knob_boards=(1, -2)):
     return comp, body
 
 
-def build_carcass(space, root, parts, W):
+def connectors_for(neighbour):
+    """(depth, height) of the connector screws on a side, for what stands next to it."""
+    if neighbour not in ("sink", "bin", "spacer", "cabinet"):
+        return []           # nothing to fix to: a wall, an appliance or the end of the run
+    heights = CONNECTOR_HEIGHTS
+    if neighbour == "sink":     # the sink cabinet side is cut away above SINK_BASE
+        heights = [h for h in heights if h < SINK_BASE - 10]
+    return [(CONNECTOR_IN, h) for h in heights]
+
+
+def build_carcass(space, root, parts, W, neighbours=None):
+    """neighbours: {"Left": kind, "Right": kind} of the units either side, from RUN."""
     carcass = new_component(root, "Cabinet Carcass")
     t = T_CARCASS
+    neighbours = neighbours or {}
+    # Two drawer cabinets side by side: screw from the left one only
+    if neighbours.get("Right") == "cabinet":
+        neighbours = {**neighbours, "Right": None}
 
     # Every side gets the screw holes for all four runner positions
     pilots = [(RUNNER_SETBACK + d, t + runner + SCREW_HEIGHT) for runner in RUNNERS for d in SCREW_DEPTHS]
@@ -627,10 +638,16 @@ def build_carcass(space, root, parts, W):
                           rect(0, t, 0, CARCASS_H), 0, CARCASS_D)
     holes_from_side(space, comp, "Pilot holes for runner screws", pilots, PILOT_DIA,
                     t - PILOT_DEPTH, t, body)
+    if connectors_for(neighbours.get("Left")):
+        holes_from_side(space, comp, "Holes for connector screws",
+                        connectors_for(neighbours.get("Left")), CONNECTOR_DIA, 0, t, body)
     comp, body = add_part(space, carcass, parts, "Cabinet Right Side",
                           rect(W - t, W, 0, CARCASS_H), 0, CARCASS_D)
     holes_from_side(space, comp, "Pilot holes for runner screws", pilots, PILOT_DIA,
                     W - t, W - t + PILOT_DEPTH, body)
+    if connectors_for(neighbours.get("Right")):
+        holes_from_side(space, comp, "Holes for connector screws",
+                        connectors_for(neighbours.get("Right")), CONNECTOR_DIA, W - t, W, body)
 
     add_part(space, carcass, parts, "Cabinet Base", rect(t, W - t, 0, t), 0, CARCASS_D)
     add_part(space, carcass, parts, "Cabinet Top",
@@ -727,11 +744,11 @@ def build_runner(space, root, parts, side):
     return comp
 
 
-def build_cabinet(space, root, parts, W, drawers):
+def build_cabinet(space, root, parts, W, drawers, neighbours=None):
     """Build a drawer cabinet from its bottom left front corner, inside root."""
     inside = W - 2 * T_CARCASS
     layout = LAYOUTS[drawers]
-    build_carcass(space, root, parts, W)
+    build_carcass(space, root, parts, W, neighbours)
 
     # Draw each different part once, in the lowest position that uses it, then
     # place copies straight above it for the other drawers.
@@ -852,11 +869,8 @@ def cut_flutes(space, comp, body, centre, bottom, rim):
         sketch.isVisible = False
 
 
-def build_sink_cabinet(space, comp, parts, W, joined=()):
-    """The sink sits on top of the sides, which are cut down at the front for it.
-
-    joined: "Left" and/or "Right", the sides screwed to a drawer cabinet next to it.
-    """
+def build_sink_cabinet(space, comp, parts, W):
+    """The sink sits on top of the sides, which are cut down at the front for it."""
     t = T_CARCASS
     top = SINK_BASE
     sink_back = SINK_D - SINK_FRONT
@@ -866,9 +880,6 @@ def build_sink_cabinet(space, comp, parts, W, joined=()):
                                rect(x, x + t, 0, CARCASS_H), 0, CARCASS_D)
         section(space, panel, "Cutout for sink", rect(x, x + t, top, CARCASS_H),
                 0, sink_back + NOTCH_BEHIND, body)
-        if side in joined:
-            holes_from_side(space, panel, "Holes for connector screws", CONNECTORS["sink"],
-                            CONNECTOR_DIA, x, x + t, body)
     add_part(space, carcass, parts, "Sink Cabinet Base", rect(t, W - t, 0, t), 0, CARCASS_D)
     add_part(space, carcass, parts, "Sink Cabinet Back",
              rect(0, W, 0, CARCASS_H), CARCASS_D, CARCASS_D + T_BACK)
@@ -928,20 +939,13 @@ def build_sink_cabinet(space, comp, parts, W, joined=()):
     build_legs(space, comp, parts, W)
 
 
-def build_bin_cupboard(space, comp, parts, W, joined=()):
-    """A shallow carcass fixed through its back to the chimney breast.
-
-    joined: "Left" and/or "Right", the sides screwed to a drawer cabinet next to it.
-    """
+def build_bin_cupboard(space, comp, parts, W):
+    """A shallow carcass fixed through its back to the chimney breast."""
     t, inside_d = T_CARCASS, BIN_D - T_BACK
     carcass = new_component(comp, "Bin Cupboard Carcass")
-    for side, x in (("Left", 0), ("Right", W - t)):
-        panel, body = add_part(space, carcass, parts, f"Bin Cupboard {side} Side",
-                               rect(x, x + t, 0, CARCASS_H), 0, inside_d)
-        if side in joined:
-            holes_from_side(space, panel, "Holes for connector screws", CONNECTORS["bin"],
-                            CONNECTOR_DIA, x, x + t, body)
     for name, outline in (
+            ("Left Side", rect(0, t, 0, CARCASS_H)),
+            ("Right Side", rect(W - t, W, 0, CARCASS_H)),
             ("Base", rect(t, W - t, 0, t)),
             ("Top", rect(t, W - t, CARCASS_H - t, CARCASS_H))):
         add_part(space, carcass, parts, f"Bin Cupboard {name}", outline, 0, inside_d)
@@ -1060,11 +1064,10 @@ def build_run(space, root, parts):
         name = {"cabinet": f"{value} Drawer Cabinet", "washing machine": "Washing Machine",
                 "dishwasher": "Dishwasher", "spacer": "Dishwasher Spacer", "sink": "Sink Cabinet",
                 "bin": "Bin Cupboard"}[kind]
-        # What stands either side; RUN goes from right to left
+        # What stands either side (RUN goes from right to left): sets the connector screws
         neighbours = {"Right": RUN[i - 1][0] if i > 0 else None,
                       "Left": RUN[i + 1][0] if i + 1 < len(RUN) else None}
-        joined = tuple(side for side, n in neighbours.items() if n == "cabinet")
-        key = (kind, value, tuple(sorted(neighbours.items(), key=lambda kv: kv[0])))
+        key = (kind, value) if kind != "cabinet" else (kind, value, tuple(sorted(neighbours.items())))
         if key in drawn:
             comp, first = drawn[key]
             root.occurrences.addExistingComponent(comp, space.move(x=left - first))
@@ -1072,21 +1075,14 @@ def build_run(space, root, parts):
             comp = new_component(root, name)
             drawn[key] = (comp, left)
             if kind == "cabinet":
-                build_cabinet(space.shifted(left, LEG_H), comp, parts, width, value)
+                build_cabinet(space.shifted(left, LEG_H), comp, parts, width, value, neighbours)
             elif kind == "sink":
-                build_sink_cabinet(space.shifted(left, LEG_H), comp, parts, width, joined)
+                build_sink_cabinet(space.shifted(left, LEG_H), comp, parts, width)
             elif kind == "bin":
-                build_bin_cupboard(space.shifted(left, LEG_H), comp, parts, width, joined)
+                build_bin_cupboard(space.shifted(left, LEG_H), comp, parts, width)
             elif kind == "spacer":
-                shifted = space.shifted(left, LEG_H)
-                spacer, body = add_part(shifted, comp, parts, "Dishwasher Spacer",
-                                        rect(0, width, 0, CARCASS_H), 0, CARCASS_D)
-                # Screwed from the spacer side into the cabinet next to it
-                fixed_to = "sink" if "sink" in neighbours.values() else (
-                    "drawers" if joined else None)
-                if fixed_to:
-                    holes_from_side(shifted, spacer, "Holes for connector screws",
-                                    CONNECTORS[fixed_to], CONNECTOR_DIA, 0, width, body)
+                add_part(space.shifted(left, LEG_H), comp, parts, "Dishwasher Spacer",
+                         rect(0, width, 0, CARCASS_H), 0, CARCASS_D)
             elif kind == "dishwasher":
                 build_dishwasher(space.shifted(left, 0), comp, parts, width)
             else:
