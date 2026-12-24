@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Stratocaster neck blank: the whole neck and '62 headstock outline routed from flat maple, full thickness, with marking-out sketches. Builds it in a new document."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}

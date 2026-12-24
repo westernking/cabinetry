@@ -43,3 +43,22 @@ top edge.
 - **Back carve line:** the red '62 curve on page 8, shown as a sketch on the back of the model.
   It is where the carved neck meets the flat back of the headstock. It comes nearest the nut
   on the centreline, at 8.5, and runs out to both edges at about 30 to 50 from the nut.
+
+## Neck blank (`fusion/NeckBlank`)
+
+This is the whole neck and headstock routed from flat maple, before anything else is done.
+
+| | mm |
+|---|---|
+| Stock thickness | 20 (measure your board) |
+| Overall length | 654.1 (468.3 heel end to nut, 185.8 nut to tip) |
+| Width at the nut | 41.9 (1.650") |
+| Width at the heel | 55.6 (2.1875"), to fit the '62 neck pocket of 2.1875–2.200" |
+| Width at the 12th fret | 51.4 |
+| Heel end | an R127 arc, with R6.35 corners |
+| Smallest board for the blank | 92 wide (set by the headstock) × 660 long × 20 |
+
+The heel-to-nut length comes from Plan-01. Check it against the body you build, because it
+sets where the bridge has to go. The headstock is not thinned and there is no truss rod
+channel yet. The model shows the tuner and string tree centres as marking-out points, and
+the back carve line on the back.
