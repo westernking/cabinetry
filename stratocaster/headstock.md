@@ -67,5 +67,13 @@ The heel-to-nut length comes from Plan-01. It is 18 7/16", the length usually qu
 Fit the neck before drilling the bridge holes. Then set the bridge from the real nut:
 the high E saddle must be able to reach 25.5" from the nut, with travel left behind it for intonation.
 
+**Neck bolt pilot holes:** four holes, Ø3.5 × 16 deep, drilled into the heel from the back.
+They match the '62 body: rows 0.625" (15.9) and 2.625" (66.7) from the heel end, and 0.750"
+(19.05) each side of the centreline. That leaves 4 mm of solid wood under the face and about
+6 mm to the sides. With 1¾" screws through the 1⅛" of body under the pocket, a screw goes
+about 13 mm into the neck. Longer screws need deeper holes, and 16 is about the limit in
+20 mm stock. The safest way to drill is through the body's holes with the neck clamped in
+the pocket, so the holes line up exactly.
+
 The headstock is not thinned and there is no truss rod channel yet. The model shows the
 tuner and string tree centres as marking-out points, and the back carve line on the back.

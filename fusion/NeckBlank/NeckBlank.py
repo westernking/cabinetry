@@ -1,7 +1,8 @@
 """Fusion 360 script: the Stratocaster neck blank, routed to shape from maple.
 
 What is left after routing the outline of the whole neck and headstock from a flat
-board of maple: full thickness all over, square edges, nothing drilled or carved.
+board of maple: full thickness all over, square edges, nothing carved. Only the neck bolt pilot
+holes are drilled, in the heel from the back, to match the '62 body.
 The headstock is not thinned, there is no truss rod channel, and the back is flat.
 
 Headstock outline: the '62 / 60s shape traced from stratocaster/plans/Fenderheadstocks.pdf
@@ -36,6 +37,13 @@ NECK_TAPER = (HEEL_W - NUT_W) / 2 / NECK_L     # each side, per unit length
 HEEL_R = 127            # the heel end is an arc
 HEEL_CORNER_R = 6.35
 TIP_X = 7.313 * INCH
+
+# Neck bolt pilot holes in the heel, matching the '62 body: rows 0.625" and 2.625" from the
+# end of the neck pocket, 0.750" either side of the centreline (body holes 0.166" for #8 screws)
+BOLT_ROWS = (0.625 * INCH, 2.625 * INCH)        # from the heel end
+BOLT_ACROSS = 0.750 * INCH
+BOLT_PILOT = 3.5        # measure: pilot for #8 neck screws in hard maple (try it in scrap)
+BOLT_DEPTH = 16         # measure: into the heel from the back; leave the face side solid
 
 TUNER_FIRST = (1.650 * INCH, 0.80 * INCH)
 TUNER_STEP = (0.919 * INCH, -0.281 * INCH)
@@ -230,6 +238,10 @@ def end_near(arc, point):
     return a if a.geometry.distanceTo(point) < b.geometry.distanceTo(point) else b
 
 
+def bolt_centres():
+    return [(-NECK_L + row, side * BOLT_ACROSS) for row in BOLT_ROWS for side in (-1, 1)]
+
+
 def tuner_centres():
     (x0, d0), (dx, dd) = TUNER_FIRST, TUNER_STEP
     return [(x0 + i * dx, d0 + i * dd) for i in range(6)]
@@ -255,6 +267,14 @@ def build(space, root, parts):
     lines.addByTwoPoints(p, first)
     body = extrude(comp, sketch, "Neck blank", space.point(0, 0, -STOCK_T), space.point(0, 0, 0))
     parts.append((MAPLE, body))
+
+    # Neck bolt pilot holes, drilled into the heel from the back
+    bolts = comp.sketches.add(space.flat_plane(comp))
+    for x, d in bolt_centres():
+        bolts.sketchCurves.sketchCircles.addByCenterRadius(
+            bolts.modelToSketchSpace(space.point(x, d, 0)), BOLT_PILOT / 2 * MM)
+    extrude(comp, bolts, "Neck bolt pilot holes", space.point(0, 0, -STOCK_T - 1),
+            space.point(0, 0, -STOCK_T + BOLT_DEPTH), "cut", body)
 
     # Marking out on the face
     face = comp.sketches.add(space.flat_plane(comp))
@@ -321,7 +341,10 @@ def run(context):
             f"Neck blank built: {NECK_L + TIP_X:.1f} long ({NECK_L:g} heel to nut, "
             f"{TIP_X:.1f} nut to tip), {STOCK_T:g} thick.\n"
             f"Neck {NUT_W:.1f} wide at the nut, {2 * half_width(-NECK_L):.1f} at the heel. "
-            f"The headstock needs a board {35.9 + 56.0:.0f} wide." + problem,
+            f"The headstock needs a board {35.9 + 56.0:.0f} wide.\n\n"
+            f"Neck bolt pilots \u00d8{BOLT_PILOT:g} x {BOLT_DEPTH:g} deep, "
+            f"{BOLT_ROWS[0]:.1f} and {BOLT_ROWS[1]:.1f} from the heel end, "
+            f"{2 * BOLT_ACROSS:.1f} apart across." + problem,
             "Neck Blank")
     except Exception:
         if ui:
