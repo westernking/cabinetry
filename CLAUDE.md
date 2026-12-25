@@ -1,6 +1,6 @@
 # Kitchen cabinets project
 
-The design record is `base-cabinet-design.md`. Fusion 360 scripts are in `fusion/` (`Kitchen` models the whole run). Blum catalogue pages are in `blum/`. `index.html` is the cut list optimiser. `router-table.md` and `fusion/RouterTable` are the router table for the MFT. `stratocaster/`, `fusion/Headstock` and `fusion/NeckBlank` are the start of a scratch-built Strat-style guitar (downloaded plans are in `stratocaster/plans`).
+The design record is `base-cabinet-design.md`. Fusion 360 scripts are in `fusion/` (`Kitchen` models the whole run). Blum catalogue pages are in `blum/`. `index.html` is the cut list optimiser. `router-table.md` and `fusion/RouterTable` are the router table for the MFT. `stratocaster/`, `fusion/Headstock` and `fusion/NeckBlank` are the start of a scratch-built Strat-style guitar (downloaded plans are in `stratocaster/plans`). `pi-display/enclosure.md` and `fusion/PiDisplayEnclosure` are a 3D-printed wall enclosure for a Raspberry Pi Touch Display 2 with a Pi 5.
 
 ## Git: commit and push without asking
 
