@@ -130,7 +130,7 @@ All single drawer faces are the same height, and the runners are evenly spaced, 
 | 2 | 175 | 213 | 230 |
 | 1 (bottom) | 0 (on base) | 38 | 55 |
 
-Runner 4 must stay above the top edge of face 3 (540.75 from the bottom of the side), or it catches that face when opened; at 175 spacing its bottom edge is at 542. Runners are fitted into assembled carcasses, so no +1 mm on the bottom runner.
+Runner 4 must stay above the top edge of face 3 (540 from the bottom of the side), or it catches that face when opened; at 175 spacing its bottom edge is at 542. Runners are fitted into assembled carcasses, so no +1 mm on the bottom runner.
 
 ### Drawer boxes
 Stack per drawer, from the runner bottom edge up: 28.5 to the underside of the box bottom, then 11.4 bottom, so the top face of the bottom = runner + 39.9. The 14 skirt hangs down beside the runner, so the box bottom edge = runner + 14.5.

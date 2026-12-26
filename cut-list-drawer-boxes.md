@@ -20,7 +20,7 @@
 
 ## Method (decided 2026-12-22)
 
-- **Track saw, rough:** every part is cut **4 mm oversize in both directions**. Track saw kerf 2.5. The longest cut is 1220, inside the 1300 track limit.
+- **Track saw, rough:** every part is cut **4 mm oversize in width**; its length is the 560 strip, trimmed later (sides 7 over, bottoms 13, fronts and backs 36). Track saw kerf 2.5. The longest cut is 1220, inside the 1300 track limit.
 - **MFT, final:** every part is trimmed to its final size, about 2 mm off each edge.
 - **One batch per setting:** each stop is set once and every part of that size is cut before moving on.
 
@@ -57,6 +57,23 @@ Rough widths across each strip, in the order they come off from the straight ref
 │                │                │ 121 │  │ ↓       │ 321      │    │    │    │    │    │    │ │ ↓
 └────────────────┴────────────────┴─────┴──┘         └──────────┴────┴────┴────┴────┴────┴────┴─┘
 ```
+
+## Measure before the final cuts (checked 2026-12-26)
+
+The rough cuts (R2 to R6) are safe to make now. Two final sizes depend on the real parts:
+
+- **Fronts and backs (M10):** Blum allows the inside width of the box to be the cabinet's inside width − 42, **+0 / −1.5**. 524 is the very top of that for a 566 cabinet. Measure the inside of both cabinets at each runner height, front and back, and use the smallest:
+
+| Smallest inside width | Cut fronts and backs to |
+|---|---|
+| 565 to 566.4 | **523** |
+| 566.5 to 567.5 | **524** |
+| Anything else, or more than 1 between the smallest and largest | stop and work it out again |
+
+  The 534 bottoms suit both: 1 play each side at 524, 0.5 at 523.
+- **Backs (M4, M6):** 117 and 292 are for 11.4 ply. Measure this ply: back height = side height − 14 − ply thickness, to the nearest mm.
+
+Strips 5, 6 and 7 have only 5.5 to spare after the last saw cut, so don't take more than about 3 off to straighten the first edge.
 
 ## Order of work
 
