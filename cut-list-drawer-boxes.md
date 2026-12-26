@@ -62,14 +62,15 @@ Rough widths across each strip, in the order they come off from the straight ref
 
 The rough cuts (R2 to R6) are safe to make now. Two final sizes depend on the real parts:
 
-- **Fronts and backs (M10):** Blum allows the inside width of the box to be the cabinet's inside width − 42, **+0 / −1.5**. 524 is the very top of that for a 566 cabinet. Measure the inside of both cabinets at each runner height, front and back, and use the smallest:
+- **Fronts and backs (M10):** Blum allows the inside width of the box to be the cabinet's inside width − 42, **+0 / −1.5**. 524 is the very top of that for a 566 cabinet. Measure the inside of both cabinets at each runner height, front and back:
 
-| Smallest inside width | Cut fronts and backs to |
+| Every reading is between | Cut fronts and backs to |
 |---|---|
-| 565 to 566.4 | **523** |
-| 566.5 to 567.5 | **524** |
-| Anything else, or more than 1 between the smallest and largest | stop and work it out again |
+| 565 and 566.5 | **523** |
+| 566 and 567.5 | **524** |
+| Neither | stop and work it out again |
 
+  If both rows fit, use 523.
   The 534 bottoms suit both: 1 play each side at 524, 0.5 at 523.
 - **Backs (M4, M6):** 117 and 292 are for 11.4 ply. Measure this ply: back height = side height − 14 − ply thickness, to the nearest mm.
 
