@@ -62,6 +62,7 @@ CLEAR = 2.7             # space behind the tallest part of the Pi
 VENT_W, VENT_PITCH, VENT_SPAN = 2.2, 6, 100     # slots in the top and bottom walls
 VENT_Z = (14, 29)
 NOTCH_W, NOTCH_H = 14, 12   # cable notch in the bottom wall, at the back edge
+NOTCH_SHIFT = -18       # measured on the first print: the notch was 18 too far from the near end
 
 # --- Back cover --------------------------------------------------------------
 COVER_T = 3
@@ -90,7 +91,7 @@ FRAME_D = PI_TOP + CLEAR                    # frame depth; the cover's plate sta
 BACK = FRAME_D + COVER_T                    # the wall side of the cover
 BOSS_Z = LIP_T + BRACKET_FACE + GLASS_GAP
 PI_X0 = PI_HOLE_X[0] - 3.5                  # the Pi's GPIO end; its USB end is at +x
-NOTCH_X = PI_X0 + PI_USBC_AT                # the cable notch lines up with the USB-C socket
+NOTCH_X = PI_X0 + PI_USBC_AT + NOTCH_SHIFT  # the cable notch lines up with the USB-C socket
 SKIRT_L, SKIRT_W, SKIRT_R = CAV_L - 2 * SKIRT_FIT, CAV_W - 2 * SKIRT_FIT, CAV_R - SKIRT_FIT
 SKIRT_Z = FRAME_D - SKIRT_H
 SCREW_Z = FRAME_D - SKIRT_H / 2

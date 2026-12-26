@@ -54,6 +54,13 @@ Print the cover back face down. It needs no supports.
 4. Fix the cover with four **M3 × 8** self-tapping screws through the top and bottom walls
    into the skirt.
 
+## Changes after the first print (2026-12-26)
+
+- **Cable notch moved 18 mm** towards the nearer short end (to x = −30.5 from the centre), so it
+  lines up with the USB-C socket. The cover's cable hole and the gap in its skirt moved with it.
+  The drawings put the socket 18 mm further from that end, so the Pi itself may sit differently
+  from the reference block in the model. Nothing else was wrong with the frame.
+
 ## Check before printing
 
 - **The bracket holes.** The model assumes they are threaded for M2.5. Measure them, and the
