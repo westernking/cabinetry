@@ -87,7 +87,7 @@ Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 | Clearance above drawer box | min 7 (to next runner or cabinet top) | |
 | Lowest runner | may sit on the base panel (+1 mm if runners fitted before carcass assembly) | |
 | Outside drawer width | SKW + 2 × 11.4 | **W − 53.2** |
-| Locking devices T51.7601 L and R | 75 in from the inside of each side (template T65.1000.02) | **Screwed into the back face of the box front**, two screws each at a fixed angle, the device flat against the underside of the box bottom. Pilot Ø2.5 × 10 deep using the template; Blum specifies #6 × 5/8" (606N / 606P). **Bought (2026-12-22): Goldscrew PZ double-countersunk 3.5 × 16, Screwfix 12656**; 28 needed (4 per drawer). Test one through a device, shim and offcut first: head flush, device flat. Blum: fronts of 12–13 need the spacer **T59.K010M**; ours are 11.4, so a 2 mm oak shim goes between each device and the front. Glue it on and drill the pilots through it. Shim modelled as **75 × 14 × 2** (the locking device zone, 75 in from the side, in the 14 skirt); check against the real device. Source: Blum MOVENTO brochure (2019, US), pp. 7 and 26. |
+| Locking devices T51.7601 L and R | 75 in from the inside of each side (template T65.1000.02) | **Screwed into the back face of the box front**, two screws each at a fixed angle, the device flat against the underside of the box bottom. Pilot Ø2.5 × 10 deep using the template; Blum specifies #6 × 5/8" (606N / 606P). **Bought (2026-12-22): Goldscrew PZ double-countersunk 3.5 × 16, Screwfix 12656**; 40 needed (4 per drawer, 10 drawers since 2026-12-31; was 28). Test one through a device, shim and offcut first: head flush, device flat. Blum: fronts of 12–13 need the spacer **T59.K010M**; ours are 11.4, so a 2 mm oak shim goes between each device and the front. Glue it on and drill the pilots through it. Shim modelled as **75 × 14 × 2** (the locking device zone, 75 in from the side, in the 14 skirt); check against the real device. Source: Blum MOVENTO brochure (2019, US), pp. 7 and 26. |
 | Clearance for the runner at the back of the box | 75 in from the inside of each side (125 with TIP-ON BLUMOTION) | **no skirt on the back**, so nothing to notch |
 | Rear holes for the runner hooks | Ø6, 10 deep, drilled into the rear face of the box | centre 7 in from the inside of the side, 11 above the underside of the bottom (= **25** above the bottom edge of the sides). The hole straddles the joint: about two thirds in the bottom, the rest in the back. Drill after the bottom is glued and screwed to the back; keep screws clear of it |
 
@@ -198,7 +198,7 @@ Replaces the 634 wide version with full-height sides.
 | 4 | Dishwasher cavity | 600 | 1251.4–1851.4 |
 | 5 | Spacer | 11.4 | 1851.4–1862.8 |
 | 6 | Sink cabinet | 600 | 1862.8–2462.8 |
-| 7 | 4-drawer cabinet | 600 | 2462.8–3062.8 |
+| 7 | 3-drawer cabinet (decided 2026-12-31; was 4 drawers) | 600 | 2462.8–3062.8 |
 | 8 | Shallow 4-drawer cabinet, on the chimney breast | 600 | 3062.8–3662.8 |
 
 `fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 607 × 716, level with the drawer faces top and bottom.
@@ -213,7 +213,7 @@ Source: Howdens installation guide, pp. 6–14, and data sheet.
 - Standard door height 716 with a 2 gap at the top; ours is 716 with a 5 gap. Check that it clears the toe kick when opening.
 
 ### Shallow 4-drawer cabinet, on the chimney breast (decided 2026-12-31)
-Replaces the 450 bin cupboard. **The same as the standard 600 wide 4-drawer cabinet in every way except its depth**, which is the least that takes 400 runners: Blum MOVENTO **760H4000S**, 4 pairs, with the same T51.7601 locking devices and 2 mm shims.
+Replaces the 450 bin cupboard. **The same as a standard 600 wide 4-drawer cabinet in every way except its depth**, which is the least that takes 400 runners: Blum MOVENTO **760H4000S**, 4 pairs, with the same T51.7601 locking devices and 2 mm shims.
 
 | Item | mm |
 |---|---|
@@ -225,7 +225,7 @@ Replaces the 450 bin cupboard. **The same as the standard 600 wide 4-drawer cabi
 | Drawer box bottom | 534 × **397** |
 | Drawer box front, back; faces | as the other single drawers: 524 × 142, 524 × 117; 584 × 176 |
 
-Parts: sides 2 at 725 × 417; base and top 566 × 417 each; back 600 × 725. Drawer boxes: 8 sides, 4 fronts, 4 backs, 4 bottoms. **Not yet in the drawer box cut list.**
+Parts: sides 2 at 725 × 417; base and top 566 × 417 each; back 600 × 725. Drawer boxes: 8 sides, 4 fronts, 4 backs, 4 bottoms. See the note at the top of `cut-list-drawer-boxes.md`.
 
 - No service gap: fixed through its back straight to the chimney breast. No room for side stabilisation (needs 12 more).
 - Front level with the other cabinets, so the chimney face must be **at least 426 behind the cabinet fronts**, i.e. no more than 254 ahead of the back wall. The model assumes exactly 426 (the bin cupboard assumed 420). **Measure on site before cutting**, and check that the chimney is wide enough for 600.
@@ -263,10 +263,10 @@ SPAX TX flat-head self-drilling cabinet connector screws (Screwfix 878VA), **dri
 
 | Joint | Screws |
 |---|---|
-| 4-drawer → shallow 4-drawer | 4 × 4 × 30: 129, 304, 479, 649.5, driven from the full-depth cabinet |
-| 4-drawer → sink cabinet | 3 × 4 × 30: 129, 304, 479. **No screw at 649.5**: the sink cabinet side is cut away above 503 and the sink is right behind it |
-| 3-drawer → dishwasher spacer | 4 × 4 × 25: 129, 304, 479, 649.5 |
-| 3-drawer, washing machine side | none |
+| 3-drawer (left of the sink) → shallow 4-drawer | 4 × 4 × 30: 129, 304, 479, 649.5, driven from the full-depth cabinet |
+| 3-drawer (left of the sink) → sink cabinet | 3 × 4 × 30: 129, 304, 479. **No screw at 649.5**: the sink cabinet side is cut away above 503 and the sink is right behind it |
+| 3-drawer (by the washing machine) → dishwasher spacer | 4 × 4 × 25: 129, 304, 479, 649.5 |
+| 3-drawer (by the washing machine), washing machine side | none |
 
 The separate cabinet scripts drill all four holes in both sides, as they don't know the neighbours; `fusion/Kitchen` drills only the sides with a carcass or spacer next to them (from `RUN`) and leaves out the top hole next to the sink. Settings: `CONNECTOR_IN`, `CONNECTOR_HEIGHTS`.
 
@@ -309,7 +309,7 @@ Also raised and still open: keeping cabinet widths uniform across the run. Appro
 
 ## Open items
 - [ ] Measure the chimney breast: its face at least 426 behind the cabinet fronts, and wide enough for the 600 shallow cabinet
-- [ ] Cut list for the four shallow drawer boxes
+- [ ] Cut list for the 15 extra drawer box parts (see `cut-list-drawer-boxes.md`)
 - [ ] Confirm the worktop overhang (30 mm, which puts the cabinet backs 91 mm from the wall)
 - [ ] Check the dishwasher door clears the toe kick when opening
 - [ ] Run layout: wall lengths, corners, appliances, sink position

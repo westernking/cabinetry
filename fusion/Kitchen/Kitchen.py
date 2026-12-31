@@ -41,7 +41,7 @@ RUN = [
     ("dishwasher", 600),
     ("spacer", SPACER_T),
     ("sink", 600),
-    ("cabinet", 4),
+    ("cabinet", 3),
     ("shallow cabinet", 4),
 ]
 

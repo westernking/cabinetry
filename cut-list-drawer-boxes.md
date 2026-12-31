@@ -2,6 +2,26 @@
 
 "12 mm" plywood, measured 11.4. Sizes in mm, from `base-cabinet-design.md` (600 cabinets, MOVENTO 760H5500S set back 13, box sides 553).
 
+## Changed 2026-12-31: read before finishing the single boxes
+
+The kitchen now has **two full-depth 3-drawer cabinets** and one **shallow 4-drawer cabinet** (400 runners): 10 boxes. The plan below was for one 3-drawer and one 4-drawer cabinet and has not been redone.
+
+- **Only 4 full-depth single boxes are needed, not 6.** Keep the parts of the other two for the shallow cabinet: trim 4 single sides from 553 to **403** and 1 bottom from 547 to **397** (534 stays). Their fronts and backs are used as they are. Don't assemble these two at full depth.
+- Before trimming, confirm the chimney leaves room for the shallow cabinet (426 behind the cabinet fronts).
+- **Still to cut, 15 parts, not covered by the plan below:**
+
+| For | Part | Size | Qty |
+|---|---|---|---|
+| Second double | Side | 553 × 317 | 2 |
+| | Front | 524 × 317 | 1 |
+| | Back | 524 × 292 | 1 |
+| Shallow singles | Side | 403 × 142 | 4 |
+| | Front | 524 × 142 | 2 |
+| | Back | 524 × 117 | 2 |
+| Shallow singles | Bottom | 397 × 534 | 3 |
+
+(The second double uses one of the seven 547 × 534 bottoms already in the plan.) Fronts and backs: 524 or 523, as measured below.
+
 ## Parts (final sizes)
 
 | Part | Size | Single (× 6) | Double (× 1) | Total |
