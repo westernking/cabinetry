@@ -11,7 +11,7 @@ right are as you face the units.
 
 All dimensions follow base-cabinet-design.md in this repository. The cabinets
 match BaseCabinet3DrawerRealistic and BaseCabinet4DrawerRealistic, so make any
-change in all of them.
+change in all of them. The shallow drawer cabinet on the chimney breast is only here.
 Run from Utilities > Add-ins > Scripts and Add-ins.
 """
 
@@ -29,11 +29,11 @@ SPACER_T = 11.4         # "12 mm" ply, measured; the dishwasher front covers all
 
 # The units from the right-hand wall towards the left:
 #   ("washing machine", width of the cavity)
-#   ("cabinet", number of drawers: 3 or 4)
+#   ("cabinet", number of drawers: 3 or 4), with 550 runners
+#   ("shallow cabinet", number of drawers): the same with 400 runners, against the chimney breast
 #   ("dishwasher", width of the cavity)
 #   ("spacer", thickness): a full-height panel fixed to the cabinet next to it
 #   ("sink", outside width of the sink cabinet)
-#   ("bin", outside width): a shallow cupboard mounted straight on the chimney breast
 RUN = [
     ("washing machine", 640),
     ("cabinet", 3),
@@ -42,7 +42,7 @@ RUN = [
     ("spacer", SPACER_T),
     ("sink", 600),
     ("cabinet", 4),
-    ("bin", 450),
+    ("shallow cabinet", 4),
 ]
 
 # --- Room (mm) --------------------------------------------------------------
@@ -51,9 +51,6 @@ WALL_H = 1200           # how much of the walls to show
 WALL_T = 50
 WALL_FRONT = 600        # how far the right-hand wall comes ahead of the cabinets
 FLOOR_FRONT = 1126      # how far the floor shows in front of the cabinets
-
-# --- Bin cupboard, in front of the chimney breast (mm) -----------------------
-BIN_D = 420             # outside depth including the back; the chimney starts here
 
 # --- Floor tiles (mm) -------------------------------------------------------
 TILE = 600
@@ -123,6 +120,10 @@ SINK_BASE = CARCASS_H - SILICONE - SINK_H   # 503: the sides are cut down to thi
 CARCASS_D = 580         # inside depth; the back is fixed on behind
 T_CARCASS = 17
 T_BACK = 9              # fixed on behind the sides
+SHALLOW_D = 417         # inside depth with 400 runners: 400 + 3 + box front (11.4) + shim (2) = 416.4
+# Front of the cabinet sides to the chimney breast. Assumed: the shallow cabinet just
+# fits, fixed through its back. MEASURE IT: the real chimney must not be any closer.
+CHIMNEY_FRONT = SHALLOW_D + T_BACK      # 426
 
 LEG_H = 150             # legs are placeholders
 LEG_SIZE = 40
@@ -159,7 +160,7 @@ KNOB_DOWN = 50          # centre below the top edge of the front
 KNOB_DIA, KNOB_STEM_DIA, KNOB_OUT = 25, 12, 30     # placeholder: ball on a stem
 
 # --- Drawer box (mm) --------------------------------------------------------
-BOX_L = 553             # box sides: 550 - 10 + box front (11.4) + shim (2), whole mm
+# Box sides are the runner length - 10 + box front (11.4) + shim (2), whole mm: see DEEP, SHALLOW
 # The locking devices screw into the box front through a 2 mm oak shim, so the
 # drawer works without its face (Blum's inner drawer layout): the runners are set
 # back by the front and the shim.
@@ -173,7 +174,7 @@ GROOVE_DEPTH = 6
 BASE_PLAY = 1           # gap between the base edge and the bottom of the groove
 
 # --- Runner: dimensions printed by Blum (mm) --------------------------------
-NL = 550                                    # nominal length
+# 760H5500S and 760H4000S: nominal lengths 550 and 400, both with the same screw holes
 SCREW_DEPTHS = [19, 37, 69, 243, 261, 293]  # holes Blum says to use, from the front edge
 SCREW_HEIGHT = 38                           # above the runner bottom edge
 SIDE_SPACE = 21                             # cabinet side to inside of drawer side
@@ -188,8 +189,8 @@ PILOT_DIA, PILOT_DEPTH = 2.7, 8             # for 3.5 x 15 mm chipboard screws
 SPARE_DEPTHS = [10, 28, 51, 60, 252, 275, 284]   # top row, at SCREW_HEIGHT
 LOWER_HEIGHT = 26
 LOWER_DEPTHS = [10, 19, 28, 37]
-REAR_HOLE_DEPTH = 329                       # optional extra screw, at LOWER_HEIGHT
-CABINET_PROFILE = (2, 367)                  # start and end of the fixed part
+REAR_HOLE_DEPTH = 329                       # optional extra screw, at LOWER_HEIGHT (550 only)
+CABINET_PROFILE_START = 2                   # the fixed part; where it ends is in DEEP, SHALLOW
 FLANGE_T, FLANGE_H = 2, 49
 
 # --- Connector screws to the neighbouring carcass (mm) -----------------------
@@ -207,6 +208,22 @@ HOUSING_OUT, HOUSING_LOW, HOUSING_HIGH = 65.5, 4, 27.5
 DRAWER_PROFILE_START = 16                   # behind the box front
 HOOK_PLATE_T, HOOK_PLATE_UP = 8, 15
 MOUNT_HOLE_DIA = 6
+
+
+
+class Size:
+    """The dimensions that change with the length of the runners (mm)."""
+
+    def __init__(self, nl, depth, box_l, profile_end, rear_hole):
+        self.nl = nl                    # nominal length of the runners
+        self.depth = depth              # inside depth of the cabinet
+        self.box_l = box_l              # length of the drawer box sides
+        self.profile_end = profile_end  # back end of the runner's fixed part, scaled off
+        self.rear_hole = rear_hole      # has the optional rear screw hole
+
+
+DEEP = Size(550, CARCASS_D, 553, 367, True)
+SHALLOW = Size(400, SHALLOW_D, 403, 322, False)
 
 HOLE_GROUPS = [
     ("Mounting holes: use these", [(d, SCREW_HEIGHT) for d in SCREW_DEPTHS]),
@@ -287,12 +304,6 @@ PART_FINISHES = {
     "Belfast Sink": CERAMIC,
     "Worktop": OAK,
     "Toe Kick": WEVET,
-    "Bin Cupboard Left Side": WEVET,
-    "Bin Cupboard Right Side": WEVET,
-    "Bin Cupboard Base": WEVET,
-    "Bin Cupboard Top": WEVET,
-    "Bin Cupboard Back": WEVET,
-    "Bin Cupboard Front": WEVET,
     "Chimney Breast": WALL,
     "Right Wall": WALL,
     "Back Wall": WALL,
@@ -615,7 +626,7 @@ def add_front(space, parent, parts, name, outline, knob_boards=(1, -2)):
 
 def connectors_for(neighbour):
     """(depth, height) of the connector screws on a side, for what stands next to it."""
-    if neighbour not in ("sink", "bin", "spacer", "cabinet"):
+    if neighbour not in ("sink", "spacer", "cabinet", "shallow cabinet"):
         return []           # nothing to fix to: a wall, an appliance or the end of the run
     heights = CONNECTOR_HEIGHTS
     if neighbour == "sink":     # the sink cabinet side is cut away above SINK_BASE
@@ -623,43 +634,43 @@ def connectors_for(neighbour):
     return [(CONNECTOR_IN, h) for h in heights]
 
 
-def build_carcass(space, root, parts, W, neighbours=None):
+def build_carcass(space, root, parts, W, neighbours=None, size=DEEP):
     """neighbours: {"Left": kind, "Right": kind} of the units either side, from RUN."""
     carcass = new_component(root, "Cabinet Carcass")
     t = T_CARCASS
     neighbours = neighbours or {}
-    # Two drawer cabinets side by side: screw from the left one only
-    if neighbours.get("Right") == "cabinet":
+    # Two drawer cabinets side by side: screw from the right-hand one only
+    if neighbours.get("Right") in ("cabinet", "shallow cabinet"):
         neighbours = {**neighbours, "Right": None}
 
     # Every side gets the screw holes for all four runner positions
     pilots = [(RUNNER_SETBACK + d, t + runner + SCREW_HEIGHT) for runner in RUNNERS for d in SCREW_DEPTHS]
     comp, body = add_part(space, carcass, parts, "Cabinet Left Side",
-                          rect(0, t, 0, CARCASS_H), 0, CARCASS_D)
+                          rect(0, t, 0, CARCASS_H), 0, size.depth)
     holes_from_side(space, comp, "Pilot holes for runner screws", pilots, PILOT_DIA,
                     t - PILOT_DEPTH, t, body)
     if connectors_for(neighbours.get("Left")):
         holes_from_side(space, comp, "Holes for connector screws",
                         connectors_for(neighbours.get("Left")), CONNECTOR_DIA, 0, t, body)
     comp, body = add_part(space, carcass, parts, "Cabinet Right Side",
-                          rect(W - t, W, 0, CARCASS_H), 0, CARCASS_D)
+                          rect(W - t, W, 0, CARCASS_H), 0, size.depth)
     holes_from_side(space, comp, "Pilot holes for runner screws", pilots, PILOT_DIA,
                     W - t, W - t + PILOT_DEPTH, body)
     if connectors_for(neighbours.get("Right")):
         holes_from_side(space, comp, "Holes for connector screws",
                         connectors_for(neighbours.get("Right")), CONNECTOR_DIA, W - t, W, body)
 
-    add_part(space, carcass, parts, "Cabinet Base", rect(t, W - t, 0, t), 0, CARCASS_D)
+    add_part(space, carcass, parts, "Cabinet Base", rect(t, W - t, 0, t), 0, size.depth)
     add_part(space, carcass, parts, "Cabinet Top",
-             rect(t, W - t, CARCASS_H - t, CARCASS_H), 0, CARCASS_D)
+             rect(t, W - t, CARCASS_H - t, CARCASS_H), 0, size.depth)
     add_part(space, carcass, parts, "Cabinet Back",
-             rect(0, W, 0, CARCASS_H), CARCASS_D, CARCASS_D + T_BACK)
+             rect(0, W, 0, CARCASS_H), size.depth, size.depth + T_BACK)
 
 
-def build_box(space, root, parts, name, inside, box_h):
+def build_box(space, root, parts, name, inside, box_h, size=DEEP):
     """Build a drawer box, drawn from the runner origin of its left runner."""
     box = new_component(root, name)
-    t = T_BOX
+    t, box_l = T_BOX, size.box_l
     x1, x2 = SIDE_SPACE, inside - SIDE_SPACE    # inside faces of the drawer sides
     x0, x3 = x1 - t, x2 + t                     # outside faces of the drawer sides
     h1 = BASE_HEIGHT                            # underside of the base
@@ -669,12 +680,12 @@ def build_box(space, root, parts, name, inside, box_h):
     g = GROOVE_DEPTH
 
     comp, body = add_part(space, box, parts, "Drawer Box Left Side",
-                          rect(x0, x1, h0, top), 0, BOX_L)
-    section(space, comp, "Groove for base", rect(x1 - g, x1, h1, h2), 0, BOX_L, body)
+                          rect(x0, x1, h0, top), 0, box_l)
+    section(space, comp, "Groove for base", rect(x1 - g, x1, h1, h2), 0, box_l, body)
 
     comp, body = add_part(space, box, parts, "Drawer Box Right Side",
-                          rect(x2, x3, h0, top), 0, BOX_L)
-    section(space, comp, "Groove for base", rect(x2, x2 + g, h1, h2), 0, BOX_L, body)
+                          rect(x2, x3, h0, top), 0, box_l)
+    section(space, comp, "Groove for base", rect(x2, x2 + g, h1, h2), 0, box_l, body)
 
     comp, body = add_part(space, box, parts, "Drawer Box Front",
                           rect(x1, x2, h0, top), 0, t)
@@ -683,14 +694,14 @@ def build_box(space, root, parts, name, inside, box_h):
     # Back: no skirt, stands on top of the base. Panel sizes are rounded to whole mm.
     hooks = [(x1 + HOOK_IN, h1 + HOOK_UP), (x2 - HOOK_IN, h1 + HOOK_UP)]
     comp, body = add_part(space, box, parts, "Drawer Box Back",
-                          rect(x1, x2, h2, h2 + round(top - h2)), BOX_L - t, BOX_L)
-    holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
+                          rect(x1, x2, h2, h2 + round(top - h2)), box_l - t, box_l)
+    holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, box_l - HOOK_DEPTH, box_l, body)
 
     # Base: in the front and side grooves, running out flush with the rear face
     e = g - BASE_PLAY
     comp, body = add_part(space, box, parts, "Drawer Box Base",
-                          rect(x1 - e, x2 + e, h1, h2), BOX_L - round(BOX_L - t + e), BOX_L)
-    holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, BOX_L - HOOK_DEPTH, BOX_L, body)
+                          rect(x1 - e, x2 + e, h1, h2), box_l - round(box_l - t + e), box_l)
+    holes_from_rear(space, comp, "Runner hook holes", hooks, HOOK_DIA, box_l - HOOK_DEPTH, box_l, body)
 
     # Shims behind the locking devices: below the base, on the back of the front
     for side, x in (("Left", x1), ("Right", x2 - SHIM_W)):
@@ -698,7 +709,7 @@ def build_box(space, root, parts, name, inside, box_h):
     return box
 
 
-def build_runner(space, root, parts, side):
+def build_runner(space, root, parts, side, size=DEEP):
     """Build a runner, drawn from the inside face of its own cabinet side."""
     name = f"{side} Runner"
     comp = new_component(root, name)
@@ -713,29 +724,31 @@ def build_runner(space, root, parts, side):
     fixed = section(space, comp, "Cabinet profile", outline([
         (0, 0), (RAIL_OUT, 0), (RAIL_OUT, RAIL_H), (RAIL_IN, RAIL_H),
         (RAIL_IN, FOOT_H), (FLANGE_T, FOOT_H), (FLANGE_T, FLANGE_H), (0, FLANGE_H),
-    ]), *CABINET_PROFILE)
+    ]), CABINET_PROFILE_START, size.profile_end)
 
     middle = section(space, comp, "Middle profile", outline([
         (DRAWER_IN, HOUSING_LOW), (RAIL_OUT, HOUSING_LOW),
         (RAIL_OUT, RAIL_H), (DRAWER_IN, RAIL_H),
-    ]), CABINET_PROFILE[1], NL)
+    ]), size.profile_end, size.nl)
 
     drawer = section(space, comp, "Drawer profile", outline([
         (DRAWER_IN, RAIL_H), (RAIL_OUT, RAIL_H), (RAIL_OUT, HOUSING_LOW),
         (HOUSING_OUT, HOUSING_LOW), (HOUSING_OUT, HOUSING_HIGH),
         (DRAWER_OUT, HOUSING_HIGH), (DRAWER_OUT, BASE_HEIGHT), (DRAWER_IN, BASE_HEIGHT),
-    ]), DRAWER_PROFILE_START, NL)
+    ]), DRAWER_PROFILE_START, size.nl)
 
     # Rear hook: plate behind the box, pin entering the back of the box
     plate = section(space, comp, "Rear hook plate", outline([
         (DRAWER_IN, BASE_HEIGHT), (DRAWER_OUT, BASE_HEIGHT),
         (DRAWER_OUT, BASE_HEIGHT + HOOK_PLATE_UP), (DRAWER_IN, BASE_HEIGHT + HOOK_PLATE_UP),
-    ]), NL - HOOK_PLATE_T, NL)
+    ]), size.nl - HOOK_PLATE_T, size.nl)
     pin = holes_from_rear(space, comp, "Rear hook pin",
                           [(place(SIDE_SPACE + HOOK_IN), BASE_HEIGHT + HOOK_UP)], HOOK_DIA,
-                          NL - 10 - HOOK_DEPTH, NL - HOOK_PLATE_T)
+                          size.nl - 10 - HOOK_DEPTH, size.nl - HOOK_PLATE_T)
 
     for group, centres in HOLE_GROUPS:
+        if "optional rear" in group and not size.rear_hole:
+            continue
         holes_from_side(space, comp, group, centres, MOUNT_HOLE_DIA,
                         place(0), place(FLANGE_T), fixed)
 
@@ -744,11 +757,11 @@ def build_runner(space, root, parts, side):
     return comp
 
 
-def build_cabinet(space, root, parts, W, drawers, neighbours=None):
+def build_cabinet(space, root, parts, W, drawers, neighbours=None, size=DEEP):
     """Build a drawer cabinet from its bottom left front corner, inside root."""
     inside = W - 2 * T_CARCASS
     layout = LAYOUTS[drawers]
-    build_carcass(space, root, parts, W, neighbours)
+    build_carcass(space, root, parts, W, neighbours, size)
 
     # Draw each different part once, in the lowest position that uses it, then
     # place copies straight above it for the other drawers.
@@ -763,11 +776,11 @@ def build_cabinet(space, root, parts, W, drawers, neighbours=None):
 
     for slot, _, kind, box_h in layout:
         place_part(kind, slot, lambda h: build_box(
-            space.shifted(T_CARCASS, h), root, parts, f"{kind} Drawer Box", inside, box_h))
+            space.shifted(T_CARCASS, h), root, parts, f"{kind} Drawer Box", inside, box_h, size))
         place_part("Left", slot, lambda h: build_runner(
-            space.shifted(T_CARCASS, h, RUNNER_SETBACK), root, parts, "Left"))
+            space.shifted(T_CARCASS, h, RUNNER_SETBACK), root, parts, "Left", size))
         place_part("Right", slot, lambda h: build_runner(
-            space.shifted(W - T_CARCASS, h, RUNNER_SETBACK), root, parts, "Right"))
+            space.shifted(W - T_CARCASS, h, RUNNER_SETBACK), root, parts, "Right", size))
 
     # Faces: the first starts just above the underside of the cabinet
     faces = new_component(root, "Drawer Faces")
@@ -783,7 +796,7 @@ def build_cabinet(space, root, parts, W, drawers, neighbours=None):
                                 rect(SIDE_REVEAL, W - SIDE_REVEAL, bottom, bottom + height))
             drawn_faces[kind] = (comp, bottom)
 
-    build_legs(space, root, parts, W)
+    build_legs(space, root, parts, W, size.depth)
 
 
 def build_legs(space, root, parts, W, depth=CARCASS_D):
@@ -939,27 +952,11 @@ def build_sink_cabinet(space, comp, parts, W):
     build_legs(space, comp, parts, W)
 
 
-def build_bin_cupboard(space, comp, parts, W):
-    """A shallow carcass fixed through its back to the chimney breast."""
-    t, inside_d = T_CARCASS, BIN_D - T_BACK
-    carcass = new_component(comp, "Bin Cupboard Carcass")
-    for name, outline in (
-            ("Left Side", rect(0, t, 0, CARCASS_H)),
-            ("Right Side", rect(W - t, W, 0, CARCASS_H)),
-            ("Base", rect(t, W - t, 0, t)),
-            ("Top", rect(t, W - t, CARCASS_H - t, CARCASS_H))):
-        add_part(space, carcass, parts, f"Bin Cupboard {name}", outline, 0, inside_d)
-    add_part(space, carcass, parts, "Bin Cupboard Back", rect(0, W, 0, CARCASS_H), inside_d, BIN_D)
-    add_front(space, comp, parts, "Bin Cupboard Front",
-              rect(SIDE_REVEAL, W - SIDE_REVEAL, FACE_GAP, CARCASS_H - FACE_GAP))
-    build_legs(space, comp, parts, W, BIN_D)
-
-
 def chimney_stretches(placed):
     """[left, right] of each stretch of the run that stands against the chimney."""
     stretches = []
     for name, left, right in placed:
-        if name == "Bin Cupboard":
+        if name.startswith("Shallow"):
             if stretches and stretches[-1][0] == right:
                 stretches[-1][0] = left
             else:
@@ -992,7 +989,7 @@ def build_worktop(space, root, parts, length, sinks, chimneys):
     for left, right in chimneys:
         section(space, comp, "Step around chimney",
                 rect(max(left - gap, -length), min(right + gap, -gap), bottom, bottom + WORKTOP_T),
-                BIN_D - gap, WORKTOP_D - WORKTOP_FRONT, body)
+                CHIMNEY_FRONT - gap, WORKTOP_D - WORKTOP_FRONT, body)
 
 
 def build_toe_kick(space, root, parts, placed):
@@ -1035,7 +1032,7 @@ def build_room(space, root, parts, length, chimneys):
     add_part(space, room, parts, "Back Wall",
              rect(left, 0, 0, WALL_H), BACK_WALL, BACK_WALL + WALL_T)
     for x0, x1 in chimneys:
-        add_part(space, room, parts, "Chimney Breast", rect(x0, x1, 0, WALL_H), BIN_D, BACK_WALL)
+        add_part(space, room, parts, "Chimney Breast", rect(x0, x1, 0, WALL_H), CHIMNEY_FRONT, BACK_WALL)
     add_part(space, room, parts, "Floor Grout",
              rect(left, 0, -WALL_T, -GROUT_DOWN), -FLOOR_FRONT, BACK_WALL)
 
@@ -1059,27 +1056,27 @@ def build_run(space, root, parts):
     drawn = {}
     right = 0
     for i, (kind, value) in enumerate(RUN):
-        width = CABINET_W if kind == "cabinet" else value
+        is_cabinet = kind in ("cabinet", "shallow cabinet")
+        width = CABINET_W if is_cabinet else value
         left = right - width
-        name = {"cabinet": f"{value} Drawer Cabinet", "washing machine": "Washing Machine",
-                "dishwasher": "Dishwasher", "spacer": "Dishwasher Spacer", "sink": "Sink Cabinet",
-                "bin": "Bin Cupboard"}[kind]
+        name = {"cabinet": f"{value} Drawer Cabinet",
+                "shallow cabinet": f"Shallow {value} Drawer Cabinet", "washing machine": "Washing Machine",
+                "dishwasher": "Dishwasher", "spacer": "Dishwasher Spacer", "sink": "Sink Cabinet"}[kind]
         # What stands either side (RUN goes from right to left): sets the connector screws
         neighbours = {"Right": RUN[i - 1][0] if i > 0 else None,
                       "Left": RUN[i + 1][0] if i + 1 < len(RUN) else None}
-        key = (kind, value) if kind != "cabinet" else (kind, value, tuple(sorted(neighbours.items())))
+        key = (kind, value, tuple(sorted(neighbours.items()))) if is_cabinet else (kind, value)
         if key in drawn:
             comp, first = drawn[key]
             root.occurrences.addExistingComponent(comp, space.move(x=left - first))
         else:
             comp = new_component(root, name)
             drawn[key] = (comp, left)
-            if kind == "cabinet":
-                build_cabinet(space.shifted(left, LEG_H), comp, parts, width, value, neighbours)
+            if is_cabinet:
+                build_cabinet(space.shifted(left, LEG_H), comp, parts, width, value, neighbours,
+                              SHALLOW if kind == "shallow cabinet" else DEEP)
             elif kind == "sink":
                 build_sink_cabinet(space.shifted(left, LEG_H), comp, parts, width)
-            elif kind == "bin":
-                build_bin_cupboard(space.shifted(left, LEG_H), comp, parts, width)
             elif kind == "spacer":
                 add_part(space.shifted(left, LEG_H), comp, parts, "Dishwasher Spacer",
                          rect(0, width, 0, CARCASS_H), 0, CARCASS_D)
