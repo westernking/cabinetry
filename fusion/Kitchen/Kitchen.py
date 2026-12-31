@@ -34,7 +34,7 @@ SPACER_T = 11.4         # "12 mm" ply, measured; the dishwasher front covers all
 #   ("dishwasher", width of the cavity)
 #   ("spacer", thickness): a full-height panel fixed to the cabinet next to it
 #   ("sink", outside width of the sink cabinet)
-#   ("cupboard", outside width): full depth, with a pair of doors and no drawers
+#   ("cupboard", outside width): full depth, a pair of doors and one shelf; stands in the firebox
 RUN = [
     ("washing machine", 640),
     ("cabinet", 3),
@@ -126,12 +126,20 @@ SHALLOW_D = 417         # inside depth with 400 runners: 400 + 3 + box front (11
 # Front of the cabinet sides to the chimney breast. Assumed: the shallow cabinet just
 # fits, fixed through its back. MEASURE IT: the real chimney must not be any closer.
 CHIMNEY_FRONT = SHALLOW_D + T_BACK      # 426
+# Firebox: the old fireplace opening, which takes the cupboard. All assumed, to be measured.
+FIREBOX_CLEAR = 20      # either side of the cupboard
+FIREBOX_H = 1000        # floor to the top of the opening: must clear the worktop (900)
+CHIMNEY_PAST = 300      # how much of the breast to show to the left of the opening
 
 LEG_H = 150             # legs are placeholders
 LEG_SIZE = 40
 LEG_INSET_SIDE = 50
 LEG_INSET_FRONT = 70
 LEG_INSET_BACK = 50
+
+# --- Cupboard shelf (mm): loose, half way up inside --------------------------
+SHELF_PLAY = 1          # each end
+SHELF_BACK = 20         # behind the front edge of the sides
 
 # --- Drawer layout (mm) -----------------------------------------------------
 RUNNERS = [0, 175, 350, 525]    # runner bottom edges above the cabinet base, lowest first
@@ -311,6 +319,7 @@ PART_FINISHES = {
     "Cupboard Base": WEVET,
     "Cupboard Top": WEVET,
     "Cupboard Back": WEVET,
+    "Cupboard Shelf": WEVET,
     "Cupboard Left Door": WEVET,
     "Cupboard Right Door": WEVET,
     "Chimney Breast": WALL,
@@ -973,6 +982,9 @@ def build_cupboard(space, comp, parts, W):
         add_part(space, carcass, parts, f"Cupboard {name}", outline, 0, CARCASS_D)
     add_part(space, carcass, parts, "Cupboard Back", rect(0, W, 0, CARCASS_H),
              CARCASS_D, CARCASS_D + T_BACK)
+    shelf = (CARCASS_H - t) / 2
+    add_part(space, carcass, parts, "Cupboard Shelf",
+             rect(t + SHELF_PLAY, W - t - SHELF_PLAY, shelf, shelf + t), SHELF_BACK, CARCASS_D)
 
     doors = new_component(comp, "Cupboard Doors")
     top = FACE_GAP + 4 * FACE_H + 3 * FACE_GAP
@@ -985,16 +997,32 @@ def build_cupboard(space, comp, parts, W):
     build_legs(space, comp, parts, W)
 
 
-def chimney_stretches(placed):
-    """[left, right] of each stretch of the run that stands against the chimney."""
-    stretches = []
-    for name, left, right in placed:
-        if name.startswith("Shallow"):
-            if stretches and stretches[-1][0] == right:
-                stretches[-1][0] = left
-            else:
-                stretches.append([left, right])
-    return stretches
+def find_chimneys(placed):
+    """[left, firebox left, firebox right, right] of the chimney breast, or no chimney.
+
+    It starts at the right of the shallow cabinet and stands behind it. A cupboard
+    next to that goes into the firebox; without one, both firebox figures are None.
+    """
+    chimneys = []
+    for i, (name, left, right) in enumerate(placed):
+        if not name.startswith("Shallow"):
+            continue
+        if i + 1 < len(placed) and placed[i + 1][0] == "Cupboard":
+            fire_left = placed[i + 1][1] - FIREBOX_CLEAR
+            chimneys.append([fire_left - CHIMNEY_PAST, fire_left, left + FIREBOX_CLEAR, right])
+        else:
+            chimneys.append([left, None, None, right])
+    return chimneys
+
+
+def build_chimney(space, room, parts, chimney):
+    """The chimney breast, with the firebox open right through to the back wall."""
+    left, fire_left, fire_right, right = chimney
+    outline = rect(left, right, 0, WALL_H)
+    if fire_left is not None:
+        outline = [(left, 0), (fire_left, 0), (fire_left, FIREBOX_H), (fire_right, FIREBOX_H),
+                   (fire_right, 0), (right, 0), (right, WALL_H), (left, WALL_H)]
+    add_part(space, room, parts, "Chimney Breast", outline, CHIMNEY_FRONT, BACK_WALL)
 
 
 def build_worktop(space, root, parts, length, sinks, chimneys):
@@ -1002,8 +1030,8 @@ def build_worktop(space, root, parts, length, sinks, chimneys):
 
     The cutout is flush with the inside of the bowl at the sides and back.
 
-    sinks holds the centre of each sink cabinet; chimneys the [left, right] of each
-    chimney breast, which the back of the worktop steps around.
+    sinks holds the centre of each sink cabinet; chimneys comes from find_chimneys().
+    The back of the worktop steps around the breast and runs back into the firebox.
     """
     bottom = LEG_H + CARCASS_H
     length = round(length - WORKTOP_WALL_GAP) + WORKTOP_WALL_GAP     # whole mm
@@ -1019,7 +1047,8 @@ def build_worktop(space, root, parts, length, sinks, chimneys):
         round_edges(space, comp, body, "Cutout corners", BOWL_CORNER_R,
                     upright_at((centre - half, centre + half), (bowl_back,)))
     gap = WORKTOP_WALL_GAP
-    for left, right in chimneys:
+    for left, _, fire_right, right in chimneys:
+        left = left if fire_right is None else fire_right
         section(space, comp, "Step around chimney",
                 rect(max(left - gap, -length), min(right + gap, -gap), bottom, bottom + WORKTOP_T),
                 CHIMNEY_FRONT - gap, WORKTOP_D - WORKTOP_FRONT, body)
@@ -1064,8 +1093,8 @@ def build_room(space, root, parts, length, chimneys):
              rect(0, WALL_T, 0, WALL_H), -WALL_FRONT, BACK_WALL + WALL_T)
     add_part(space, room, parts, "Back Wall",
              rect(left, 0, 0, WALL_H), BACK_WALL, BACK_WALL + WALL_T)
-    for x0, x1 in chimneys:
-        add_part(space, room, parts, "Chimney Breast", rect(x0, x1, 0, WALL_H), CHIMNEY_FRONT, BACK_WALL)
+    for chimney in chimneys:
+        build_chimney(space, room, parts, chimney)
     add_part(space, room, parts, "Floor Grout",
              rect(left, 0, -WALL_T, -GROUT_DOWN), -FLOOR_FRONT, BACK_WALL)
 
@@ -1123,10 +1152,11 @@ def build_run(space, root, parts):
         placed.append((name, left, right))
         right = left
     sinks = [(left + right) / 2 for (name, left, right) in placed if name == "Sink Cabinet"]
-    chimneys = chimney_stretches(placed)
+    chimneys = find_chimneys(placed)
     build_worktop(space, root, parts, -placed[-1][1], sinks, chimneys)
     build_toe_kick(space, root, parts, placed)
-    build_room(space, root, parts, -placed[-1][1], chimneys)
+    room_left = min([placed[-1][1]] + [chimney[0] for chimney in chimneys])
+    build_room(space, root, parts, -room_left, chimneys)
     return placed
 
 

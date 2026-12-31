@@ -230,13 +230,15 @@ Parts: sides 2 at 725 × 417; base and top 566 × 417 each; back 600 × 725. Dra
 
 - No service gap: fixed through its back straight to the chimney breast. No room for side stabilisation (needs 12 more).
 - Front level with the other cabinets, so the chimney face must be **at least 426 behind the cabinet fronts**, i.e. no more than 254 ahead of the back wall. The model assumes exactly 426 (the bin cupboard assumed 420). **Measure on site before cutting.**
-- There are now full-depth cabinets on both sides, so the chimney breast must be **no wider than 600** and lie wholly between **3063 and 3663** from the right-hand wall. The full-depth backs run past its sides.
-- Worktop here is 466 deep (50 overhang + 426 − 10 gap to the chimney). It steps back to 720 with a 10 gap at both sides of the chimney. The whole worktop is now **4253** long.
+- The breast runs on to the left, behind the cupboard, which stands in the firebox. Its **right-hand side** must be at least **3063** from the right-hand wall (plus the 10 worktop gap), as the full-depth 3-drawer cabinet runs past it.
+- Worktop here is 466 deep (50 overhang + 426 − 10 gap to the chimney). It steps back to 720 with a 10 gap at the right-hand side of the chimney, and again inside the firebox. The whole worktop is now **4253** long.
 - In `fusion/Kitchen`: `("shallow cabinet", 4)` in `RUN`; `SHALLOW_D`, `CHIMNEY_FRONT` and `SHALLOW`. It has no separate cabinet script.
 
-### Cupboard, left of the chimney breast (decided 2026-12-31)
+### Cupboard, in the firebox of the old chimney (provisional, 2026-12-31)
+The design at this end of the run is **not settled yet**.
 - 600 wide, standard depth (580 inside, 589 with the back), carcass as the drawer cabinets: solid top, sides 725 × 580, base and top 566 × 580, back 600 × 725.
-- Assumed: a **pair of doors, 290 × 716** each, level with the drawer faces, one knob each on the board next to the other door (as the sink doors). No shelves yet.
+- Stands in the old fireplace opening, so it can be full depth: its back is 163 behind the face of the breast. The owner says it fits comfortably. Measure the opening: more than 600 wide, at least 163 deep, and **higher than 900** if the worktop is to run back into it as modelled; also whether the hearth is level with the floor. The model assumes 640 wide, 1000 high and open to the back wall (`FIREBOX_CLEAR`, `FIREBOX_H`).
+- A **pair of doors, 290 × 716** each, level with the drawer faces, one knob each on the board next to the other door (as the sink doors). **One shelf**, 17 ply, 564 × 560, half way up (337 clear below and above).
 - `("cupboard", 600)` in `RUN`.
 
 ### Toe kick
@@ -316,8 +318,9 @@ Then: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, 
 Also raised and still open: keeping cabinet widths uniform across the run. Approach discussed: standard 600 cabinets; sink cabinet also 600; any leftover length goes into one filler or one odd cabinet at a run end/corner. Needs: wall lengths, corners, appliances and widths, sink position.
 
 ## Open items
-- [ ] Measure the chimney breast: its face at least 426 behind the cabinet fronts, no wider than 600, and between 3063 and 3663 from the right-hand wall
-- [ ] Cupboard: confirm the pair of doors; shelves; hinges (as the sink cabinet)
+- [ ] Measure the chimney breast: its face at least 426 behind the cabinet fronts, and its right-hand side at least 3063 from the right-hand wall
+- [ ] Measure the firebox opening: width, height, depth, hearth level, and where it starts from the right-hand wall (model: 3643)
+- [ ] Settle the design at the chimney end; hinges for the cupboard doors (as the sink cabinet)
 - [ ] Check the wall is long enough for the 4263 run
 - [ ] Cut list for the 15 extra drawer box parts (see `cut-list-drawer-boxes.md`)
 - [ ] Confirm the worktop overhang (30 mm, which puts the cabinet backs 91 mm from the wall)
