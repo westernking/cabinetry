@@ -34,6 +34,7 @@ SPACER_T = 11.4         # "12 mm" ply, measured; the dishwasher front covers all
 #   ("dishwasher", width of the cavity)
 #   ("spacer", thickness): a full-height panel fixed to the cabinet next to it
 #   ("sink", outside width of the sink cabinet)
+#   ("cupboard", outside width): full depth, with a pair of doors and no drawers
 RUN = [
     ("washing machine", 640),
     ("cabinet", 3),
@@ -43,6 +44,7 @@ RUN = [
     ("sink", 600),
     ("cabinet", 3),
     ("shallow cabinet", 4),
+    ("cupboard", 600),
 ]
 
 # --- Room (mm) --------------------------------------------------------------
@@ -304,6 +306,13 @@ PART_FINISHES = {
     "Belfast Sink": CERAMIC,
     "Worktop": OAK,
     "Toe Kick": WEVET,
+    "Cupboard Left Side": WEVET,
+    "Cupboard Right Side": WEVET,
+    "Cupboard Base": WEVET,
+    "Cupboard Top": WEVET,
+    "Cupboard Back": WEVET,
+    "Cupboard Left Door": WEVET,
+    "Cupboard Right Door": WEVET,
     "Chimney Breast": WALL,
     "Right Wall": WALL,
     "Back Wall": WALL,
@@ -626,7 +635,7 @@ def add_front(space, parent, parts, name, outline, knob_boards=(1, -2)):
 
 def connectors_for(neighbour):
     """(depth, height) of the connector screws on a side, for what stands next to it."""
-    if neighbour not in ("sink", "spacer", "cabinet", "shallow cabinet"):
+    if neighbour not in ("sink", "spacer", "cabinet", "shallow cabinet", "cupboard"):
         return []           # nothing to fix to: a wall, an appliance or the end of the run
     heights = CONNECTOR_HEIGHTS
     if neighbour == "sink":     # the sink cabinet side is cut away above SINK_BASE
@@ -952,6 +961,30 @@ def build_sink_cabinet(space, comp, parts, W):
     build_legs(space, comp, parts, W)
 
 
+def build_cupboard(space, comp, parts, W):
+    """A standard-depth carcass with a pair of doors, level with the drawer faces."""
+    t = T_CARCASS
+    carcass = new_component(comp, "Cupboard Carcass")
+    for name, outline in (
+            ("Left Side", rect(0, t, 0, CARCASS_H)),
+            ("Right Side", rect(W - t, W, 0, CARCASS_H)),
+            ("Base", rect(t, W - t, 0, t)),
+            ("Top", rect(t, W - t, CARCASS_H - t, CARCASS_H))):
+        add_part(space, carcass, parts, f"Cupboard {name}", outline, 0, CARCASS_D)
+    add_part(space, carcass, parts, "Cupboard Back", rect(0, W, 0, CARCASS_H),
+             CARCASS_D, CARCASS_D + T_BACK)
+
+    doors = new_component(comp, "Cupboard Doors")
+    top = FACE_GAP + 4 * FACE_H + 3 * FACE_GAP
+    middle = W / 2
+    # One knob each, on the board next to the other door
+    add_front(space, doors, parts, "Cupboard Left Door",
+              rect(SIDE_REVEAL, middle - FACE_GAP / 2, FACE_GAP, top), knob_boards=(-1,))
+    add_front(space, doors, parts, "Cupboard Right Door",
+              rect(middle + FACE_GAP / 2, W - SIDE_REVEAL, FACE_GAP, top), knob_boards=(0,))
+    build_legs(space, comp, parts, W)
+
+
 def chimney_stretches(placed):
     """[left, right] of each stretch of the run that stands against the chimney."""
     stretches = []
@@ -1061,7 +1094,8 @@ def build_run(space, root, parts):
         left = right - width
         name = {"cabinet": f"{value} Drawer Cabinet",
                 "shallow cabinet": f"Shallow {value} Drawer Cabinet", "washing machine": "Washing Machine",
-                "dishwasher": "Dishwasher", "spacer": "Dishwasher Spacer", "sink": "Sink Cabinet"}[kind]
+                "dishwasher": "Dishwasher", "spacer": "Dishwasher Spacer", "sink": "Sink Cabinet",
+                "cupboard": "Cupboard"}[kind]
         # What stands either side (RUN goes from right to left): sets the connector screws
         neighbours = {"Right": RUN[i - 1][0] if i > 0 else None,
                       "Left": RUN[i + 1][0] if i + 1 < len(RUN) else None}
@@ -1077,6 +1111,8 @@ def build_run(space, root, parts):
                               SHALLOW if kind == "shallow cabinet" else DEEP)
             elif kind == "sink":
                 build_sink_cabinet(space.shifted(left, LEG_H), comp, parts, width)
+            elif kind == "cupboard":
+                build_cupboard(space.shifted(left, LEG_H), comp, parts, width)
             elif kind == "spacer":
                 add_part(space.shifted(left, LEG_H), comp, parts, "Dishwasher Spacer",
                          rect(0, width, 0, CARCASS_H), 0, CARCASS_D)

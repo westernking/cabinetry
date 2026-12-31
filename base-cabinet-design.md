@@ -58,7 +58,7 @@ Two sides fit across a 1220 sheet (580 + 580 + 3 kerf = 1163).
 Clear inside width = W − 34. Clear inside height = 725 − 34 = 691. Clear inside depth = 580.
 
 ## Drawers
-- All base cabinets are drawer units only (no doors, no shelves).
+- All base cabinets are drawer units, except the sink cabinet and the cupboard at the left end.
 ### Runner: Blum MOVENTO 760H5500S
 Source: Blum catalogue 2027/2028, pp. 420–421 (`blum/`).
 
@@ -200,6 +200,7 @@ Replaces the 634 wide version with full-height sides.
 | 6 | Sink cabinet | 600 | 1862.8–2462.8 |
 | 7 | 3-drawer cabinet (decided 2026-12-31; was 4 drawers) | 600 | 2462.8–3062.8 |
 | 8 | Shallow 4-drawer cabinet, on the chimney breast | 600 | 3062.8–3662.8 |
+| 9 | Cupboard, full depth, pair of doors | 600 | 3662.8–4262.8 |
 
 `fusion/Kitchen` models the whole run from the `RUN` list at the top of the script. Dishwasher front 607 × 716, level with the drawer faces top and bottom.
 
@@ -228,14 +229,20 @@ Replaces the 450 bin cupboard. **The same as a standard 600 wide 4-drawer cabine
 Parts: sides 2 at 725 × 417; base and top 566 × 417 each; back 600 × 725. Drawer boxes: 8 sides, 4 fronts, 4 backs, 4 bottoms. See the note at the top of `cut-list-drawer-boxes.md`.
 
 - No service gap: fixed through its back straight to the chimney breast. No room for side stabilisation (needs 12 more).
-- Front level with the other cabinets, so the chimney face must be **at least 426 behind the cabinet fronts**, i.e. no more than 254 ahead of the back wall. The model assumes exactly 426 (the bin cupboard assumed 420). **Measure on site before cutting**, and check that the chimney is wide enough for 600.
-- Worktop here is 466 deep (50 overhang + 426 − 10 gap to the chimney). It steps back to 720 with a 10 gap to the side of the chimney. The whole worktop is now **3653** long.
+- Front level with the other cabinets, so the chimney face must be **at least 426 behind the cabinet fronts**, i.e. no more than 254 ahead of the back wall. The model assumes exactly 426 (the bin cupboard assumed 420). **Measure on site before cutting.**
+- There are now full-depth cabinets on both sides, so the chimney breast must be **no wider than 600** and lie wholly between **3063 and 3663** from the right-hand wall. The full-depth backs run past its sides.
+- Worktop here is 466 deep (50 overhang + 426 − 10 gap to the chimney). It steps back to 720 with a 10 gap at both sides of the chimney. The whole worktop is now **4253** long.
 - In `fusion/Kitchen`: `("shallow cabinet", 4)` in `RUN`; `SHALLOW_D`, `CHIMNEY_FRONT` and `SHALLOW`. It has no separate cabinet script.
+
+### Cupboard, left of the chimney breast (decided 2026-12-31)
+- 600 wide, standard depth (580 inside, 589 with the back), carcass as the drawer cabinets: solid top, sides 725 × 580, base and top 566 × 580, back 600 × 725.
+- Assumed: a **pair of doors, 290 × 716** each, level with the drawer faces, one knob each on the board next to the other door (as the sink doors). No shelves yet.
+- `("cupboard", 600)` in `RUN`.
 
 ### Toe kick
 - 17 mm ply, front face **100 behind the worktop edge** (decided 2026-12-21): 50 behind the cabinet fronts, 67 behind the drawer faces. 147 high (3 gap under the cabinets).
 - The recess in the base of the dishwasher must be at least **67** deep from the front of the machine to clear it. The maker gives no figure: **measure it.**
-- Runs under everything except the washing machine: 3023 long so far, so it needs a join (sheets are 2440).
+- Runs under everything except the washing machine: 3623 long so far, so it needs a join (sheets are 2440).
 
 ### Washing machine: Samsung WW90T534DAN, graphite
 Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
@@ -246,7 +253,7 @@ Source: Samsung user manual (WW9\*T\*\*4\*\*\*), pp. 17 and 68.
 - Rear: with the door level with the drawer faces there is 62 behind the machine.
 
 ## Run layout decisions
-- All carcasses 600 wide, including the sink cabinet and the shallow cabinet.
+- All carcasses 600 wide, including the sink cabinet, the shallow cabinet and the cupboard.
 - Built-in dishwasher next to the sink cabinet, in a clear 600 cavity between two **"12 mm" plywood spacers (11.4 measured)** (decided 2026-12-21), 725 × 580, one fixed to the 3-drawer cabinet and one to the sink cabinet. No dishwasher carcass.
 - Dishwasher is to the **right of the sink cabinet**, fixed to the worktop by its brackets and by one screw each side into the spacers. The sink-side screw position is where the sink cabinet side is cut away, so that spacer is needed.
   - Sink-side spacer: glue and screw it to the sink cabinet side below the cutout (503) and behind it (from 405 back), as the area beside the sink is unsupported.
@@ -264,6 +271,7 @@ SPAX TX flat-head self-drilling cabinet connector screws (Screwfix 878VA), **dri
 | Joint | Screws |
 |---|---|
 | 3-drawer (left of the sink) → shallow 4-drawer | 4 × 4 × 30: 129, 304, 479, 649.5, driven from the full-depth cabinet |
+| Shallow 4-drawer → cupboard | 4 × 4 × 30: 129, 304, 479, 649.5 |
 | 3-drawer (left of the sink) → sink cabinet | 3 × 4 × 30: 129, 304, 479. **No screw at 649.5**: the sink cabinet side is cut away above 503 and the sink is right behind it |
 | 3-drawer (by the washing machine) → dishwasher spacer | 4 × 4 × 25: 129, 304, 479, 649.5 |
 | 3-drawer (by the washing machine), washing machine side | none |
@@ -282,7 +290,7 @@ Vertical grooves cut with the saw kerf in every drawer face and door: 3 wide × 
 | Front | Width | Boards | Board width | Knobs |
 |---|---|---|---|---|
 | Drawer faces | 584 | 8 | 70.4 | 2, second board in from each end |
-| Sink doors (each) | 290 | 4 | 70.25 | 1, on the board next to the other door |
+| Sink and cupboard doors (each) | 290 | 4 | 70.25 | 1, on the board next to the other door |
 | Dishwasher | 607 | 8 | 73.25 | 2, as the drawer faces |
 
 - Groove one tall panel per cabinet, then crosscut it into faces, so the lines run through the stack.
@@ -308,7 +316,9 @@ Then: **Blum door hinges for the sink cabinet.** Hinge pages received (71B3550, 
 Also raised and still open: keeping cabinet widths uniform across the run. Approach discussed: standard 600 cabinets; sink cabinet also 600; any leftover length goes into one filler or one odd cabinet at a run end/corner. Needs: wall lengths, corners, appliances and widths, sink position.
 
 ## Open items
-- [ ] Measure the chimney breast: its face at least 426 behind the cabinet fronts, and wide enough for the 600 shallow cabinet
+- [ ] Measure the chimney breast: its face at least 426 behind the cabinet fronts, no wider than 600, and between 3063 and 3663 from the right-hand wall
+- [ ] Cupboard: confirm the pair of doors; shelves; hinges (as the sink cabinet)
+- [ ] Check the wall is long enough for the 4263 run
 - [ ] Cut list for the 15 extra drawer box parts (see `cut-list-drawer-boxes.md`)
 - [ ] Confirm the worktop overhang (30 mm, which puts the cabinet backs 91 mm from the wall)
 - [ ] Check the dishwasher door clears the toe kick when opening
