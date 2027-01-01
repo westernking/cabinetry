@@ -30,7 +30,7 @@ SPACER_T = 11.4         # "12 mm" ply, measured; the dishwasher front covers all
 # The units from the right-hand wall towards the left:
 #   ("washing machine", width of the cavity)
 #   ("cabinet", number of drawers: 3 or 4), with 550 runners
-#   ("shallow cabinet", number of drawers): the same with 400 runners, against the chimney breast
+#   ("shallow cabinet", number of drawers): the same with 380 runners, against the chimney breast
 #   ("dishwasher", width of the cavity)
 #   ("spacer", thickness): a full-height panel fixed to the cabinet next to it
 #   ("sink", outside width of the sink cabinet)
@@ -122,10 +122,10 @@ SINK_BASE = CARCASS_H - SILICONE - SINK_H   # 503: the sides are cut down to thi
 CARCASS_D = 580         # inside depth; the back is fixed on behind
 T_CARCASS = 17
 T_BACK = 9              # fixed on behind the sides
-SHALLOW_D = 417         # inside depth with 400 runners: 400 + 3 + box front (11.4) + shim (2) = 416.4
-# Front of the cabinet sides to the chimney breast. Assumed: the shallow cabinet just
-# fits, fixed through its back. MEASURE IT: the real chimney must not be any closer.
-CHIMNEY_FRONT = SHALLOW_D + T_BACK      # 426
+SHALLOW_D = 397         # inside depth with 380 runners: 380 + 3 + box front (11.4) + shim (2) = 396.4
+# Front of the cabinet sides to the chimney breast: the most depth there is for the
+# shallow cabinet. It is 406 deep with its back, so 14 is left to pack out behind it.
+CHIMNEY_FRONT = 420
 # Firebox: the old fireplace opening, which takes the cupboard. All assumed, to be measured.
 FIREBOX_CLEAR = 20      # either side of the cupboard
 FIREBOX_H = 1000        # floor to the top of the opening: must clear the worktop (900)
@@ -184,7 +184,7 @@ GROOVE_DEPTH = 6
 BASE_PLAY = 1           # gap between the base edge and the bottom of the groove
 
 # --- Runner: dimensions printed by Blum (mm) --------------------------------
-# 760H5500S and 760H4000S: nominal lengths 550 and 400, both with the same screw holes
+# 760H5500S and 760H3800S: nominal lengths 550 and 380, both with the same screw holes
 SCREW_DEPTHS = [19, 37, 69, 243, 261, 293]  # holes Blum says to use, from the front edge
 SCREW_HEIGHT = 38                           # above the runner bottom edge
 SIDE_SPACE = 21                             # cabinet side to inside of drawer side
@@ -233,7 +233,7 @@ class Size:
 
 
 DEEP = Size(550, CARCASS_D, 553, 367, True)
-SHALLOW = Size(400, SHALLOW_D, 403, 322, False)
+SHALLOW = Size(380, SHALLOW_D, 383, 322, False)
 
 HOLE_GROUPS = [
     ("Mounting holes: use these", [(d, SCREW_HEIGHT) for d in SCREW_DEPTHS]),
